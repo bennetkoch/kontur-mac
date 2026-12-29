@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#b3deff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'">
+  <title>Set up your server · Cumulus</title>
+  <meta name="description" content="Set up encrypted sync between your Mac and iPhone with your own Supabase project.">
+  <link rel="canonical" href="https://cumulus.bennetk.com/setup/">
+  <link rel="alternate" hreflang="en" href="https://cumulus.bennetk.com/setup/">
+  <link rel="alternate" hreflang="de" href="https://cumulus.bennetk.com/de/setup/">
+  <link rel="alternate" hreflang="x-default" href="https://cumulus.bennetk.com/setup/">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=060-native">
+  <link rel="stylesheet" href="../setup/guide.css">
+  <script src="../setup/guide.js" defer></script>
+</head>
+<body class="guide configure">
+  <a class="skip" href="#content">Skip to setup</a>
+  <header class="wrap">
+    <a class="wordmark" href="../"><img src="../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <div class="languages" role="group" aria-label="Language"><a href="../setup/" lang="en" hreflang="en" aria-label="EN · English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../de/setup/" lang="de" hreflang="de" aria-label="DE · Deutsch">DE</a></div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Sync on your terms.</h1>
+    <p class="lead">Set up encrypted sync between your Mac and iPhone with your own Supabase project.</p>
+    <noscript><p><a href="https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.md">Open the command-line guide</a></p></noscript>
+    <div class="guide-layout" hidden>
+      <aside aria-label="Progress">
+        <ol><li><button type="button" data-step="0" disabled><span>1</span>Check your project</button></li>
+<li><button type="button" data-step="1" disabled><span>2</span>Install the schema</button></li>
+<li><button type="button" data-step="2" disabled><span>3</span>Enable email codes</button></li>
+<li><button type="button" data-step="3" disabled><span>4</span>Connect your devices</button></li></ol>
+        <p>Your keys stay with you. This guide never connects to your database.</p>
+        <p><a href="https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.md">Use the command line ↗</a></p>
+      </aside>
+      <div class="panel">
+        <section aria-labelledby="title-0">
+          <h2 id="title-0" tabindex="-1">Check your project</h2>
+          <p>Use a <strong>new, dedicated project</strong>. Never use one with an app, users or stored files. Cumulus charges nothing for self-hosting. Check your provider’s limits and prices first.</p>
+          <p><a href="https://supabase.com/dashboard/new" target="_blank" rel="noreferrer">Create a project at Supabase ↗</a></p>
+          <p>Open SQL Editor in that project. Start a new query, paste the complete check below and choose Run. It checks for existing data and permissions. It makes no changes.</p>
+          <div class="source" data-file="check.sql" data-digest="190549dfe922ce6687fdb939f1d2e339f3f726a2a8a6f5e0709feb474ab693c9">
+          <div class="sql-row">
+            <button class="solid" data-copy type="button" disabled>Copy project check</button>
+            <button class="plain" data-show type="button" aria-expanded="false" aria-controls="view-check" disabled>Inspect SQL</button>
+          </div>
+          <div id="view-check" hidden>
+            <p class="checksum">SHA-256 · 190549dfe922ce6687fdb939f1d2e339f3f726a2a8a6f5e0709feb474ab693c9</p>
+            <pre tabindex="0" aria-label="check.sql"><code></code></pre>
+          </div>
+          <p class="file-status" role="status"></p>
+        </div>
+          <fieldset>
+            <legend>Which result did Supabase show?</legend>
+            <button class="choice" type="button" data-result="empty" disabled><code>CUMULUS_EMPTY</code><span>New project</span></button>
+            <button class="choice" type="button" data-result="ready" disabled><code>CUMULUS_READY_V1</code><span>Already installed</span></button>
+            <button class="choice" type="button" data-result="stop">Another result or an error</button>
+          </fieldset>
+          <p id="stop" class="warning" role="alert" hidden>Stop here. Don’t run the installer or change any permissions. Check the selected project. A managed, shared or incompatible instance needs a separate review.</p>
+        </section>
+        <section aria-labelledby="title-1" hidden>
+          <h2 id="title-1" tabindex="-1">Install the schema</h2>
+          <p>Review the SQL first. It creates the encrypted workspace table, private membership records, row policies and access functions in a single transaction. It defines account deletion for later use. Installing it deletes no accounts.</p>
+          <label class="agree"><input id="fresh" type="checkbox" autocomplete="off"><span>I checked the project name. It’s a new project with no other app, users or files.</span></label>
+          <div class="source" data-file="install.sql" data-digest="ec9f752d509aa58fff951932675f22facd30b99ea5f1c182117f79aa557aa27e">
+          <div class="sql-row">
+            <button class="solid" data-copy type="button" disabled>Copy installer</button>
+            <button class="plain" data-show type="button" aria-expanded="false" aria-controls="view-install" disabled>Inspect SQL</button>
+          </div>
+          <div id="view-install" hidden>
+            <p class="checksum">SHA-256 · ec9f752d509aa58fff951932675f22facd30b99ea5f1c182117f79aa557aa27e</p>
+            <pre tabindex="0" aria-label="install.sql"><code></code></pre>
+          </div>
+          <p class="file-status" role="status"></p>
+        </div>
+          <p>In the same project, run the entire installer as one new query. Then run the first read-only check again in a separate query. Only continue if it returns <code>CUMULUS_READY_V1</code>.</p>
+          <div class="sql-row">
+            <button type="button" class="plain" id="recheck">Copy check again</button>
+            <button type="button" class="solid" id="installed" disabled>Check returned READY</button>
+          </div>
+          <p class="file-status" id="checked" role="status"></p>
+          <pre id="repeat" tabindex="0" aria-label="check.sql" hidden><code></code></pre>
+          <p>If the editor warns about a change, inspect it. Never bypass an unexpected warning or retry blindly.</p>
+          <button class="back" type="button" data-back>← Back</button>
+        </section>
+        <section aria-labelledby="title-2" hidden>
+          <h2 id="title-2" tabindex="-1">Enable email codes</h2>
+          <p>In Supabase Authentication, enable email sign-in and confirmation. In Email Templates, add this code to both Confirm signup and Magic link. Keep the braces.</p>
+          <div class="token"><code>{{ .Token }}</code><button class="plain" id="copy-token" type="button">Copy</button></div>
+          <p class="file-status" id="token-status" role="status"></p>
+          <p>Supabase’s default sender is restricted to your project team and has tight rate limits. For other addresses, set up your own SMTP provider in Supabase. Never add people to your admin team just to let them sign in.</p>
+          <p><a href="https://supabase.com/docs/guides/auth/auth-smtp" target="_blank" rel="noreferrer">Email delivery at Supabase ↗</a></p>
+          <div class="sql-row"><button type="button" class="solid" id="email">Connect a device</button><button type="button" class="back" data-back>← Back</button></div>
+        </section>
+        <section aria-labelledby="title-3" hidden>
+          <h2 id="title-3" tabindex="-1">Connect your devices</h2>
+          <ol class="todo">
+            <li>Open Connect or API Keys in your project. Copy the project URL and the publishable key beginning with <code>sb_publishable_</code>. Never use a database password or administrator key in an app.</li>
+            <li>On Mac open Devices and sync. On iPhone open Data → Sync and account. Choose My server, enter both values in the app and tap Test connection.</li>
+            <li>Confirm your email with the code. Save the recovery key in a password manager. A new email code cannot replace a lost key.</li>
+            <li>Start with a fictional entry. Sync it, sign in on the second device with the same account, enter the recovery key and compare the entry and revision. Make a separate backup before importing statements.</li>
+          </ol>
+          <p><a href="../support/">Troubleshoot a connection</a> · <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/portability.md">Back up and move</a></p>
+          <div class="sql-row"><a class="solid" href="../#installation">Get the app</a><button type="button" class="back" data-back>← Back</button></div>
+        </section>
+      </div>
+    </div>
+    <p class="help">Questions? <a href="mailto:cumulus@bennetk.com">cumulus@bennetk.com</a> · Never email us a key, a login code or a bank statement.</p>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="../"><img src="../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <a href="../support/">Support</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../imprint/">Legal</a>
+    <a href="https://github.com/bennetkoch/cumulus">GitHub</a>
+  </footer>
+</body>
+</html>

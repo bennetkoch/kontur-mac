@@ -1,0 +1,73 @@
+.configure main{max-width:1010px;padding:clamp(34px,4vw,64px) 0 78px}
+.configure:before{height:600px}
+.configure h1{font-size:clamp(43px,5.4vw,74px);max-width:none;line-height:1.08}
+.configure .lead{margin:18px 0 clamp(42px,5vw,74px);max-width:55ch;font-size:clamp(18px,1.5vw,21px)}
+.guide-layout{display:grid;grid-template-columns:clamp(235px,25vw,284px) minmax(0,1fr);gap:clamp(34px,7vw,100px);align-items:start}
+.configure aside{position:sticky;top:38px;padding:0 16px 6px 0;align-self:start}
+.configure aside ol{list-style:none;padding:0;display:grid;gap:5px}
+.configure aside li{min-width:0}
+.configure aside p,.configure .help,.configure .file-status,.configure .checksum{font-size:14px;line-height:1.55;color:#41536a}
+.configure aside p:first-of-type{border-top:1px solid #b5cddd;padding-top:17px;margin-top:20px}
+.configure .help{margin-top:42px}
+.configure .panel{min-width:0;min-height:460px}
+.configure .panel section{padding:4px 0 0;border:0}
+.configure .panel h2{max-width:none;font-weight:580;font-size:clamp(25px,2.5vw,32px);line-height:1.2;outline-offset:5px}
+.configure .panel h2:focus{outline:none}
+.configure .panel h2:focus-visible{text-decoration:underline;text-decoration-color:#9bc7fd;text-decoration-thickness:3px;text-underline-offset:.24em}
+.configure aside button{display:flex;align-items:center;gap:12px;min-height:45px;width:100%;text-align:left;font-weight:530;color:#284361;line-height:1.3;overflow-wrap:anywhere}
+.configure aside button span{min-width:30px;height:30px;display:grid;place-items:center;border:1px solid #98afc4;color:#304667;font-size:13px;font-weight:600;border-radius:100%;background:#ffffffbd}
+.configure aside button[aria-current]{color:#0d3c9d;font-weight:650}
+.configure aside button[aria-current] span{border-color:#194ed5;background:#2056dc;color:white;box-shadow:0 4px 9px -2px #0348bf50}
+.configure aside button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.2em}
+.configure button:disabled{cursor:default;color:#435876}
+.configure aside button:disabled{font-weight:450}
+.configure .sql-row,.configure .token{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:23px 0 0}
+.configure .solid,.configure .plain,.configure .back,.configure .choice{display:inline-flex;justify-content:center;align-items:center;border-radius:28px;min-height:46px;padding:10px 20px;line-height:1.35;max-width:100%;font-weight:560;font-size:15px;overflow-wrap:anywhere}
+.configure .solid{background:#1e52d5;color:white;box-shadow:inset 0 1px 2px #7cb2ff,0 4px 12px -5px #1452ce7a}
+.configure .solid:not(:disabled):hover{background:#1747bf}
+.configure .solid:disabled,.configure .plain:disabled{box-shadow:none;background:#eef2f7;color:#4c5b71}
+.configure .plain{background:#fff;border:1px solid #b4c4d8}
+.configure .plain:not(:disabled):hover,.configure .choice:not(:disabled):hover{background:#f2f7ff;border-color:#6e93d1}
+.configure .back{color:#254c99;padding:8px 9px}
+.configure section>.back{margin-top:18px}
+.configure .back:hover{text-decoration:underline}
+.configure fieldset{padding:0;border:0;min-inline-size:0;margin:30px 0 0;display:grid;gap:8px}
+.configure legend{font-size:16px;line-height:1.35;font-weight:575;padding:0 0 14px}
+.configure .choice{width:100%;border:1px solid #c4d1e1;background:#fff;border-radius:16px;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;text-align:start;font-weight:480;padding:13px 16px}
+.configure .choice span{font-size:14px;color:#3c526b}
+.configure .choice code{font-size:14px;color:#142f61;font-weight:570}
+.configure .choice:disabled{opacity:.58}
+.configure pre{overflow:auto;max-height:320px;padding:14px 16px;border-radius:16px;background:#f3f7fc;color:#1a355e;margin-top:14px;font-size:13px;line-height:1.52;white-space:pre;overscroll-behavior:contain;border:1px solid #c7d5e7;tab-size:2}
+.configure .checksum,.configure code{font-size:14px;overflow-wrap:anywhere;letter-spacing:-.01em}
+.configure .checksum{font-size:12px;font-family:ui-monospace,monospace}
+.configure .file-status:empty{display:none}
+.configure .file-status{font-weight:555;color:#19459d;margin:12px 0 0}
+.configure .warning{color:#773219;background:#fff4e9;border-radius:16px;padding:15px 18px;font-size:15px}
+.configure .agree{display:flex;align-items:start;gap:12px;margin:24px 0 18px;padding:18px 0;cursor:pointer;line-height:1.45;border-block:1px solid var(--edge);font-weight:500}
+.configure input[type=checkbox]{accent-color:#2155d3;width:21px;height:21px;flex:none;margin:1px 0 0}
+.configure .token{background:#eef6ff;border:1px solid #cddbec;border-radius:20px;padding:11px 11px 11px 18px;justify-content:space-between}
+.configure .token code{font-size:17px;color:#173879;font-weight:540}
+.configure .todo{display:grid;gap:19px;line-height:1.58;margin-top:24px;padding-left:23px}
+.configure .todo li{padding-left:5px;overflow-wrap:anywhere}
+.configure .todo li::marker{color:#2357bd;font-weight:550}
+@media(max-width:820px){
+  .configure .guide-layout{display:flex;flex-direction:column;gap:24px}
+  .configure aside{display:contents}
+  .configure aside ol{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;order:0}
+  .configure aside li:not(:last-child){flex:1;display:flex;align-items:center;gap:7px}
+  .configure aside li:not(:last-child):after{content:"";height:1px;background:#92a9c1;flex:1}
+  .configure aside li button{display:grid;gap:0;font-size:0;width:auto}
+  .configure aside li button span{width:38px;height:38px;min-width:38px;border-radius:20px;font-size:14px}
+  .configure aside p,.configure aside p:first-of-type{width:100%;order:2;margin:0;text-align:left}
+  .configure aside p+p{margin-top:-16px}
+  .configure .panel{order:1;width:100%;min-height:0;margin-bottom:16px}
+  .configure .lead{margin-bottom:26px}
+  .configure .help{border-top:1px solid #d4dfeb;padding-top:18px;margin-top:23px}
+}
+@media(max-width:435px){
+  .configure .solid,.configure .plain{font-size:14px;padding:10px 16px}
+  .configure .sql-row{gap:8px}
+  .configure .agree,.configure .todo{font-size:15px}
+  .configure .choice{padding:13px}
+}
+@media(forced-colors:active){.configure button,.configure .solid{border:1px solid ButtonText}.configure aside button[aria-current] span{outline:3px solid Highlight}}

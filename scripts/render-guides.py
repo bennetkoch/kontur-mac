@@ -36,7 +36,7 @@ def make(name, language):
     root = "../../" if i else "../"
     url = ("de/" if i else "") + name + "/"
     links = dict(URLS, **{p: "../" + p + "/" for p in TEXT})
-    links["setup"] = REPO + "/blob/main/docs/self-hosting" + (".de" if i else "") + ".md"
+    links["setup"] = "../setup/"
     links["install"] = "../#installation"
 
     def body(pair):
@@ -111,7 +111,7 @@ def generate():
     pages = dict(make(key, lang) for key in TEXT for lang in ("en", "de"))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sitemap += [f"  <url><loc>{HOME}{url}</loc></url>" for url in ("", "de/", *pages)]
+    sitemap += [f"  <url><loc>{HOME}{url}</loc></url>" for url in ("", "de/", "setup/", "de/setup/", *pages)]
     paths = {key + "index.html": value for key, value in pages.items()}
     paths["sitemap.xml"] = "\n".join(sitemap + ["</urlset>", ""])
     for key, value in paths.items():
