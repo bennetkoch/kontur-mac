@@ -8,13 +8,15 @@
 
 Für den Beispielhaushalt ergibt das in den letzten drei Monaten durchschnittlich **106,98 € weniger Ausgaben pro Monat**. [Ändere die Annahmen und sieh dir den API-Aufruf an.](https://bennetkoch.github.io/kontur-mac/?lang=de#demo)
 
+[API-Beispiele und Werkzeugdefinitionen](api/) · [Lokaler Journal-Leser](journal/)
+
 ## Installation
 
 1. [Lade Kontur-Mac.zip herunter](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip) und öffne das Archiv. Du brauchst dafür kein GitHub-Konto.
 2. Beende eine ältere Version mit **⌘Q**. Ziehe **Kontur.app** im Finder in den Ordner **Programme**.
 3. Öffne Kontur. Oben im Fenster wechselst du mit **EN / DE** die Sprache. Starte mit den Beispieldaten oder importiere unter **Daten** einen eigenen Kontoauszug.
 
-**0.4.1** · 6,3 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
+**0.5.0** · 6,4 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
 
 [Versionshinweise und SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installationshilfe](https://bennetkoch.github.io/kontur-mac/?lang=de#installation)
 
@@ -26,8 +28,16 @@ Unter **Agenten** findest du die Verbindungseinstellungen für deinen Client. F�
 codex mcp add kontur -- /Applications/Kontur.app/Contents/MacOS/Kontur --companion
 ```
 
-Bei lokalen Importen kannst du Zusammenfassungen für 15 Minuten freigeben. Dein Agent kann Ausgaben vergleichen, Szenarien berechnen und einen Plan zur Prüfung vorschlagen. Zahlungen sind ausgeschlossen. Dein KI-Client kann freigegebene Ergebnisse an seinen Modellanbieter senden. [Mehr zum Datenschutz.](https://bennetkoch.github.io/kontur-mac/?lang=de#control)
+Bei lokalen Importen bestimmst du, welche der acht Werkzeuge der MCP-Begleiter nutzen darf. Drei Werkzeuge und fünf Minuten sind vorausgewählt. Du kannst bis zu 15 Minuten freigeben, die letzten Aufrufe prüfen und die Freigabe jederzeit beenden. Dein Agent kann Ausgaben vergleichen, Szenarien berechnen und einen Plan zur Prüfung vorschlagen. Zahlungen sind ausgeschlossen. Dein KI-Client kann freigegebene Ergebnisse an seinen Modellanbieter senden. [Mehr zum Datenschutz.](https://bennetkoch.github.io/kontur-mac/?lang=de#control)
 
 Im Download enthalten sind der lokale Dateiimport und der MCP-Begleiter. Bankanbindungen und gemeinsame Arbeitsbereiche musst du separat einrichten. Bewahre deine Originaldateien auf. Veröffentliche keine privaten Finanzdaten auf GitHub.
 
-Dieses Repository enthält die Download-Seite und die signierten Versionen. Der Quellcode der Mac-App und private Arbeitsbereiche liegen separat.
+## Deine Daten mitnehmen
+
+Wähle am Mac **Daten → Buchungen exportieren → JSON**. Lokale Konten erhalten neutrale Namen. Händler sind standardmäßig ausgeblendet. Für Tabellen gibt es CSV. Die Dateien sind unverschlüsselt und können persönliche Ausgaben offenlegen.
+
+[Beispieljournal ansehen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de) oder [Offline-Leser laden](https://bennetkoch.github.io/kontur-mac/?lang=de#control). Die heruntergeladene HTML-Datei öffnet dein JSON lokal. Die Online-Demo kann keine eigenen Dateien öffnen. Vergleiche aufeinanderfolgende Monate, prüfe ausgeschlossene Buchungen und sieh dir vor dem Speichern alle exportierten Summen an.
+
+[Quelltext und CLI](journal/) · [JSON-Schema](journal/schema.json) · [Fiktiver Export](journal/example.json) · [Monatssummen](journal/month.example.json)
+
+Dieses Repository enthält die Download-Seite, den Journal-Leser und die signierten Versionen. Der Quellcode der Mac-App und private Arbeitsbereiche liegen separat.

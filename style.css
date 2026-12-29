@@ -284,3 +284,10 @@ dialog .close .i{width:21px;height:21px}
 
 .gallery::before{content:"";position:absolute;width:94%;height:58%;left:3%;top:1.6%;border-radius:24px;box-shadow:0 -5px 45px 8px #4b547c1c;pointer-events:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.gallery::before{display:none}}
+
+.journal-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px 19px;margin-top:20px;font-size:14px;letter-spacing:-.018em;font-weight:560;color:#184ac1}
+.journal-links a{display:inline-flex;align-items:center;gap:7px;min-height:38px}
+.journal-links a:hover,#portable a:hover{text-decoration:underline;text-underline-offset:3px}
+.journal-links #offline{padding:0 15px;border-radius:22px;background:#edf4ff}
+.journal-links .i{width:17px;height:17px}
+#portable a{color:#184ac1;font-weight:550}

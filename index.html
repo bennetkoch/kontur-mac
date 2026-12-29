@@ -40,6 +40,7 @@
     <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path fill="currentColor" stroke="none" d="M10 7.9v8.2l6.3-4.1z"/></symbol>
     <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
   </svg>
@@ -64,8 +65,8 @@
     <section class="intro" aria-labelledby="headline">
       <div class="sky" aria-hidden="true"></div>
       <div class="promise">
-        <h1 id="headline"><span data-de="Finanzen mit KI-Agenten.">Agentic Finance. API first.</span> <span data-de="Die Daten gehören dir.">The data is yours.</span></h1>
-        <p data-de="„Wo kann ich 150 € im Monat sparen?“ Über Konturs MCP-API prüft dein KI-Agent, welcher Plan zu deinen tatsächlichen Ausgaben passt.">“Where could I save €150 a month?” With Kontur, your AI agent can test a plan against your own bank data via MCP.</p>
+        <h1 id="headline"><span data-de="Deine Bankdaten für KI‑Agenten.">Your bank data, ready for AI agents.</span> <span data-de="Du bestimmst, was sie sehen.">You decide what they see.</span></h1>
+        <p data-de="„Wo kann ich 150 € im Monat sparen?“ Über Konturs MCP-API prüft dein KI-Agent, welcher Plan zu deinen tatsächlichen Ausgaben passt.">“Where could I save €150 a month?” Kontur’s API-first Mac app lets your agent test a plan against your spending via MCP.</p>
         <div class="ctas">
           <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span data-de="Für Mac laden">Download for Mac</span></a>
           <a class="button glass" href="#demo"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span data-de="Demo testen">Try the demo</span></a>
@@ -132,9 +133,13 @@
       <div class="story">
         <div class="eyeline"><img src="assets/dock-agents.svg" alt="" width="24" height="24"><span data-de="Agenten-API">Agent API</span></div>
         <h2 id="api-title" data-de="Acht Werkzeuge direkt auf dem Mac.">Eight tools, right on your Mac.</h2>
-        <p data-de="Dein Agent wählt das passende Werkzeug. Kontur rechnet mit deinen Vorgaben, etwa einem Sparziel von 150 € ohne Kürzungen bei Sport und Reisen.">Your agent picks the tool. Kontur does the math with your constraints, like a €150 savings target that leaves sports and travel untouched.</p>
+        <p data-de="Du wählst die Werkzeuge für deinen Agenten. Kontur rechnet mit deinen Vorgaben, etwa einem Sparziel von 150 € ohne Kürzungen bei Sport und Reisen.">You choose which tools your agent can use. Kontur does the math with your constraints, like a €150 savings target that leaves sports and travel untouched.</p>
         <p data-de="Verbinde einen lokalen MCP-Client über „Agenten“ in Kontur. Für Codex kannst du diesen Befehl verwenden, wenn die App im Ordner „Programme“ liegt.">Open Agents in Kontur to connect a local MCP client. For Codex, use this command if Kontur is in Applications.</p>
         <div class="command"><code id="command">codex mcp add kontur -- /Applications/Kontur.app/Contents/MacOS/Kontur --companion</code><button type="button" data-copy="command" aria-label="Copy command" data-label-de="Befehl kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
+        <div class="journal-links">
+          <a href="https://github.com/bennetkoch/kontur-mac/tree/main/api" data-de="API-Beispiele">API examples</a>
+          <a href="api/tools.json" data-de="Werkzeuge als JSON">Tool schemas</a>
+        </div>
       </div>
       <div class="tool-list">
         <h3 data-de="Lokale MCP-Werkzeuge">Local MCP tools</h3>
@@ -153,12 +158,18 @@
     <section id="control" class="section wrap data" aria-labelledby="data-title">
       <div class="story">
         <div class="eyeline"><img src="assets/dock-spending.svg" alt="" width="24" height="24"><span data-de="Eigene Daten">Your data</span></div>
-        <h2 id="data-title" data-de="Du gibst die Auswertung gezielt frei.">Share a summary on your terms.</h2>
+        <h2 id="data-title" data-de="Deine Daten bleiben nutzbar. Auch ohne Kontur.">Your data works without Kontur.</h2>
+        <p data-de="Exportiere deine Buchungen als JSON oder CSV. Der Offline-Leser zeigt dir Monatswerte und Veränderungen direkt aus dem JSON.">Export your transactions as JSON or CSV. Open the JSON in the offline reader to see monthly totals and what changed.</p>
+        <div class="journal-links">
+          <a id="offline" href="journal/Kontur-Reader.html" download="Kontur-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-de="Offline-Leser laden">Download reader</span></a>
+          <a id="journal-demo" href="journal/Kontur-Reader.html" data-de="Beispiel ansehen">Try a sample</a>
+          <a href="journal/schema.json" data-de="JSON-Schema">JSON schema</a>
+        </div>
       </div>
       <div class="policies">
         <article><h3 data-de="Starte mit einem Kontoauszug">Start with a statement</h3><p data-de="Importiere eine unterstützte Datei auf deinem Mac oder nutze den Beispielhaushalt. Dafür brauchst du weder ein Bank-Login noch ein Konto bei Kontur.">Import a supported statement file on your Mac or start with the sample household. Neither requires a bank login or a Kontur account.</p></article>
-        <article><h3 data-de="15 Minuten Zugriff nach Freigabe">Approve a 15-minute session</h3><p data-de="Bei lokalen Importen gibst du Zusammenfassungen für den verbundenen Agenten frei. Kontonummern, Händlernamen und Buchungstexte bleiben dabei außen vor. Du kannst den Zugriff vorzeitig beenden.">For local imports, you can share summaries with the connected agent. Account numbers, merchant names and transaction notes are excluded. You can end access early.</p></article>
-        <article><h3 data-de="Prüfe, was im Chat bleibt">Know what stays in chat</h3><p data-de="Dein Client kann freigegebene Ergebnisse an seinen KI-Anbieter senden. Bereits übermittelte Antworten können im Chat verbleiben, auch wenn der Zugriff endet.">Your client may send approved results to its AI provider. Ending access doesn’t remove answers already shared in a chat.</p></article>
+        <article><h3 data-de="Werkzeuge und Dauer festlegen">Choose tools and a time limit</h3><p data-de="Bei lokalen Importen sind Ausgabengruppen, Veränderungen und Fixkosten für fünf Minuten vorausgewählt. Passe die Auswahl an, verlängere sie auf 15 Minuten oder beende den Zugriff vorzeitig. In der Sitzung siehst du die letzten Werkzeugaufrufe.">For local imports, the initial five-minute selection covers spending groups, changes and recurring costs. Change the selection, allow up to 15 minutes or revoke access early. You can inspect recent tool calls during the session.</p></article>
+        <article><h3 data-de="Prüfe, was im Chat bleibt">Know what stays in chat</h3><p data-de="Der lokale Begleiter lässt Kontonummern, Händlernamen und Buchungstexte weg. Dein Client kann die freigegebenen Summen an seinen KI-Anbieter senden. Bereits übermittelte Antworten können im Chat verbleiben, auch wenn der Zugriff endet.">The local companion leaves out account numbers, merchant names and transaction notes. Your client may send approved results to its AI provider. Ending access doesn’t remove answers already shared in a chat.</p></article>
       </div>
     </section>
     <section class="section wrap questions" id="fragen" aria-labelledby="faq-title">
@@ -170,6 +181,9 @@
           <p data-de="Kontur unterstützt lokale MCP-Verbindungen über stdio, zum Beispiel mit Codex. Wenn dein Chat keine lokalen Werkzeuge unterstützt, kannst du eine einzelne Frage samt Berechnung prüfen und kopieren. Dein KI-Client hat eigene Nutzungsbedingungen und gegebenenfalls eigene Kosten.">Kontur works with clients that support local MCP over stdio, such as Codex. If your chat doesn’t support local tools, preview and copy a single question with its calculation. Your AI client has its own terms and may charge for use.</p></details>
         <details><summary data-de="Wie kommen meine Daten in Kontur?">How do I bring my own data?</summary>
           <p data-de="Öffne „Daten“ in der Mac-App. Unterstützt werden CSV, TSV, camt.053 und bestimmte JSON-Exporte. Ein Beispielexport zeigt das erwartete Format. Hebe deine Originaldateien separat auf.">Open Data on the Mac. Kontur supports CSV, TSV, camt.053 and compatible JSON exports. A sample export shows the expected format. Keep a separate copy of your original files.</p></details>
+        <details id="portable"><summary data-de="Wie behalte ich eine unabhängige Kopie?">How do I keep an independent copy?</summary>
+          <p data-de="Öffne in der Mac-App „Daten“ und exportiere deine Buchungen als JSON. Lokale Konten erhalten neutrale Namen, Händler sind optional. Öffne die heruntergeladene HTML-Datei, dann das JSON. Die Dateien sind unverschlüsselt. Bewahre die Originalauszüge auf. Die Summen enthalten keine Kontodaten, können aber einzelne Beträge verraten.">Under Data on your Mac, export transactions as JSON. Local accounts get neutral labels and merchant names are optional. Open the downloaded HTML reader, then choose the JSON. The files are unencrypted. Keep your original statements. Monthly summaries omit account details but may still reveal individual amounts.</p>
+          <p><a href="https://github.com/bennetkoch/kontur-mac/tree/main/journal" data-de="Quelltext und Dateiformat ansehen">Inspect the reader and file format</a></p></details>
         <details><summary data-de="Was ist im Download enthalten?">What comes with the download?</summary>
           <p data-de="Die Mac-App enthält den Beispielhaushalt, lokalen Dateiimport und den MCP-Begleiter. Eine Bankanbindung oder ein gemeinsamer Arbeitsbereich erfordert eine separate Einrichtung. Im gemeinsamen Arbeitsbereich gelten die Freigaben des jeweiligen Zugriffsprofils.">The Mac app includes the sample household, local file import and the MCP companion. A bank connection or shared workspace requires separate setup. In shared workspaces, access follows the permissions of each connection profile.</p></details>
         <details><summary data-de="Welche Macs werden unterstützt?">Which Macs are supported?</summary>
@@ -180,15 +194,15 @@
             <li data-de="Beende eine ältere Version mit ⌘Q. Ziehe Kontur.app im Finder in den Ordner „Programme“.">Quit any older version with ⌘Q. Drag Kontur.app into Applications in Finder.</li>
             <li data-de="Öffne Kontur. Starte mit dem Beispielhaushalt oder importiere deine eigenen Daten.">Open Kontur. Start with the sample household or import your own data.</li>
           </ol>
-          <p data-de="Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.4.1 (SHA-256)">The app is Developer ID signed and notarized by Apple. ZIP checksum for version 0.4.1 (SHA-256)</p>
-          <div class="command"><code id="checksum">c7d2e027579758c9389589e7bb827d9072a750dd0df156d29c3fb17e64cc3c1c</code><button type="button" data-copy="checksum" aria-label="Copy checksum" data-label-de="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p data-de="Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.5.0 (SHA-256)">The app is Developer ID signed and notarized by Apple. ZIP checksum for version 0.5.0 (SHA-256)</p>
+          <div class="command"><code id="checksum">17df5db6ad0b676f1c38ceef1407d67865a441e6ca187675511198f4353fad57</code><button type="button" data-copy="checksum" aria-label="Copy checksum" data-label-de="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
         </details>
       </div>
     </section>
     <section class="end" aria-labelledby="end-title">
       <img src="assets/kontur.png" width="98" height="98" alt="" loading="lazy">
       <h2 id="end-title" data-de="Kontur für Mac">Kontur for Mac</h2>
-      <p data-de="Version 0.4.1 · Apple Silicon · macOS 14 oder neuer">Version 0.4.1 · Apple silicon · macOS 14 or later</p>
+      <p data-de="Version 0.5.0 · Apple Silicon · macOS 14 oder neuer">Version 0.5.0 · Apple silicon · macOS 14 or later</p>
       <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span data-de="Für Mac laden">Download for Mac</span></a>
     </section>
   </main>
@@ -202,7 +216,7 @@
     <button class="round close" type="button" aria-label="Close" data-label-de="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
     <img src="assets/kontur.png" alt="" width="76" height="76">
     <h2 id="install-title" data-de="Kontur installieren">Install Kontur</h2>
-    <p data-de="0.4.1 · 6,3 MB · Apple Silicon · ab macOS 14">0.4.1 · 6.3 MB · Apple silicon · macOS 14+</p>
+    <p data-de="0.5.0 · 6,4 MB · Apple Silicon · ab macOS 14">0.5.0 · 6.4 MB · Apple silicon · macOS 14+</p>
     <ol id="install-steps"></ol>
     <div class="download-actions">
       <a class="button primary" id="retry" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" data-de="Erneut laden">Download again</a>

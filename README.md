@@ -10,13 +10,15 @@
 
 With the sample household, the last three months work out to **€106.98 less per month** on average. [Change the assumptions and inspect the API call.](https://bennetkoch.github.io/kontur-mac/#demo)
 
+[API examples and tool schemas](api/) · [Local journal reader](journal/)
+
 ## Install
 
 1. [Download Kontur-Mac.zip](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip) and open the archive. No GitHub login is required.
 2. Quit any older version with **⌘Q**. Drag **Kontur.app** into **Applications**.
 3. Open Kontur. Try the fictional household or import your own statement under **Data**. Use **EN / DE** at the top of the window to switch languages.
 
-**0.4.1** · 6.3 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
+**0.5.0** · 6.4 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
 
 [Release notes and SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installation help](https://bennetkoch.github.io/kontur-mac/#installation)
 
@@ -28,8 +30,16 @@ Open **Agents** in Kontur and choose **Connect agent** for your client’s setti
 codex mcp add kontur -- /Applications/Kontur.app/Contents/MacOS/Kontur --companion
 ```
 
-The local companion can share a summary of your imported data after you approve a 15-minute session. The agent can compare spending, test a plan and propose changes for review. It cannot make payments. Your AI client may forward approved results to its model provider. [Read about permissions.](https://bennetkoch.github.io/kontur-mac/#control)
+For your imported data, choose which of eight read-only tools the local companion may use. The approval starts with three tools and five minutes selected. You can allow 15 minutes instead, review recent calls or stop access early. The agent can compare spending, test a plan and propose changes for review. It cannot make payments. Your AI client may forward approved results to its model provider. [Read about permissions.](https://bennetkoch.github.io/kontur-mac/#control)
 
 The app includes local imports and the MCP companion. Bank connections and shared workspaces require separate setup. Keep your original files and avoid sharing personal financial data on GitHub.
 
-This repository hosts the download page and signed releases. The native app’s source and private workspaces are separate.
+## Take your data with you
+
+Choose **Data → Export transactions → JSON** on your Mac. Local files use neutral account labels. Merchant names are off by default. CSV is available for spreadsheets. Exports are unencrypted and can reveal personal spending.
+
+[Try the sample journal](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html) or [get the offline reader](https://bennetkoch.github.io/kontur-mac/#control). Open the downloaded HTML file to read your own JSON. The hosted sample never opens your files. Compare adjacent months, check excluded rows and review the exact monthly totals before you save them. No separate service is required.
+
+[Reader source and CLI](journal/) · [JSON Schema](journal/schema.json) · [Fictional export](journal/example.json) · [Monthly summary](journal/month.example.json)
+
+This repository hosts the download page, the journal reader and signed releases. The native app’s source and private workspaces are separate.

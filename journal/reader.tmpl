@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{JS_HASH}}'; style-src 'sha256-{{CSS_HASH}}'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="{{MARK}}">
+<title>Kontur • Journal</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img width="31" height="31" src="{{MARK}}" alt="">Kontur <span>Journal</span></div>
+  <div class="switch" role="group" aria-label="Language" id="language">
+    <button id="en" type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+    <button id="de" type="button" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="tools" aria-labelledby="intro">
+    <div><h1 id="intro" data-de="Dein Journal">Your journal</h1><p id="info"></p></div>
+    <div class="files">
+      <input id="pick" type="file" accept=".json,application/json" hidden disabled aria-label="Journal">
+      <button type="button" id="reset" data-de="Beispiel öffnen" hidden>Use sample</button>
+      <button type="button" id="forget" data-de="Schließen" hidden>Close file</button>
+      <button type="button" id="load" class="primary" data-de="JSON öffnen" hidden>Open JSON</button>
+      <a class="primary" id="download" href="Kontur-Reader.html" download="Kontur-Reader.html" data-de="Offline-Leser laden" hidden>Download reader</a>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to calculate totals offline. Für die lokale Berechnung ist JavaScript erforderlich.</noscript>
+  <div id="warning" role="alert"></div>
+  <div id="notice" class="sr" role="status" aria-live="polite"></div>
+  <section id="results" hidden aria-labelledby="headline">
+    <div class="toolbar">
+      <strong id="scope"></strong>
+      <div class="choices">
+        <label><span class="sr" data-de="Monat">Month</span><select id="month"></select></label>
+        <label><span class="sr" data-de="Währung">Currency</span><select id="currency"></select></label>
+      </div>
+    </div>
+    <div class="overview">
+      <div class="balance">
+        <h2 id="headline" data-de="Ausgaben nach Erstattungen">Spending after refunds</h2>
+        <strong id="value"></strong>
+        <p id="delta"></p>
+        <dl>
+          <div><dt data-de="Einnahmen">Income</dt><dd id="income"></dd></div>
+          <div><dt data-de="Differenz">Difference</dt><dd id="difference"></dd></div>
+        </dl>
+      </div>
+      <section id="chart" aria-labelledby="chart-title">
+        <h3 id="chart-title" data-de="Monatsverlauf">Monthly spending</h3>
+        <p id="range"></p>
+        <div id="bars"></div>
+      </section>
+    </div>
+    <p id="coverage"></p>
+    <div class="columns">
+      <section class="changes" aria-labelledby="shift">
+        <h2 id="shift" data-de="Was hat sich verändert?">What changed?</h2>
+        <p id="basis"></p>
+        <table id="table">
+          <thead><tr><th scope="col" data-de="Kategorie">Category</th><th id="previous" scope="col"></th><th id="current" scope="col"></th><th scope="col" data-de="Änderung">Change</th></tr></thead>
+          <tbody id="categories"></tbody>
+        </table>
+        <button id="expand" type="button" hidden></button>
+      </section>
+      <section class="details" aria-labelledby="math">
+        <h2 id="math" data-de="So wird gerechnet">How it adds up</h2>
+        <dl id="calculation"></dl>
+        <details>
+          <summary id="counts"></summary>
+          <dl id="skipped"></dl>
+        </details>
+        <details id="export">
+          <summary data-de="Monatssummen exportieren">Export monthly totals</summary>
+          <p data-de="Prüfe den vollständigen Inhalt. Die Summen können einzelne Zahlungen verraten. Die JSON-Datei ist unverschlüsselt.">Review the entire file below. Even totals can reveal individual payments. The JSON file is unencrypted.</p>
+          <pre id="preview" tabindex="0"></pre>
+          <button class="primary" type="button" id="save" data-de="Summen als JSON sichern">Save totals as JSON</button>
+        </details>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <div><strong data-de="Nur auf diesem Gerät">On this device</strong><p data-de="Dieser Leser sendet und speichert keine Journaldateien. Er zeigt nur die enthaltenen Zeilen und prüft weder Herkunft noch Vollständigkeit.">This reader never sends or stores your journal. It works from the rows in the file and cannot verify its origin or completeness.</p></div>
+    <div><strong data-de="Ohne Währungsumrechnung">No currency conversion</strong><p data-de="Die Differenz ist Einnahmen minus Nettoausgaben. Sie ist kein Kontostand. Ein fehlender Monat bleibt eine Lücke.">Difference means income minus net spending. It is not a bank balance. Missing months stay missing.</p></div>
+  </footer>
+</main>
+<script>{{JS}}</script>
+</body>
+</html>

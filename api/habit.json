@@ -1,0 +1,75 @@
+{
+  "accounts": 1,
+  "accounts_with_observations": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "assumed_replacement_each_minor": 600,
+  "category": "takeaway",
+  "coverage": "selected accounts in one currency, completeness not verified",
+  "currency": "EUR",
+  "excluded": {
+    "duplicate_rows": 0,
+    "outside_window_rows": 0,
+    "pending_rows": 1,
+    "review_rows": 0
+  },
+  "max_cap_hitting_goal_in_all_three": 0,
+  "method": "Latest three historical months. Avoided costs use the month's average basket, capped by net spending. Negative effects mean higher cost. Standalone scenario only. Never stack with another plan.",
+  "missing_account_months": 0,
+  "monthly_cap": 4,
+  "monthly_effect_minor": 10698,
+  "months": [
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "months_with_purchases": 6,
+  "owner_constraints": {
+    "pace": "balanced",
+    "protect": [
+      "sport",
+      "travel"
+    ],
+    "target_minor": 15000
+  },
+  "scale": 100,
+  "simulation": [
+    {
+      "avoided_minor": 14730,
+      "effect_minor": 11130,
+      "omitted": 6,
+      "purchases": 10,
+      "replacement_minor": 3600
+    },
+    {
+      "avoided_minor": 11855,
+      "effect_minor": 8855,
+      "omitted": 5,
+      "purchases": 9,
+      "replacement_minor": 3000
+    },
+    {
+      "avoided_minor": 16310,
+      "effect_minor": 12110,
+      "omitted": 7,
+      "purchases": 11,
+      "replacement_minor": 4200
+    }
+  ],
+  "source": "fictional_demo",
+  "status": "simulated",
+  "test_months": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+  ],
+  "unclassified_in_window": 0
+}

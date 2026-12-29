@@ -1,0 +1,12 @@
+{
+  "schema": "kontur.month.v1",
+  "month": "2026-11",
+  "currency": "EUR",
+  "included_rows": 60,
+  "excluded_rows": 2,
+  "purchases_minor": 234879,
+  "refunds_minor": 0,
+  "net_spending_minor": 234879,
+  "income_minor": 325000,
+  "difference_minor": 90121
+}
