@@ -89,6 +89,7 @@ function railsItem(t){
   return {identity:String(t.source_id),key:String(t.bank_account_id),date:day(t.booking_date),
     amount:signed,currency:t.amount.currency,sourcePending:t.status==='pending',
     hint:t.counterparty_kind==='self' ? 'internal' : t.direction,
+    repeatable:t.direction==='debit' && t.counterparty_kind==='external' && exactPayee(t.counterparty_name),
     label:description(t.counterparty_name || t.title)}
 }
 function finanzeItem(t){
@@ -107,6 +108,7 @@ function finanzeItem(t){
   return {identity:JSON.stringify([idString(t.entity_id),idString(t.ref)]),
     rowID:t.id==null ? null : idString(t.id),key,date:day(t.date,true),amount:out ? -net : net,currency:t.currency,
     sourcePending:t.status==='pending',hint:t.transfer_pair||t.linked_tx||t.type.startsWith('TRANSFER_')?'internal':t.type,
+    repeatable:t.type==='OUTFLOW' && !t.transfer_pair && !t.linked_tx && exactPayee(t.counterparty),
     label:description(t.counterparty||t.name)}
 }
 function pageInfo(doc){
@@ -158,7 +160,7 @@ export function savedPages(buffers){
       const id=JSON.stringify([r.key,r.currency])
       if(!groups.has(id))groups.set(id,{index:groups.size+1,currency:r.currency,rows:[]})
       groups.get(id).rows.push({date:r.date,amount:r.amount,kind:r.sourcePending?'pending':'review',
-        pending:r.sourcePending,hint:r.hint,label:r.label,category:'other'})
+        pending:r.sourcePending,repeatable:r.repeatable,hint:r.hint,label:r.label,category:'other'})
     }
   }
   requireValue(count && (fin||first.count===count),'pages')
@@ -203,4 +205,53 @@ export function reviewJournal(group,asOf){
   const journal={schema:'kontur.journal.v1',as_of:day(asOf),rows}
   analyse(journal)
   return journal
+}
+
+
+// Purely local hints. Compare the complete counterparty, never a truncated
+// title, a normalised spelling, a model output or an exported Payee number.
+function exactPayee(value) {
+  return typeof value==='string' && value.length>1 && value.length<=160 &&
+    value===description(value) && !/^(?:unknown|unspecified|n\/a|unbekannt|-+)$/i.test(value)
+}
+
+export function repeatChoices(group,from) {
+  const start=group.rows[from]
+  if(!start?.repeatable || start.kind!=='purchase' || start.amount>=0 ||
+    start.pending || !MAC_CATEGORIES.has(start.category))return []
+  const months=new Map()
+  group.rows.forEach((row,i)=>{
+    if(!row.repeatable || row.hint!==start.hint || row.label!==start.label ||
+      row.amount!==start.amount)return
+    const month=row.date.slice(0,7)
+    months.set(month,months.has(month)?null:i)
+  })
+  if(months.get(start.date.slice(0,7))!==from)return []
+  const candidates=[...months.values()].filter(i=>i!==null && i!==from &&
+    !group.rows[i].pending && group.rows[i].kind==='review')
+  return candidates.sort((a,b)=>group.rows[b].date.localeCompare(group.rows[a].date)).slice(0,12)
+}
+
+export function applyChoices(group,from,requested) {
+  const allowed=new Set(repeatChoices(group,from))
+  requireValue(Array.isArray(requested) && requested.length && new Set(requested).size===requested.length &&
+    requested.every(i=>allowed.has(i)),'state')
+  const category=group.rows[from].category
+  const edits=requested.map(i=>({row:group.rows[i],was:group.rows[i].category}))
+  for(const {row} of edits){
+    row.kind='purchase'
+    row.category=category
+  }
+  // Undo is scoped to these choices. Preserve any subsequent manual correction.
+  let active=true
+  return ()=>{
+    if(!active)return
+    active=false
+    for(const {row,was} of edits){
+      if(row.kind==='purchase' && row.category===category){
+        row.kind='review'
+        row.category=was
+      }
+    }
+  }
 }

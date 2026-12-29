@@ -13,7 +13,8 @@
       "product_type": "ACCOUNT",
       "currency": "EUR",
       "entity_id": "00000000-0000-4000-8000-000000000001",
-      "entity_account_id": "00000000-0000-4000-8000-000000000002"
+      "entity_account_id": "00000000-0000-4000-8000-000000000002",
+      "counterparty": "Fictional cafe"
     },
     {
       "ref": "EXP-2",
@@ -40,6 +41,34 @@
       "currency": "EUR",
       "entity_id": "00000000-0000-4000-8000-000000000001",
       "entity_account_id": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "ref": "EXP-2026-10",
+      "type": "OUTFLOW",
+      "amount": 11.06,
+      "fees": 0.2,
+      "retentions": 0,
+      "name": "Fictional cafe",
+      "date": "2026-10-21T12:36:04+01:00",
+      "product_type": "ACCOUNT",
+      "currency": "EUR",
+      "entity_id": "00000000-0000-4000-8000-000000000001",
+      "entity_account_id": "00000000-0000-4000-8000-000000000002",
+      "counterparty": "Fictional cafe"
+    },
+    {
+      "ref": "EXP-2026-09",
+      "type": "OUTFLOW",
+      "amount": 11.06,
+      "fees": 0.2,
+      "retentions": 0,
+      "name": "Fictional cafe",
+      "date": "2026-09-21T12:36:04+01:00",
+      "product_type": "ACCOUNT",
+      "currency": "EUR",
+      "entity_id": "00000000-0000-4000-8000-000000000001",
+      "entity_account_id": "00000000-0000-4000-8000-000000000002",
+      "counterparty": "Fictional cafe"
     }
   ]
 }

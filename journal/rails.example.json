@@ -33,7 +33,8 @@
       "status": "booked",
       "booking_date": "2026-11-20",
       "title": "Fictional cafe",
-      "counterparty_kind": "external"
+      "counterparty_kind": "external",
+      "counterparty_name": "Fictional cafe"
     },
     {
       "source_type": "BankTransaction",
@@ -51,12 +52,50 @@
       "status": "booked",
       "booking_date": "2026-11-01",
       "title": "Test income"
+    },
+    {
+      "source_type": "BankTransaction",
+      "source_id": 4,
+      "bank_account_id": 50,
+      "amount": {
+        "currency": "EUR",
+        "cents": 890
+      },
+      "signed_amount": {
+        "currency": "EUR",
+        "cents": -890
+      },
+      "direction": "debit",
+      "status": "booked",
+      "booking_date": "2026-10-20",
+      "title": "Fictional cafe",
+      "counterparty_kind": "external",
+      "counterparty_name": "Fictional cafe"
+    },
+    {
+      "source_type": "BankTransaction",
+      "source_id": 5,
+      "bank_account_id": 50,
+      "amount": {
+        "currency": "EUR",
+        "cents": 890
+      },
+      "signed_amount": {
+        "currency": "EUR",
+        "cents": -890
+      },
+      "direction": "debit",
+      "status": "booked",
+      "booking_date": "2026-09-20",
+      "title": "Fictional cafe",
+      "counterparty_kind": "external",
+      "counterparty_name": "Fictional cafe"
     }
   ],
   "pagination": {
     "page": 1,
     "limit": 20,
-    "count": 3,
+    "count": 5,
     "pages": 1
   }
 }

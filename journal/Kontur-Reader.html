@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rF19JMxgKyMyGJ4vr0MOsguZ5EAtvrTIwk0z1LxWTpw='; style-src 'sha256-80nqyF+LrrQ+SySpgUFeUYBH7783fp8da6TYGeU2qkA='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z7S+9Luq8MnIjqkZ5QQ+ERSDRRTc2YsXI8bWBerWkxI='; style-src 'sha256-aOaXChlj//OHB+RrWjCTGz/NSr1VokNwBfKRZt9Qspk='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -120,6 +120,22 @@ button:disabled,select:disabled,button:disabled:hover{opacity:.55;cursor:default
 #try-sources{display:flex;gap:10px;align-items:center;font-size:.86rem;font-weight:550;color:var(--soft);flex-wrap:wrap;margin:-8px 0 22px}
 #try-sources button{font-size:.81rem;min-height:34px;padding:6px 12px}
 @media(max-width:520px){#try-sources span{width:100%}#try-sources{gap:7px}}
+.repeat-slot{grid-column:1/-1;min-width:0;font-size:.85rem;margin-top:-8px}
+.repeat-slot details[open]{background:#eef5ff;border-radius:15px;padding:5px 14px 14px}
+.repeat-slot summary{padding:9px 0;color:#184da9;font-size:.84rem;cursor:pointer}
+.repeat-slot p{font-size:.84rem;margin:3px 0 10px}
+.repeat-slot label{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;min-height:41px;cursor:pointer;font-variant-numeric:tabular-nums;border-top:1px solid var(--rule)}
+.repeat-slot label b{text-align:right;overflow-wrap:anywhere}
+.repeat-slot input{margin:0;width:19px;height:19px;accent-color:var(--blue)}
+.repeat-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#154783;font-size:.82rem;padding:6px 0 0}
+.repeat-actions button{font-size:.82rem;min-height:36px;white-space:normal}
+@media(max-width:420px){.repeat-slot label{font-size:.77rem;gap:6px}.repeat-slot details[open]{padding-inline:9px}}
+
+@media(min-width:930px){
+  .repeat-slot details[open] label{max-width:33rem}
+  .repeat-slot details[open] p{float:right;margin:4px 0 12px 24px;width:34%;padding-left:22px;border-left:1px solid #294c7a25}
+  .repeat-slot details[open]::after{display:block;content:"";clear:both}
+}
 </style>
 </head>
 <body>
@@ -478,6 +494,7 @@ function railsItem(t){
   return {identity:String(t.source_id),key:String(t.bank_account_id),date:day(t.booking_date),
     amount:signed,currency:t.amount.currency,sourcePending:t.status==='pending',
     hint:t.counterparty_kind==='self' ? 'internal' : t.direction,
+    repeatable:t.direction==='debit' && t.counterparty_kind==='external' && exactPayee(t.counterparty_name),
     label:description(t.counterparty_name || t.title)}
 }
 function finanzeItem(t){
@@ -496,6 +513,7 @@ function finanzeItem(t){
   return {identity:JSON.stringify([idString(t.entity_id),idString(t.ref)]),
     rowID:t.id==null ? null : idString(t.id),key,date:day(t.date,true),amount:out ? -net : net,currency:t.currency,
     sourcePending:t.status==='pending',hint:t.transfer_pair||t.linked_tx||t.type.startsWith('TRANSFER_')?'internal':t.type,
+    repeatable:t.type==='OUTFLOW' && !t.transfer_pair && !t.linked_tx && exactPayee(t.counterparty),
     label:description(t.counterparty||t.name)}
 }
 function pageInfo(doc){
@@ -547,7 +565,7 @@ function savedPages(buffers){
       const id=JSON.stringify([r.key,r.currency])
       if(!groups.has(id))groups.set(id,{index:groups.size+1,currency:r.currency,rows:[]})
       groups.get(id).rows.push({date:r.date,amount:r.amount,kind:r.sourcePending?'pending':'review',
-        pending:r.sourcePending,hint:r.hint,label:r.label,category:'other'})
+        pending:r.sourcePending,repeatable:r.repeatable,hint:r.hint,label:r.label,category:'other'})
     }
   }
   requireValue(count && (fin||first.count===count),'pages')
@@ -592,6 +610,55 @@ function reviewJournal(group,asOf){
   const journal={schema:'kontur.journal.v1',as_of:day(asOf),rows}
   analyse(journal)
   return journal
+}
+
+
+// Purely local hints. Compare the complete counterparty, never a truncated
+// title, a normalised spelling, a model output or an exported Payee number.
+function exactPayee(value) {
+  return typeof value==='string' && value.length>1 && value.length<=160 &&
+    value===description(value) && !/^(?:unknown|unspecified|n\/a|unbekannt|-+)$/i.test(value)
+}
+
+function repeatChoices(group,from) {
+  const start=group.rows[from]
+  if(!start?.repeatable || start.kind!=='purchase' || start.amount>=0 ||
+    start.pending || !MAC_CATEGORIES.has(start.category))return []
+  const months=new Map()
+  group.rows.forEach((row,i)=>{
+    if(!row.repeatable || row.hint!==start.hint || row.label!==start.label ||
+      row.amount!==start.amount)return
+    const month=row.date.slice(0,7)
+    months.set(month,months.has(month)?null:i)
+  })
+  if(months.get(start.date.slice(0,7))!==from)return []
+  const candidates=[...months.values()].filter(i=>i!==null && i!==from &&
+    !group.rows[i].pending && group.rows[i].kind==='review')
+  return candidates.sort((a,b)=>group.rows[b].date.localeCompare(group.rows[a].date)).slice(0,12)
+}
+
+function applyChoices(group,from,requested) {
+  const allowed=new Set(repeatChoices(group,from))
+  requireValue(Array.isArray(requested) && requested.length && new Set(requested).size===requested.length &&
+    requested.every(i=>allowed.has(i)),'state')
+  const category=group.rows[from].category
+  const edits=requested.map(i=>({row:group.rows[i],was:group.rows[i].category}))
+  for(const {row} of edits){
+    row.kind='purchase'
+    row.category=category
+  }
+  // Undo is scoped to these choices. Preserve any subsequent manual correction.
+  let active=true
+  return ()=>{
+    if(!active)return
+    active=false
+    for(const {row,was} of edits){
+      if(row.kind==='purchase' && row.category===category){
+        row.kind='review'
+        row.category=was
+      }
+    }
+  }
 }
 
 // Bundled with journal.mjs by build.mjs. All text from files uses textContent.
@@ -853,6 +920,7 @@ function createdDate(){
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 }
 function eraseSource(){
+  lastBatch=null
   sourceData=null
   groupIndex=offset=0
   inReview=false
@@ -889,6 +957,73 @@ function buildChoice(sel,label,key,selectedValue){
   o.value=key
   o.selected=key===selectedValue
 }
+
+// The review step never classifies an entry on file open. A user decision on
+// a single purchase can be extended to selected, visible rows in this account.
+let lastBatch=null
+function drawRepeats() {
+  if(!sourceData||!inReview)return
+  const g=groupNow()
+  for(const slot of $('source-rows').querySelectorAll('.repeat-slot')){
+    const index=Number(slot.dataset.index),data=g.rows[index]
+    const candidates=repeatChoices(g,index)
+    const canUndo=lastBatch?.group===g && lastBatch.from===index
+    slot.replaceChildren()
+    slot.hidden=!canUndo&&!candidates.length
+    if(canUndo){
+      const bar=append(slot,'div')
+      bar.className='repeat-actions'
+      const note=append(bar,'span',lastBatch.count+tr(' more assigned',' weitere zugeordnet'))
+      note.setAttribute('role','status')
+      const undo=append(bar,'button',tr('Undo','Rückgängig'))
+      undo.type='button'
+      undo.addEventListener('click',()=>{
+        lastBatch.undo()
+        lastBatch=null
+        drawSource()
+        $('row-type-'+index).focus({preventScroll:true})
+        $('notice').textContent=tr('Assignments undone.','Zuordnungen rückgängig gemacht.')
+      })
+    }
+    if(!candidates.length)continue
+    const details=append(slot,'details')
+    append(details,'summary',tr('Review similar debits','Gleiche Abbuchungen prüfen')+' ('+candidates.length+')')
+    const cat=tr(...categoryNames.get(data.category))
+    append(details,'p',tr('Same payee and amount in other months. Check each date against your statement. Apply “','Gleicher Empfänger und Betrag in anderen Monaten. Prüfe die Daten am Kontoauszug. „')+
+      cat+tr('” only to confirmed purchases.','“ nur für bestätigte Käufe übernehmen.'))
+    const pick=new Set()
+    for(const i of candidates){
+      const row=g.rows[i],label=append(details,'label')
+      const box=append(label,'input')
+      box.type='checkbox'
+      append(label,'span',row.date)
+      append(label,'b',money(row.amount,false,true,g.currency))
+      box.addEventListener('change',()=>{
+        if(box.checked)pick.add(i)
+        else pick.delete(i)
+        update()
+      })
+    }
+    const actions=append(details,'div')
+    actions.className='repeat-actions'
+    const apply=append(actions,'button')
+    apply.type='button'
+    apply.className='primary'
+    const update=()=>{
+      apply.disabled=!pick.size
+      apply.textContent=tr('Apply to selection','Auswahl übernehmen')+' ('+pick.size+')'
+    }
+    update()
+    apply.addEventListener('click',()=>{
+      if(!pick.size || !slot.isConnected || groupNow()!==g || !inReview)return
+      const undo=applyChoices(g,index,[...pick])
+      lastBatch={group:g,from:index,count:pick.size,undo}
+      drawSource()
+      $('match-'+index).querySelector('button').focus({preventScroll:true})
+    })
+  }
+}
+
 function drawSource(){
   $('try-sources').hidden=!hosted || !!sourceData
   $('other-files').hidden=!canOpen || !!sourceData
@@ -896,8 +1031,14 @@ function drawSource(){
   $('intake').hidden=!inReview
   $('review-actions').hidden=!sourceData||inReview
   if(!sourceData || !inReview) return
+  $('info').textContent=sample?
+    tr('Choose “Purchase” and “Coffee” on the café debit. Then review the two matching months.',
+       'Wähle bei der Abbuchung aus dem Café „Kauf“ und „Kaffee“. Prüfe dann die beiden weiteren Monate.'):
+    tr('You are working on a local copy. The original stays unchanged.',
+       'Du prüfst eine lokale Kopie. Die Originaldatei bleibt unverändert.')
   const g=groupNow(),end=Math.min(offset+pageSize,g.rows.length)
   $('forget').hidden=!!sample
+  $('reveal').closest('label').hidden=!!sample
   $('src-heading').textContent=sourceData.provider+(sample ? tr(' · Sample data',' · Beispieldaten') : tr(' · Review a copy',' · Kopie prüfen'))
   $('src-note').textContent=tr('Only assign confirmed entries. Unresolved items stay out of totals. ','Ordne nur bestätigte Buchungen zu. Ungeklärte Zeilen zählen nicht zu den Summen. ')+
     (sourceData.provider==='Finanze'?tr('These results do not establish settlement. Check the date, fees and booking status against your statement.','Hier fehlt der Buchungsnachweis. Prüfe Datum, Gebühren und Status am Kontoauszug.'):
@@ -919,8 +1060,9 @@ function drawSource(){
     amount.className='number'
     const desc=data.pending?tr(...kinds.pending):tr(...hints[data.hint])
     append(first,'small',desc)
-    if($('reveal').checked && data.label)append(first,'bdi',data.label)
+    if((sample||$('reveal').checked) && data.label)append(first,'bdi',data.label)
     const type=append(row,'select')
+    type.id='row-type-'+index
     type.setAttribute('aria-label',tr('Treatment for entry ','Art der Buchung ')+(index+1))
     for(const k of permittedKinds(data))buildChoice(type,tr(...kinds[k]),k,data.kind)
     type.disabled=data.pending
@@ -932,10 +1074,25 @@ function drawSource(){
       if(category.disabled)category.value=data.category='other'
     }
     update()
-    type.addEventListener('change',()=>{data.kind=type.value;update();updateCount()})
-    category.addEventListener('change',()=>{data.category=category.value})
+    const slot=append(row,'div')
+    slot.className='repeat-slot'
+    slot.id='match-'+index
+    slot.dataset.index=String(index)
+    type.addEventListener('change',()=>{
+      lastBatch=null
+      data.kind=type.value
+      update()
+      updateCount()
+      drawRepeats()
+    })
+    category.addEventListener('change',()=>{
+      lastBatch=null
+      data.category=category.value
+      drawRepeats()
+    })
   }
   updateCount()
+  drawRepeats()
 }
 function reviewFocus(){
   drawSource()
@@ -1008,7 +1165,7 @@ $('source-files').addEventListener('change',async e=>{
 
 function tryProvider(key) {
   if (!hosted || !['finanze','rails'].includes(key))return
-  const wire=key==='finanze'?'ewogICJwYWdlIjogMSwKICAibGltaXQiOiAxMCwKICAidHJhbnNhY3Rpb25zIjogWwogICAgewogICAgICAicmVmIjogIkVYUC0zIiwKICAgICAgInR5cGUiOiAiT1VURkxPVyIsCiAgICAgICJhbW91bnQiOiAxMS4wNiwKICAgICAgImZlZXMiOiAwLjIsCiAgICAgICJyZXRlbnRpb25zIjogMCwKICAgICAgIm5hbWUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTIxVDEyOjM2OjA0KzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTIiLAogICAgICAidHlwZSI6ICJUUkFOU0ZFUl9PVVQiLAogICAgICAiYW1vdW50IjogMjAsCiAgICAgICJmZWVzIjogMCwKICAgICAgInJldGVudGlvbnMiOiAwLAogICAgICAibmFtZSI6ICJJbGx1c3RyYXRpdmUgdHJhbnNmZXIiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTExVDEyOjE1OjM4KzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTEiLAogICAgICAidHlwZSI6ICJJTlRFUkVTVCIsCiAgICAgICJhbW91bnQiOiA1LjAyLAogICAgICAiZmVlcyI6IDAsCiAgICAgICJyZXRlbnRpb25zIjogMC4zNCwKICAgICAgIm5hbWUiOiAiVGVzdCBpbnRlcmVzdCIsCiAgICAgICJkYXRlIjogIjIwMjYtMTEtMDFUMDA6MDU6MDArMDE6MDAiLAogICAgICAicHJvZHVjdF90eXBlIjogIkFDQ09VTlQiLAogICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgImVudGl0eV9pZCI6ICIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLAogICAgICAiZW50aXR5X2FjY291bnRfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIgogICAgfQogIF0KfQo=':'ewogICJkYXRhIjogWwogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDMsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxNDk1CiAgICAgIH0sCiAgICAgICJzaWduZWRfYW1vdW50IjogewogICAgICAgICJjdXJyZW5jeSI6ICJFVVIiLAogICAgICAgICJjZW50cyI6IC0xNDk1CiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiZGViaXQiLAogICAgICAic3RhdHVzIjogInBlbmRpbmciLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjIiLAogICAgICAidGl0bGUiOiAiSWxsdXN0cmF0aXZlIHBlbmRpbmcgcHVyY2hhc2UiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDIsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiA4OTAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogLTg5MAogICAgICB9LAogICAgICAiZGlyZWN0aW9uIjogImRlYml0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjAiLAogICAgICAidGl0bGUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiY291bnRlcnBhcnR5X2tpbmQiOiAiZXh0ZXJuYWwiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDEsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxODkwMDAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogMTg5MDAwCiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiY3JlZGl0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMDEiLAogICAgICAidGl0bGUiOiAiVGVzdCBpbmNvbWUiCiAgICB9CiAgXSwKICAicGFnaW5hdGlvbiI6IHsKICAgICJwYWdlIjogMSwKICAgICJsaW1pdCI6IDIwLAogICAgImNvdW50IjogMywKICAgICJwYWdlcyI6IDEKICB9Cn0K'
+  const wire=key==='finanze'?'ewogICJwYWdlIjogMSwKICAibGltaXQiOiAxMCwKICAidHJhbnNhY3Rpb25zIjogWwogICAgewogICAgICAicmVmIjogIkVYUC0zIiwKICAgICAgInR5cGUiOiAiT1VURkxPVyIsCiAgICAgICJhbW91bnQiOiAxMS4wNiwKICAgICAgImZlZXMiOiAwLjIsCiAgICAgICJyZXRlbnRpb25zIjogMCwKICAgICAgIm5hbWUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTIxVDEyOjM2OjA0KzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIsCiAgICAgICJjb3VudGVycGFydHkiOiAiRmljdGlvbmFsIGNhZmUiCiAgICB9LAogICAgewogICAgICAicmVmIjogIkVYUC0yIiwKICAgICAgInR5cGUiOiAiVFJBTlNGRVJfT1VUIiwKICAgICAgImFtb3VudCI6IDIwLAogICAgICAiZmVlcyI6IDAsCiAgICAgICJyZXRlbnRpb25zIjogMCwKICAgICAgIm5hbWUiOiAiSWxsdXN0cmF0aXZlIHRyYW5zZmVyIiwKICAgICAgImRhdGUiOiAiMjAyNi0xMS0xMVQxMjoxNTozOCswMTowMCIsCiAgICAgICJwcm9kdWN0X3R5cGUiOiAiQUNDT1VOVCIsCiAgICAgICJjdXJyZW5jeSI6ICJFVVIiLAogICAgICAiZW50aXR5X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMSIsCiAgICAgICJlbnRpdHlfYWNjb3VudF9pZCI6ICIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDIiCiAgICB9LAogICAgewogICAgICAicmVmIjogIkVYUC0xIiwKICAgICAgInR5cGUiOiAiSU5URVJFU1QiLAogICAgICAiYW1vdW50IjogNS4wMiwKICAgICAgImZlZXMiOiAwLAogICAgICAicmV0ZW50aW9ucyI6IDAuMzQsCiAgICAgICJuYW1lIjogIlRlc3QgaW50ZXJlc3QiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTAxVDAwOjA1OjAwKzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTIwMjYtMTAiLAogICAgICAidHlwZSI6ICJPVVRGTE9XIiwKICAgICAgImFtb3VudCI6IDExLjA2LAogICAgICAiZmVlcyI6IDAuMiwKICAgICAgInJldGVudGlvbnMiOiAwLAogICAgICAibmFtZSI6ICJGaWN0aW9uYWwgY2FmZSIsCiAgICAgICJkYXRlIjogIjIwMjYtMTAtMjFUMTI6MzY6MDQrMDE6MDAiLAogICAgICAicHJvZHVjdF90eXBlIjogIkFDQ09VTlQiLAogICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgImVudGl0eV9pZCI6ICIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLAogICAgICAiZW50aXR5X2FjY291bnRfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIiwKICAgICAgImNvdW50ZXJwYXJ0eSI6ICJGaWN0aW9uYWwgY2FmZSIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTIwMjYtMDkiLAogICAgICAidHlwZSI6ICJPVVRGTE9XIiwKICAgICAgImFtb3VudCI6IDExLjA2LAogICAgICAiZmVlcyI6IDAuMiwKICAgICAgInJldGVudGlvbnMiOiAwLAogICAgICAibmFtZSI6ICJGaWN0aW9uYWwgY2FmZSIsCiAgICAgICJkYXRlIjogIjIwMjYtMDktMjFUMTI6MzY6MDQrMDE6MDAiLAogICAgICAicHJvZHVjdF90eXBlIjogIkFDQ09VTlQiLAogICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgImVudGl0eV9pZCI6ICIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLAogICAgICAiZW50aXR5X2FjY291bnRfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIiwKICAgICAgImNvdW50ZXJwYXJ0eSI6ICJGaWN0aW9uYWwgY2FmZSIKICAgIH0KICBdCn0K':'ewogICJkYXRhIjogWwogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDMsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxNDk1CiAgICAgIH0sCiAgICAgICJzaWduZWRfYW1vdW50IjogewogICAgICAgICJjdXJyZW5jeSI6ICJFVVIiLAogICAgICAgICJjZW50cyI6IC0xNDk1CiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiZGViaXQiLAogICAgICAic3RhdHVzIjogInBlbmRpbmciLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjIiLAogICAgICAidGl0bGUiOiAiSWxsdXN0cmF0aXZlIHBlbmRpbmcgcHVyY2hhc2UiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDIsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiA4OTAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogLTg5MAogICAgICB9LAogICAgICAiZGlyZWN0aW9uIjogImRlYml0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjAiLAogICAgICAidGl0bGUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiY291bnRlcnBhcnR5X2tpbmQiOiAiZXh0ZXJuYWwiLAogICAgICAiY291bnRlcnBhcnR5X25hbWUiOiAiRmljdGlvbmFsIGNhZmUiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDEsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxODkwMDAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogMTg5MDAwCiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiY3JlZGl0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMDEiLAogICAgICAidGl0bGUiOiAiVGVzdCBpbmNvbWUiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDQsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiA4OTAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogLTg5MAogICAgICB9LAogICAgICAiZGlyZWN0aW9uIjogImRlYml0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTAtMjAiLAogICAgICAidGl0bGUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiY291bnRlcnBhcnR5X2tpbmQiOiAiZXh0ZXJuYWwiLAogICAgICAiY291bnRlcnBhcnR5X25hbWUiOiAiRmljdGlvbmFsIGNhZmUiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDUsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiA4OTAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogLTg5MAogICAgICB9LAogICAgICAiZGlyZWN0aW9uIjogImRlYml0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMDktMjAiLAogICAgICAidGl0bGUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiY291bnRlcnBhcnR5X2tpbmQiOiAiZXh0ZXJuYWwiLAogICAgICAiY291bnRlcnBhcnR5X25hbWUiOiAiRmljdGlvbmFsIGNhZmUiCiAgICB9CiAgXSwKICAicGFnaW5hdGlvbiI6IHsKICAgICJwYWdlIjogMSwKICAgICJsaW1pdCI6IDIwLAogICAgImNvdW50IjogNSwKICAgICJwYWdlcyI6IDEKICB9Cn0K'
   closeFile()
   sourceData=savedPages([Uint8Array.from(atob(wire),c=>c.charCodeAt(0))])
   sample=true

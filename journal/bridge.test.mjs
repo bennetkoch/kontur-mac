@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { savedPages, reviewJournal, reviewCSV, permittedKinds } from './bridge.mjs'
+import { savedPages, reviewJournal, reviewCSV, permittedKinds, repeatChoices, applyChoices } from './bridge.mjs'
 import { analyse, summaryOf } from './journal.mjs'
 
 const file=name=>JSON.parse(readFileSync(new URL(name+'.example.json',import.meta.url)))
@@ -9,11 +9,13 @@ const bytes=o=>Buffer.from(JSON.stringify(o))
 const convert=(...args)=>savedPages(args.map(bytes))
 function rails(changes={}) {
   const data=file('rails')
+  data.pagination.count=data.data.length=3
   Object.assign(data.data[1],changes)
   return data
 }
 function finanze(changes={}) {
   const data=file('finanze')
+  data.transactions.length=3
   Object.assign(data.transactions[0],changes)
   return data
 }
@@ -95,4 +97,69 @@ test('no provider text, IDs, formulas or hidden fields in generated files',()=>{
   g.rows[0].kind='review'
   g.rows[0].category='=2+5'
   assert.throws(()=>reviewCSV(g))
+})
+test('repeat previews require individual choices and do not persist counterparty names',()=>{
+  for(const provider of ['finanze','rails']){
+    const g=convert(file(provider)).groups[0], from=provider==='rails'?1:0
+    assert.deepEqual(repeatChoices(g,from),[])
+    Object.assign(g.rows[from],{kind:'purchase',category:'coffee'})
+    const snapshot=reviewCSV(g)
+    assert.deepEqual(repeatChoices(g,from),[3,4])
+    assert.equal(reviewCSV(g),snapshot)
+    for(const invalid of [[],[from],[3,3],[3,20],[3,2]])assert.throws(()=>applyChoices(g,from,invalid),/state/)
+    assert.equal(reviewCSV(g),snapshot)
+    const undo=applyChoices(g,from,[4])
+    assert.equal(g.rows[4].category,'coffee')
+    assert.equal(g.rows[3].kind,'review')
+    assert.deepEqual(repeatChoices(g,from),[3])
+    assert.throws(()=>applyChoices(g,from,[3,4]),/state/)
+    assert.doesNotMatch(JSON.stringify(reviewJournal(g,'2026-12-01'))+reviewCSV(g),/Fictional|counterparty|repeatable/)
+    undo()
+    assert.equal(reviewCSV(g),snapshot)
+    const revert=applyChoices(g,from,[3,4])
+    g.rows[4].category='sport'
+    revert()
+    assert.equal(g.rows[4].category,'sport')
+    assert.equal(g.rows[3].kind,'review')
+    assert.equal(g.rows[from].kind,'purchase')
+  }
+})
+test('duplicate months, transfers, pending debits, imprecise and ambiguous names never become suggestions',()=>{
+  const variants=[
+    {counterparty:null},{counterparty:'Fictional cafe '},{counterparty:'Fictional Cafe'},
+    {counterparty:'Fictional\u200ecafe'},{status:'pending'},{linked_tx:'other'},
+    {transfer_pair:{other:true}},{type:'INFLOW'},{entity_account_id:'elsewhere'},
+    {date:'2026-11-02'},{currency:'USD'},{fees:0.21},
+  ]
+  for(const change of variants){
+    const doc=file('finanze')
+    Object.assign(doc.transactions[3],change)
+    const g=convert(doc).groups[0]
+    g.rows[0].kind='purchase'
+    assert.deepEqual(repeatChoices(g,0).map(i=>g.rows[i].date),change.date?[]:['2026-09-21'])
+  }
+  const doc=file('rails')
+  doc.data[3].counterparty_kind='self'
+  doc.data[4].counterparty_kind='unknown'
+  const g=convert(doc).groups[0]
+  g.rows[1].kind='purchase'
+  assert.deepEqual(repeatChoices(g,1),[])
+  const f=file('finanze')
+  for(const m of f.transactions)m.counterparty='a'.repeat(180)
+  const g2=convert(f).groups[0]
+  g2.rows[0].kind='purchase'
+  assert.deepEqual(repeatChoices(g2,0),[])
+})
+test('repeat list only offers twelve inspectable months at a time',()=>{
+  const doc=file('rails')
+  for(let i=0;i<18;i++)doc.data.push({...doc.data[1],source_id:20+i,booking_date:new Date(Date.UTC(2023,i,12)).toISOString().slice(0,10)})
+  doc.pagination.count=doc.data.length
+  doc.pagination.limit=50
+  const g=convert(doc).groups[0]
+  g.rows[1].kind='purchase'
+  const first=repeatChoices(g,1)
+  assert.equal(first.length,12)
+  assert.throws(()=>applyChoices(g,1,[5]),/state/)
+  applyChoices(g,1,first)
+  assert.equal(repeatChoices(g,1).length,8)
 })

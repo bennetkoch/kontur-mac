@@ -22,6 +22,14 @@ The two examples use invented data. The file adapters are experimental and were 
 4. **Save CSV for Mac** creates a file for local import in Kontur. It includes the dates and amounts of all rows of the chosen group, with neutral payee labels. Repeated labels can still reveal patterns. Import it as a new source. Kontur may flag similar rows for further review. The importer needs at least one non-pending row in a closed month.
 5. **Review totals → Save full journal** saves a working copy for this group. **Export monthly totals** only exports the selected month’s summary. These files are plaintext. Closing, reloading or opening a different file discards unsaved decisions. Save each account separately.
 
+### Review similar debits
+
+In either example, choose **Purchase → Coffee** on the café debit and expand **Review similar debits**. Check only the dates you recognise, then apply the selection. **Undo** reverses the last batch before your next assignment. No rule is saved.
+
+A suggestion needs the same account, currency, complete counterparty name and exact debit amount. Each candidate must be the only such debit in its month. The reader excludes pending, previously assigned and transfer-marked rows. A missing counterparty or a truncated name is insufficient. Up to twelve other months are shown per step. A match does not establish that two purchases were for the same purpose.
+
+### Supported responses
+
 | Saved JSON | Accepted subset | Deliberate limits |
 | --- | --- | --- |
 | [Finanze example](finanze.example.json) | The bare result object of [search_transactions](https://github.com/finanze/finanze/blob/d1ea3ca158f55bb8954fdfbdf10b4205ad3994b2/finanze/infrastructure/mcp/tools/transactions.py#L128-L190) with page, limit and transactions. Account movements only. | Requires an entity ID, account ID, reference, gross amount, fees and withholding. The reader follows the [documented amount direction](https://github.com/finanze/finanze/blob/d1ea3ca158f55bb8954fdfbdf10b4205ad3994b2/finanze/domain/transactions.py#L240-L257) for supported movements and rejects conflicting net amounts. A final full page requires the next page, even if empty. No settlement status is inferred. |
@@ -36,6 +44,8 @@ The original files remain the record of what the providers returned. There is no
 [Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#rails)
 
 Die Beispiele sind frei erfunden. Ordne etwa eine Belastung als Kauf ein und wähle eine Kategorie. **Summen prüfen** zeigt die Auswirkung. Der heruntergeladene Leser verarbeitet auch bereits gespeicherte JSON-Antworten der oben genannten Formate. Er verbindet sich mit keinem Anbieter. Wähle alle Seiten derselben Abfrage. Prüfe Buchungsstatus, Datum und Betrag anhand der Quelle. **CSV für Mac sichern** erstellt pro Gruppe eine Datei mit neutralen Namen für den lokalen Import. Speichere die unverschlüsselten Dateien in einem privaten Ordner.
+
+Bei der Café-Abbuchung kannst du **Kauf → Kaffee → Gleiche Abbuchungen prüfen** wählen. Markiere die passenden Daten und bestätige die Auswahl. **Rückgängig** nimmt die letzte Sammelzuordnung zurück, solange du noch keine weitere Zuordnung geändert hast. Der Leser speichert keine Regel.
 
 ## A small interface
 
