@@ -1,10 +1,10 @@
-[![Kontur for Mac. Your bank data, ready for AI agents. You decide what they see.](assets/kontur-mac.png)](https://bennetkoch.github.io/kontur-mac/)
+[![Kontur for Mac. Agentic Finance. API first. The data is yours.](assets/kontur-mac.png)](https://bennetkoch.github.io/kontur-mac/)
 
 # Kontur for Mac
 
 **[Download for Mac ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip)**   ·   [Interactive demo](https://bennetkoch.github.io/kontur-mac/#demo)   ·   [Agent API](https://bennetkoch.github.io/kontur-mac/#api)   ·   [Deutsch](README.de.md)
 
-Kontur is an **AI-native, API-first banking app** for your own data. Ask an agent how your spending changed or what it would take to save more. Kontur runs the calculations on your Mac through eight read-only tools for the Model Context Protocol (MCP).
+**Where could you save €150 a month without giving up travel?** Kontur brings your own bank data to your AI agent through a local API. Ask an agent how your spending changed or what it would take to save more. Kontur runs the calculations on your Mac through eight read-only tools for the Model Context Protocol (MCP).
 
 > What would I save if I ordered in four times a month and spent €6 on each meal I cooked instead?
 

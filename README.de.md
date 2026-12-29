@@ -2,7 +2,7 @@
 
 **[Für Mac laden ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip)**   ·   [Interaktive Demo](https://bennetkoch.github.io/kontur-mac/?lang=de#demo)   ·   [Agenten-API](https://bennetkoch.github.io/kontur-mac/?lang=de#api)   ·   [English](README.md)
 
-Mit Kontur arbeitest du auf dem Mac mit deinen eigenen Finanzdaten. Ein KI-Agent kann dir erklären, warum sich deine Ausgaben verändert haben oder wie du ein Sparziel erreichst. Dafür stellt Kontur über das Model Context Protocol (MCP) acht lokale Werkzeuge mit Lesezugriff bereit.
+**Wo kannst du 150 € im Monat sparen, ohne auf Reisen zu verzichten?** Kontur verbindet deinen KI-Agenten über eine lokale API mit deinen eigenen Bankdaten. Ein KI-Agent kann dir erklären, warum sich deine Ausgaben verändert haben oder wie du ein Sparziel erreichst. Dafür stellt Kontur über das Model Context Protocol (MCP) acht lokale Werkzeuge mit Lesezugriff bereit.
 
 > Was spare ich, wenn ich höchstens viermal pro Monat bestelle und jede selbst gekochte Mahlzeit 6 € kostet?
 
