@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "source_type": "BankTransaction",
+      "source_id": 3,
+      "bank_account_id": 50,
+      "amount": {
+        "currency": "EUR",
+        "cents": 1495
+      },
+      "signed_amount": {
+        "currency": "EUR",
+        "cents": -1495
+      },
+      "direction": "debit",
+      "status": "pending",
+      "booking_date": "2026-11-22",
+      "title": "Illustrative pending purchase"
+    },
+    {
+      "source_type": "BankTransaction",
+      "source_id": 2,
+      "bank_account_id": 50,
+      "amount": {
+        "currency": "EUR",
+        "cents": 890
+      },
+      "signed_amount": {
+        "currency": "EUR",
+        "cents": -890
+      },
+      "direction": "debit",
+      "status": "booked",
+      "booking_date": "2026-11-20",
+      "title": "Fictional cafe",
+      "counterparty_kind": "external"
+    },
+    {
+      "source_type": "BankTransaction",
+      "source_id": 1,
+      "bank_account_id": 50,
+      "amount": {
+        "currency": "EUR",
+        "cents": 189000
+      },
+      "signed_amount": {
+        "currency": "EUR",
+        "cents": 189000
+      },
+      "direction": "credit",
+      "status": "booked",
+      "booking_date": "2026-11-01",
+      "title": "Test income"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "count": 3,
+    "pages": 1
+  }
+}

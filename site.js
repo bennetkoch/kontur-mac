@@ -161,6 +161,7 @@
   function translate() {
     root.lang = lang;
     one('#journal-demo').href = 'journal/Kontur-Reader.html'+t('', '?lang=de');
+    for (const provider of ['finanze','rails']) one('#show-'+provider).href = one('#journal-demo').getAttribute('href')+'#'+provider;
     document.title = t(title, 'Kontur für Mac — Finanzen mit KI-Agenten. Die Daten gehören dir.');
     desc.content = t(description, 'Die API-first-Banking-App für Mac. Verbinde KI-Agenten über acht lokale MCP-Werkzeuge mit deinen Finanzdaten. Vergleiche Ausgaben und teste deinen Plan.');
     text.forEach(([node, en, de]) => { node.textContent = t(en, de); });

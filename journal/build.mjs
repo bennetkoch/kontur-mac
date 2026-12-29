@@ -10,8 +10,12 @@ const sample = readFileSync(file('example.json'))
 const demo = analyse(parseJournal(sample))
 if (demo.named || demo.rows !== 340 || demo.accounts !== 1 || !/^[\x00-\x7F]+$/.test(sample.toString())) throw Error('Unexpected sample')
 if (JSON.stringify(summaryOf(demo.months[0])) !== JSON.stringify(JSON.parse(read('month.example.json')))) throw Error('Check demo totals')
+const bridge=read('bridge.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
+const demoSource=read('review.js')
+  .replace('{{FINANZE}}',()=>readFileSync(file('finanze.example.json')).toString('base64'))
+  .replace('{{RAILS}}',()=>readFileSync(file('rails.example.json')).toString('base64'))
 const js = "'use strict';\n{\n"+read('journal.mjs').replace(/^export /gm,'')+
-  '\n\n'+read('reader.js').replace('{{DEMO}}',()=>sample.toString('base64'))+'\n}'
+  '\n'+bridge+'\n'+read('reader.js').replace('{{DEMO}}',()=>sample.toString('base64'))+'\n'+demoSource+'\nexample()\nif(hosted)tryProvider(location.hash.slice(1))\n}'
 const css = read('reader.css').replace('{{SKY}}',()=>image('horizon.webp','webp'))
 const mark = image('mark.svg','svg+xml')
 if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw Error('Unsafe inline content')

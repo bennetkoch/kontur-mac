@@ -31,6 +31,57 @@
     </div>
   </section>
   <noscript>Enable JavaScript to calculate totals offline. Für die lokale Berechnung ist JavaScript erforderlich.</noscript>
+  <div id="try-sources" hidden>
+    <span data-de="Mit Beispieldaten prüfen">Review sample data</span>
+    <button type="button" id="finanze">Finanze</button>
+    <button type="button" id="rails">Open Banking Rails</button>
+  </div>
+  <details id="other-files" hidden>
+    <summary data-de="Dateien aus Finanze oder Open Banking Rails prüfen">Review saved files from Finanze or Open Banking Rails</summary>
+    <p data-de="Wähle die JSON-Seiten einer einzigen Abfrage. Unterstützt werden Kontobewegungen aus Finanze (search_transactions) oder Bankbuchungen aus Open Banking Rails (/api/v1/transactions). Keine Zugangsdaten oder Backups öffnen.">Choose the JSON pages of one query. Use Finanze account movements (search_transactions) or Open Banking Rails bank rows (/api/v1/transactions). Never open credentials or backups here.</p>
+    <p data-de="Die Prüfung findet nur in dieser Datei statt. Beim Öffnen einer anderen Datei gehen ungesicherte Zuordnungen verloren.">Review happens in this local file. Opening a different file discards unsaved choices.</p>
+    <input id="source-files" type="file" multiple accept=".json,application/json" disabled hidden aria-label="JSON">
+    <button type="button" class="primary" id="choose-source" data-de="JSON-Dateien auswählen">Select JSON files</button>
+  </details>
+  <div id="review-actions" hidden>
+    <button id="src-back" type="button" data-de="Zuordnungen prüfen">Review assignments</button>
+    <button id="src-journal" type="button" data-de="Gesamtes Journal sichern">Save full journal</button>
+    <p data-de="Das Journal enthält alle Zeilen der gewählten Gruppe mit Datum und Betrag, ohne Namen. Unverschlüsselt.">The journal contains all dates and amounts for the selected group, without names. The file is unencrypted.</p>
+  </div>
+  <section id="intake" hidden aria-labelledby="src-heading">
+    <div class="intro-head">
+      <h2 id="src-heading" tabindex="-1"></h2>
+      <p id="src-note"></p>
+      <div class="group-line">
+        <label><span class="sr" data-de="Konto und Währung">Account and currency</span><select id="group"></select></label>
+        <span id="range-label"></span>
+        <label><input type="checkbox" id="reveal"> <span data-de="Originale Buchungstexte anzeigen">Show original descriptions</span></label>
+      </div>
+    </div>
+    <div class="entry titles" aria-hidden="true">
+      <span data-de="Datum und Quelle">Date and source</span>
+      <span class="number" data-de="Betrag">Amount</span>
+      <span data-de="Zuordnung">Treatment</span><span data-de="Kategorie">Category</span>
+    </div>
+    <div id="source-rows"></div>
+    <div class="pagination">
+      <button type="button" id="prev-rows" data-de="Zurück">Previous</button>
+      <span id="slice" role="status"></span>
+      <button type="button" id="next-rows" data-de="Weiter">Next</button>
+    </div>
+    <div class="review-end">
+      <div>
+        <strong id="src-status" role="status"></strong>
+        <p data-de="Die CSV enthält alle Beträge und Tage dieser Gruppe mit neutralen Namen. Offene Zeilen bleiben offen. Importiere die unverschlüsselte Datei als neue Quelle und prüfe mögliche Duplikate.">CSV includes every date and amount in this group with neutral payee labels. Unclassified rows remain unresolved. Import the unencrypted file as a new source and check for duplicates.</p>
+        <p data-de="Eine andere Datei oder das Schließen verwirft ungesicherte Zuordnungen.">Opening another file or closing discards unsaved choices.</p>
+        <p id="src-warning"></p>
+      </div>
+      <div class="files">
+        <button id="src-csv" type="button" data-de="CSV für Mac sichern">Save CSV for Mac</button>
+        <button id="src-view" class="primary" type="button" data-de="Summen prüfen">Review totals</button>
+      </div>
+    </div>
+  </section>
   <div id="warning" role="alert"></div>
   <div id="notice" class="sr" role="status" aria-live="polite"></div>
   <section id="results" hidden aria-labelledby="headline">

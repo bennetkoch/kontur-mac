@@ -1,0 +1,45 @@
+{
+  "page": 1,
+  "limit": 10,
+  "transactions": [
+    {
+      "ref": "EXP-3",
+      "type": "OUTFLOW",
+      "amount": 11.06,
+      "fees": 0.2,
+      "retentions": 0,
+      "name": "Fictional cafe",
+      "date": "2026-11-21T12:36:04+01:00",
+      "product_type": "ACCOUNT",
+      "currency": "EUR",
+      "entity_id": "00000000-0000-4000-8000-000000000001",
+      "entity_account_id": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "ref": "EXP-2",
+      "type": "TRANSFER_OUT",
+      "amount": 20,
+      "fees": 0,
+      "retentions": 0,
+      "name": "Illustrative transfer",
+      "date": "2026-11-11T12:15:38+01:00",
+      "product_type": "ACCOUNT",
+      "currency": "EUR",
+      "entity_id": "00000000-0000-4000-8000-000000000001",
+      "entity_account_id": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "ref": "EXP-1",
+      "type": "INTEREST",
+      "amount": 5.02,
+      "fees": 0,
+      "retentions": 0.34,
+      "name": "Test interest",
+      "date": "2026-11-01T00:05:00+01:00",
+      "product_type": "ACCOUNT",
+      "currency": "EUR",
+      "entity_id": "00000000-0000-4000-8000-000000000001",
+      "entity_account_id": "00000000-0000-4000-8000-000000000002"
+    }
+  ]
+}

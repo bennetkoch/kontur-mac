@@ -10,11 +10,11 @@ const locale = () => tr('en-IE','de-DE')
 function monthName(m,short=false,withYear=true) {
   return new Date(m+'-01T12:00:00Z').toLocaleDateString(locale(),{month:short?'short':'long',year:withYear?'numeric':undefined,timeZone:'UTC'}).replace(/\.$/,'')
 }
-function money(amount, signed=false, unit=true) {
+function money(amount, signed=false, unit=true,currency=selected?.currency) {
   const sign = amount < 0 ? '−' : signed && amount > 0 ? '+' : ''
   // Keep the last two digits exact even near the safe-integer limit.
   const absolute = BigInt(Math.abs(amount))
-  const parts = new Intl.NumberFormat(locale(), {style:unit?'currency':'decimal',currency:selected.currency,
+  const parts = new Intl.NumberFormat(locale(), {style:unit?'currency':'decimal',currency,
     minimumFractionDigits:2,maximumFractionDigits:2}).formatToParts(absolute/100n)
   return sign + parts.map(p => p.type==='fraction' ? String(absolute%100n).padStart(2,'0') : p.value).join('')
 }
@@ -49,8 +49,8 @@ function controls() {
   $('load').hidden = !canOpen
   $('pick').disabled = !canOpen
   $('download').hidden = !hosted
-  $('reset').hidden = !!sample
-  $('forget').hidden = !model || sample
+  $('reset').hidden = !!sample && !sourceData
+  $('forget').hidden = (!model && !sourceData) || sample
   $('info').textContent = hosted ?
     tr('Try the sample here. To open your own journal, download the reader and open the HTML file on your device.',
        'Hier siehst du das Beispiel. Für dein eigenes Journal lade den Leser herunter und öffne die HTML-Datei auf deinem Gerät.') :
@@ -63,6 +63,15 @@ function controls() {
     amount:tr('Invalid amount or total outside the exact integer range.','Ungültiger Betrag oder Summe außerhalb des präzisen Zahlenbereichs.'),
     date:tr('The journal contains an invalid date.','Das Journal enthält ein ungültiges Datum.'),
     label:tr('Unsupported or ambiguous text in the file.','Unzulässiger oder mehrdeutiger Text in der Datei.'),
+    provider:tr('Choose a saved Finanze account query or Open Banking Rails transaction response in JSON.','Wähle eine gespeicherte Finanze-Kontoabfrage oder eine Transaktionsantwort von Open Banking Rails als JSON.'),
+    state:tr('Unknown direction, type or status. No rows were imported.','Unbekannte Richtung, Art oder Status. Keine Zeile wurde übernommen.'),
+    duplicate:tr('The source contains duplicate fields or rows.','Die Quelle enthält doppelte Felder oder Buchungen.'),
+    pages:tr('Check the order and completeness of the pages. A full final Finanze page needs the next page, even if empty.','Prüfe die Reihenfolge und Vollständigkeit der Seiten. Nach einer vollen letzten Finanze-Seite ist die Folgeseite nötig, auch wenn sie leer ist.'),
+    bridgeSize:tr('Select up to 250 pages, 12,000 rows and 16 MiB.','Wähle höchstens 250 Seiten, 12.000 Zeilen und 16 MiB.'),
+    identity:tr('The account or entry reference is missing. Accounts cannot be grouped safely.','Konto- oder Zeilenkennung fehlt. Die Konten lassen sich nicht sicher trennen.'),
+    product:tr('Choose account transactions only. Cash and investment records use other formats.','Wähle nur Kontobuchungen. Bargeld und Anlagen haben eigene Formate.'),
+    currency:tr('Unsupported currency. No conversions are performed.','Nicht unterstützte Währung. Es erfolgt keine Umrechnung.'),
+    importAmount:tr('Check signs, two-decimal amounts, fees, withholding and net amounts. Nothing has been rounded.','Prüfe Vorzeichen, Nachkommastellen, Gebühren, Abzüge und Nettobeträge. Es wurde nichts gerundet.'),
     format:tr('Choose an original Kontur journal JSON file (v1).','Wähle ein originales Kontur-Journal im JSON-Format (v1).')
   }
   $('warning').textContent = errorCode ? errors[errorCode] || errors.format : ''
@@ -131,6 +140,7 @@ function drawTable() {
 }
 function draw(){
   controls()
+  drawSource()
   $('results').hidden = !model
   for (const id of ['month','currency','bars','categories','value','income','difference','delta','preview','coverage','scope','skipped','calculation','notice','range','counts','previous','current','basis','expand']) $(id).replaceChildren()
   if (!model) return
@@ -138,7 +148,7 @@ function draw(){
   const months=model.months.filter(m=>m.currency===g.currency)
   for (const m of months) option('month',monthName(m.month),m.month,g.month)
   for (const c of new Set(model.months.map(m=>m.currency))) option('currency',c,c,g.currency)
-  $('scope').textContent = (sample ? tr('Sample data','Beispieldaten') : tr('Local file','Lokale Datei'))+
+  $('scope').textContent = (sample ? (sourceData ? sourceData.provider+' · ' : '')+tr('Sample data','Beispieldaten') : sourceData ? sourceData.provider+tr(' · Working copy',' · Arbeitskopie') : tr('Local file','Lokale Datei'))+
     ' · '+model.rows+tr(' rows',' Zeilen')+' · '+tr('as of ','Stand ')+model.as_of
   $('value').textContent=g.included ? money(g.net_spending_minor) : '—'
   $('value').classList.toggle('long',$('value').textContent.length>12)
@@ -173,6 +183,7 @@ function select(g) {
 }
 function closeFile() {
   revision++
+  eraseSource()
   $('pick').value=''
   sample=false
   model=null
@@ -185,7 +196,11 @@ function example() {
   sample=true
   select(model.months[0])
 }
-$('reset').addEventListener('click',()=>{example();$('month').focus()})
+$('reset').addEventListener('click',()=>{
+  if(hosted&&location.hash) history.replaceState(null,'',location.pathname+location.search)
+  example()
+  $('month').focus()
+})
 $('forget').addEventListener('click',()=>{closeFile();$('load').focus()})
 $('load').addEventListener('click',()=>{if(canOpen)$('pick').click()})
 $('currency').addEventListener('change',e=>{
@@ -223,13 +238,6 @@ $('save').addEventListener('click',()=>{
   if(!selected?.included || !$('export').open)return
   const data=$('preview').textContent
   if(data!==JSON.stringify(summaryOf(selected),null,2)+'\n')return
-  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
-  const download=append(document.body,'a')
-  download.download='kontur-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json'
-  download.href=url
-  download.click()
-  download.remove()
-  setTimeout(()=>URL.revokeObjectURL(url),1000)
+  finishDownload(data,'kontur-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json','application/json')
 })
 addEventListener('pagehide',()=>{if(!sample) closeFile()})
-example()

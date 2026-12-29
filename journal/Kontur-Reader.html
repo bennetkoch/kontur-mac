@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a5+/+omwuyfCVAqwAjIZ6YuV9+kO9WveqU3XQSqox8s='; style-src 'sha256-Oqq979XsoL1AQndAz2ozYN5DS6JeELYKtif6laf2obc='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rF19JMxgKyMyGJ4vr0MOsguZ5EAtvrTIwk0z1LxWTpw='; style-src 'sha256-80nqyF+LrrQ+SySpgUFeUYBH7783fp8da6TYGeU2qkA='; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; worker-src 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -91,6 +91,35 @@ footer div{flex:1}footer p{font-size:.8rem;margin-top:4px}
 @media(prefers-reduced-motion:reduce){*{transition:none}}
 @media(forced-colors:active){#bars svg{fill:CanvasText}#bars button[aria-current=true] svg{fill:Highlight}.switch [aria-pressed=true]{border:1px solid Highlight}}
 @media print{.files,.choices,.switch,#export,#expand{display:none}#results{box-shadow:none}body{background:#fff}body::before{display:none}}
+#intake{margin:20px 0;background:#ffffffd9;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 45px -18px #20477840;overflow:hidden;padding:clamp(14px,3vw,32px)}
+#other-files{margin:-12px 0 22px;padding:2px 18px 10px;border:1px solid #ffffff80;border-radius:17px;background:#ffffff55}
+#other-files[open]{background:#ffffffad;padding-bottom:20px}
+#other-files[open] summary{padding-bottom:10px}
+#other-files p,#src-note,.review-end p,#review-actions p{max-width:77ch;font-size:.86rem;margin:6px 0}
+#other-files .primary{margin-top:8px}
+#review-actions,.group-line,.review-end,.pagination{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+#review-actions{margin:0 0 16px;justify-content:flex-start}
+#review-actions p{width:100%;max-width:none;margin-top:0}
+.group-line{margin:20px 0;font-size:.86rem;gap:12px}
+.group-line label{display:inline-flex;align-items:center;gap:6px}
+#reveal{width:18px;height:18px;accent-color:var(--blue)}
+#range-label{color:var(--soft)}
+.entry{display:grid;grid-template-columns:1.6fr .92fr 1fr 1fr;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:.9rem;font-weight:490}
+.entry select{background:#eff4fc;min-width:0;width:100%;text-overflow:ellipsis}
+.entry small,.entry bdi{font-size:.8rem;color:var(--soft);display:block;overflow-wrap:anywhere}
+.entry b{font-weight:560}
+.entry .number{text-align:right;overflow-wrap:anywhere;letter-spacing:-.03em}
+.titles{font-size:.79rem;color:var(--soft);font-weight:550}
+.pagination{justify-content:center;margin:17px 0 22px;font-size:.87rem}
+button:disabled,select:disabled,button:disabled:hover{opacity:.55;cursor:default;color:#35445b;background:#eef2f7;border-color:#dee4eb;box-shadow:none}
+.review-end{border-top:1px solid var(--rule);padding-top:20px}
+.review-end>div:first-child{flex:1;min-width:min(100%,275px)}
+#src-warning{color:#883708}
+@media(max-width:840px){.entry{gap:10px;grid-template-columns:1fr 1fr}.titles{display:none}.entry select{font-size:.8rem;min-height:40px}.entry .number{font-size:1.05rem}.review-end .files{flex-shrink:1}.review-end>div:first-child{flex-basis:100%}.review-end .files button{font-size:.82rem}.group-line{align-items:flex-start;flex-direction:column}#other-files{padding:1px 14px 9px}.pagination{gap:8px}.pagination button{padding:6px 11px}#group{max-width:100%}}
+@media print{#intake,#review-actions,#other-files{display:none}}
+#try-sources{display:flex;gap:10px;align-items:center;font-size:.86rem;font-weight:550;color:var(--soft);flex-wrap:wrap;margin:-8px 0 22px}
+#try-sources button{font-size:.81rem;min-height:34px;padding:6px 12px}
+@media(max-width:520px){#try-sources span{width:100%}#try-sources{gap:7px}}
 </style>
 </head>
 <body>
@@ -113,6 +142,57 @@ footer div{flex:1}footer p{font-size:.8rem;margin-top:4px}
     </div>
   </section>
   <noscript>Enable JavaScript to calculate totals offline. Für die lokale Berechnung ist JavaScript erforderlich.</noscript>
+  <div id="try-sources" hidden>
+    <span data-de="Mit Beispieldaten prüfen">Review sample data</span>
+    <button type="button" id="finanze">Finanze</button>
+    <button type="button" id="rails">Open Banking Rails</button>
+  </div>
+  <details id="other-files" hidden>
+    <summary data-de="Dateien aus Finanze oder Open Banking Rails prüfen">Review saved files from Finanze or Open Banking Rails</summary>
+    <p data-de="Wähle die JSON-Seiten einer einzigen Abfrage. Unterstützt werden Kontobewegungen aus Finanze (search_transactions) oder Bankbuchungen aus Open Banking Rails (/api/v1/transactions). Keine Zugangsdaten oder Backups öffnen.">Choose the JSON pages of one query. Use Finanze account movements (search_transactions) or Open Banking Rails bank rows (/api/v1/transactions). Never open credentials or backups here.</p>
+    <p data-de="Die Prüfung findet nur in dieser Datei statt. Beim Öffnen einer anderen Datei gehen ungesicherte Zuordnungen verloren.">Review happens in this local file. Opening a different file discards unsaved choices.</p>
+    <input id="source-files" type="file" multiple accept=".json,application/json" disabled hidden aria-label="JSON">
+    <button type="button" class="primary" id="choose-source" data-de="JSON-Dateien auswählen">Select JSON files</button>
+  </details>
+  <div id="review-actions" hidden>
+    <button id="src-back" type="button" data-de="Zuordnungen prüfen">Review assignments</button>
+    <button id="src-journal" type="button" data-de="Gesamtes Journal sichern">Save full journal</button>
+    <p data-de="Das Journal enthält alle Zeilen der gewählten Gruppe mit Datum und Betrag, ohne Namen. Unverschlüsselt.">The journal contains all dates and amounts for the selected group, without names. The file is unencrypted.</p>
+  </div>
+  <section id="intake" hidden aria-labelledby="src-heading">
+    <div class="intro-head">
+      <h2 id="src-heading" tabindex="-1"></h2>
+      <p id="src-note"></p>
+      <div class="group-line">
+        <label><span class="sr" data-de="Konto und Währung">Account and currency</span><select id="group"></select></label>
+        <span id="range-label"></span>
+        <label><input type="checkbox" id="reveal"> <span data-de="Originale Buchungstexte anzeigen">Show original descriptions</span></label>
+      </div>
+    </div>
+    <div class="entry titles" aria-hidden="true">
+      <span data-de="Datum und Quelle">Date and source</span>
+      <span class="number" data-de="Betrag">Amount</span>
+      <span data-de="Zuordnung">Treatment</span><span data-de="Kategorie">Category</span>
+    </div>
+    <div id="source-rows"></div>
+    <div class="pagination">
+      <button type="button" id="prev-rows" data-de="Zurück">Previous</button>
+      <span id="slice" role="status"></span>
+      <button type="button" id="next-rows" data-de="Weiter">Next</button>
+    </div>
+    <div class="review-end">
+      <div>
+        <strong id="src-status" role="status"></strong>
+        <p data-de="Die CSV enthält alle Beträge und Tage dieser Gruppe mit neutralen Namen. Offene Zeilen bleiben offen. Importiere die unverschlüsselte Datei als neue Quelle und prüfe mögliche Duplikate.">CSV includes every date and amount in this group with neutral payee labels. Unclassified rows remain unresolved. Import the unencrypted file as a new source and check for duplicates.</p>
+        <p data-de="Eine andere Datei oder das Schließen verwirft ungesicherte Zuordnungen.">Opening another file or closing discards unsaved choices.</p>
+        <p id="src-warning"></p>
+      </div>
+      <div class="files">
+        <button id="src-csv" type="button" data-de="CSV für Mac sichern">Save CSV for Mac</button>
+        <button id="src-view" class="primary" type="button" data-de="Summen prüfen">Review totals</button>
+      </div>
+    </div>
+  </section>
   <div id="warning" role="alert"></div>
   <div id="notice" class="sr" role="status" aria-live="polite"></div>
   <section id="results" hidden aria-labelledby="headline">
@@ -307,6 +387,212 @@ function summaryOf(g) {
     difference_minor:g.difference_minor}
 }
 
+// Adapters for deliberately saved JSON responses. There is no HTTP or MCP client here.
+// Monetary amounts enter as integer cents or exact decimal tokens. No rounding.
+
+
+const MAC_CATEGORIES = new Set('home bills groceries transit dining takeaway coffee shopping taxi digital sport travel other'.split(' '))
+const LIMIT = 12000
+function requireValue(ok,code='format') {
+  if (!ok) throw Error(code)
+}
+const object = o=>!!o && typeof o==='object' && !Array.isArray(o)
+const integer = n=>Number.isSafeInteger(n) && n>0
+function exactNumber(raw){
+  requireValue(/^-?(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw),'amount')
+  const value=Number(raw)
+  const canonical=raw.includes('.') ? raw.replace(/0+$/,'').replace(/\.$/,'') : raw
+  requireValue(String(value)===canonical || (value===0 && canonical==='-0'),'amount')
+  return value
+}
+
+// Count key tokens in the original document. Object enumeration alone misses
+// duplicate fields, including two spellings of the same escaped property.
+function decodePage(bytes) {
+  let raw,doc
+  try{
+    raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+    doc=JSON.parse(raw)
+  }catch{throw Error('format')}
+  requireValue(object(doc)||Array.isArray(doc),'format')
+  let n=0
+  function count(o,depth=0) {
+    requireValue(depth<25,'size')
+    if (!o || typeof o!=='object') return
+    if(Array.isArray(o)){for(const value of o) count(value,depth+1);return}
+    for(const k of Object.keys(o)){
+      requireValue(!['__proto__','prototype','constructor'].includes(k))
+      n++
+      count(o[k],depth+1)
+    }
+  }
+  count(doc)
+  for(let i=0;i<raw.length;i++){
+    if(raw[i]==='"'){
+      const start=i
+      while(++i<raw.length && raw[i]!=='"') if(raw[i]==='\\')i++
+      requireValue(i-start<=262144,'size')
+      let j=i+1
+      while(/\s/.test(raw[j]||''))j++
+      if(raw[j]===':')n--
+    }else if(raw[i]==='-' || /[0-9]/.test(raw[i])){
+      const start=i
+      while(i+1<raw.length && /[eE+\-.0-9]/.test(raw[i+1]))i++
+      requireValue(i-start<36,'amount')
+      exactNumber(raw.slice(start,i+1))
+    }
+  }
+  requireValue(n===0,'duplicate')
+  return doc
+}
+function centsOf(value) {
+  requireValue(typeof value==='number'||typeof value==='string','amount')
+  const parts=/^([0-9]{1,10})(?:\.([0-9]{1,2}))?$/.exec(String(value))
+  requireValue(parts,'amount')
+  return Number(parts[1])*100 + Number((parts[2]||'').padEnd(2,'0'))
+}
+function day(value,time=false) {
+  requireValue(typeof value==='string','date')
+  const iso = value.slice(0,10)
+  requireValue(/^20\d\d-\d\d-\d\d$/.test(iso) && Number.isFinite(Date.parse(iso)) &&
+    new Date(iso).toISOString().slice(0,10)===iso,'date')
+  if(value!==iso)requireValue(time && /^T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?$/.test(value.slice(10)),'date')
+  return iso
+}
+function idString(s) {
+  requireValue(typeof s==='string' && s.length<=256 && s.trim() && !/[\p{C}\p{Zl}\p{Zp}]/u.test(s),'identity')
+  return s
+}
+function description(str) {
+  if(typeof str!=='string')return ''
+  return str.slice(0,160).replace(/[\p{C}\p{Zl}\p{Zp}]/gu,' ').trim()
+}
+function railsItem(t){
+  requireValue(object(t) && t.source_type==='BankTransaction','product')
+  requireValue(integer(t.source_id) && integer(t.bank_account_id),'identity')
+  requireValue(t.status==='booked'||t.status==='pending','state')
+  requireValue(object(t.amount) && object(t.signed_amount) && t.amount.currency===t.signed_amount.currency,'amount')
+  const a=t.amount.cents, signed=t.signed_amount.cents
+  requireValue(integer(a) && Number.isSafeInteger(signed) &&
+    ((t.direction==='debit' && signed===-a) || (t.direction==='credit' && signed===a)),'amount')
+  return {identity:String(t.source_id),key:String(t.bank_account_id),date:day(t.booking_date),
+    amount:signed,currency:t.amount.currency,sourcePending:t.status==='pending',
+    hint:t.counterparty_kind==='self' ? 'internal' : t.direction,
+    label:description(t.counterparty_name || t.title)}
+}
+function finanzeItem(t){
+  requireValue(object(t) && t.product_type==='ACCOUNT','product')
+  const key = JSON.stringify([idString(t.entity_id),idString(t.entity_account_id)])
+  requireValue(['INFLOW','OUTFLOW','INTEREST','FEE','TRANSFER_IN','TRANSFER_OUT'].includes(t.type),'state')
+  // AccountTx carries positive gross amounts. The date is the calendar date
+  // recorded by the source, never a conversion through this computer's zone.
+  const gross=centsOf(t.amount),fee=centsOf(t.fees),tax=centsOf(t.retentions)
+  requireValue(gross>0,'amount')
+  const out = ['OUTFLOW','TRANSFER_OUT','FEE'].includes(t.type)
+  if(t.type==='FEE'||t.type.startsWith('TRANSFER_'))requireValue(!fee&&!tax,'amount')
+  const net = out ? gross+fee+tax : gross-fee-tax
+  requireValue(net>0 && (t.net_amount==null || centsOf(t.net_amount)===net),'amount')
+  if(t.status!=null)requireValue(['booked','pending'].includes(t.status),'state')
+  return {identity:JSON.stringify([idString(t.entity_id),idString(t.ref)]),
+    rowID:t.id==null ? null : idString(t.id),key,date:day(t.date,true),amount:out ? -net : net,currency:t.currency,
+    sourcePending:t.status==='pending',hint:t.transfer_pair||t.linked_tx||t.type.startsWith('TRANSFER_')?'internal':t.type,
+    label:description(t.counterparty||t.name)}
+}
+function pageInfo(doc){
+  requireValue(object(doc))
+  const keys=Object.keys(doc).sort().join(',')
+  if(keys==='data,pagination'){
+    const {page,limit,count,pages}=object(doc.pagination)?doc.pagination:{}
+    requireValue(integer(count)&&integer(pages)&&integer(page)&&integer(limit)&&pages===Math.ceil(count/limit),'pages')
+    return {provider:'Open Banking Rails',page,limit,count,pages,entries:doc.data}
+  }
+  if(keys==='limit,page,transactions'){
+    const {page,limit}=doc
+    requireValue(integer(page)&&integer(limit)&&limit<=200,'pages')
+    return {provider:'Finanze',page,limit,entries:doc.transactions}
+  }
+  throw Error('format')
+}
+function savedPages(buffers){
+  requireValue(Array.isArray(buffers)&&buffers.length>0&&buffers.length<=250,'size')
+  let size=0
+  const pages=[]
+  for(const buf of buffers){
+    requireValue(buf instanceof Uint8Array && buf.length && (size+=buf.length)<=MAX_BYTES,'size')
+    const payload=decodePage(buf)
+    for(const item of Array.isArray(payload)?payload:[payload]){
+      requireValue(pages.length<250,'size')
+      pages.push(pageInfo(item))
+    }
+  }
+  requireValue(pages.length>0)
+  pages.sort((a,b)=>a.page-b.page)
+  const first=pages[0],groups=new Map(),seen=new Set(),ids=new Set(),fin=first.provider==='Finanze'
+  let count=0
+  for(const [i,p] of pages.entries()){
+    requireValue(p.provider===first.provider && p.page===i+1 && p.limit===first.limit &&
+      p.pages===first.pages && p.count===first.count && Array.isArray(p.entries),'pages')
+    const last=i===pages.length-1
+    requireValue(p.entries.length<=p.limit && (last || p.entries.length===p.limit),'pages')
+    if(fin && last)requireValue(p.entries.length<p.limit,'pages')
+    if(!fin)requireValue(p.pages===pages.length && p.entries.length>0,'pages')
+    for(const value of p.entries){
+      requireValue(++count<=LIMIT,'size')
+      const r=fin?finanzeItem(value):railsItem(value)
+      requireValue(CURRENCIES.includes(r.currency),'currency')
+      requireValue(Math.abs(r.amount)<=999999999999,'amount')
+      requireValue(!seen.has(r.identity) && (!r.rowID||!ids.has(r.rowID)),'duplicate')
+      seen.add(r.identity)
+      if(r.rowID)ids.add(r.rowID)
+      const id=JSON.stringify([r.key,r.currency])
+      if(!groups.has(id))groups.set(id,{index:groups.size+1,currency:r.currency,rows:[]})
+      groups.get(id).rows.push({date:r.date,amount:r.amount,kind:r.sourcePending?'pending':'review',
+        pending:r.sourcePending,hint:r.hint,label:r.label,category:'other'})
+    }
+  }
+  requireValue(count && (fin||first.count===count),'pages')
+  return {provider:first.provider,count,groups:[...groups.values()]}
+}
+function permittedKinds(row){
+  if(row.pending)return ['pending']
+  return row.amount<0?['review','purchase','transfer','pending']:['review','income','refund','transfer','pending']
+}
+function validatedRows(group){
+  requireValue(integer(group.index)&&CURRENCIES.includes(group.currency)&&Array.isArray(group.rows)&&
+    group.rows.length>0&&group.rows.length<=LIMIT)
+  for(const r of group.rows){
+    day(r.date)
+    requireValue(Number.isSafeInteger(r.amount)&&r.amount!==0&&Math.abs(r.amount)<=999999999999,'amount')
+    requireValue(permittedKinds(r).includes(r.kind)&&MAC_CATEGORIES.has(r.category),'state')
+  }
+  return group.rows
+}
+// An export always represents one selected group and retains no source text.
+// Neutral payee numbers only preserve repeated names within this working copy.
+function reviewCSV(group){
+  const names=new Map()
+  const lines=['date,amount,merchant,currency,category,kind']
+  for(const r of validatedRows(group)){
+    if(!names.has(r.label))names.set(r.label,names.size+1)
+    const merchant=r.label?'Payee '+names.get(r.label):'Unspecified'
+    const abs=Math.abs(r.amount)
+    const amount=(r.amount<0?'-':'')+Math.floor(abs/100)+'.'+String(abs%100).padStart(2,'0')
+    const category=['purchase','refund'].includes(r.kind)?r.category:'other'
+    lines.push([r.date,amount,merchant,group.currency,category,r.kind].join(','))
+  }
+  return lines.join('\r\n')+'\r\n'
+}
+function reviewJournal(group,asOf){
+  const rows=validatedRows(group).map(r=>{
+    const unresolved=r.kind==='review'||r.kind==='pending'
+    return {account:'account_'+group.index,date:r.date,amount_minor:r.amount,currency:group.currency,
+      status:unresolved?r.kind:'booked',kind:unresolved?'other':r.kind,
+      category:['purchase','refund'].includes(r.kind)?r.category:'other'}
+  })
+  const journal={schema:'kontur.journal.v1',as_of:day(asOf),rows}
+  analyse(journal)
+  return journal
+}
 
 // Bundled with journal.mjs by build.mjs. All text from files uses textContent.
 const $ = id => document.getElementById(id)
@@ -320,11 +606,11 @@ const locale = () => tr('en-IE','de-DE')
 function monthName(m,short=false,withYear=true) {
   return new Date(m+'-01T12:00:00Z').toLocaleDateString(locale(),{month:short?'short':'long',year:withYear?'numeric':undefined,timeZone:'UTC'}).replace(/\.$/,'')
 }
-function money(amount, signed=false, unit=true) {
+function money(amount, signed=false, unit=true,currency=selected?.currency) {
   const sign = amount < 0 ? '−' : signed && amount > 0 ? '+' : ''
   // Keep the last two digits exact even near the safe-integer limit.
   const absolute = BigInt(Math.abs(amount))
-  const parts = new Intl.NumberFormat(locale(), {style:unit?'currency':'decimal',currency:selected.currency,
+  const parts = new Intl.NumberFormat(locale(), {style:unit?'currency':'decimal',currency,
     minimumFractionDigits:2,maximumFractionDigits:2}).formatToParts(absolute/100n)
   return sign + parts.map(p => p.type==='fraction' ? String(absolute%100n).padStart(2,'0') : p.value).join('')
 }
@@ -359,8 +645,8 @@ function controls() {
   $('load').hidden = !canOpen
   $('pick').disabled = !canOpen
   $('download').hidden = !hosted
-  $('reset').hidden = !!sample
-  $('forget').hidden = !model || sample
+  $('reset').hidden = !!sample && !sourceData
+  $('forget').hidden = (!model && !sourceData) || sample
   $('info').textContent = hosted ?
     tr('Try the sample here. To open your own journal, download the reader and open the HTML file on your device.',
        'Hier siehst du das Beispiel. Für dein eigenes Journal lade den Leser herunter und öffne die HTML-Datei auf deinem Gerät.') :
@@ -373,6 +659,15 @@ function controls() {
     amount:tr('Invalid amount or total outside the exact integer range.','Ungültiger Betrag oder Summe außerhalb des präzisen Zahlenbereichs.'),
     date:tr('The journal contains an invalid date.','Das Journal enthält ein ungültiges Datum.'),
     label:tr('Unsupported or ambiguous text in the file.','Unzulässiger oder mehrdeutiger Text in der Datei.'),
+    provider:tr('Choose a saved Finanze account query or Open Banking Rails transaction response in JSON.','Wähle eine gespeicherte Finanze-Kontoabfrage oder eine Transaktionsantwort von Open Banking Rails als JSON.'),
+    state:tr('Unknown direction, type or status. No rows were imported.','Unbekannte Richtung, Art oder Status. Keine Zeile wurde übernommen.'),
+    duplicate:tr('The source contains duplicate fields or rows.','Die Quelle enthält doppelte Felder oder Buchungen.'),
+    pages:tr('Check the order and completeness of the pages. A full final Finanze page needs the next page, even if empty.','Prüfe die Reihenfolge und Vollständigkeit der Seiten. Nach einer vollen letzten Finanze-Seite ist die Folgeseite nötig, auch wenn sie leer ist.'),
+    bridgeSize:tr('Select up to 250 pages, 12,000 rows and 16 MiB.','Wähle höchstens 250 Seiten, 12.000 Zeilen und 16 MiB.'),
+    identity:tr('The account or entry reference is missing. Accounts cannot be grouped safely.','Konto- oder Zeilenkennung fehlt. Die Konten lassen sich nicht sicher trennen.'),
+    product:tr('Choose account transactions only. Cash and investment records use other formats.','Wähle nur Kontobuchungen. Bargeld und Anlagen haben eigene Formate.'),
+    currency:tr('Unsupported currency. No conversions are performed.','Nicht unterstützte Währung. Es erfolgt keine Umrechnung.'),
+    importAmount:tr('Check signs, two-decimal amounts, fees, withholding and net amounts. Nothing has been rounded.','Prüfe Vorzeichen, Nachkommastellen, Gebühren, Abzüge und Nettobeträge. Es wurde nichts gerundet.'),
     format:tr('Choose an original Kontur journal JSON file (v1).','Wähle ein originales Kontur-Journal im JSON-Format (v1).')
   }
   $('warning').textContent = errorCode ? errors[errorCode] || errors.format : ''
@@ -441,6 +736,7 @@ function drawTable() {
 }
 function draw(){
   controls()
+  drawSource()
   $('results').hidden = !model
   for (const id of ['month','currency','bars','categories','value','income','difference','delta','preview','coverage','scope','skipped','calculation','notice','range','counts','previous','current','basis','expand']) $(id).replaceChildren()
   if (!model) return
@@ -448,7 +744,7 @@ function draw(){
   const months=model.months.filter(m=>m.currency===g.currency)
   for (const m of months) option('month',monthName(m.month),m.month,g.month)
   for (const c of new Set(model.months.map(m=>m.currency))) option('currency',c,c,g.currency)
-  $('scope').textContent = (sample ? tr('Sample data','Beispieldaten') : tr('Local file','Lokale Datei'))+
+  $('scope').textContent = (sample ? (sourceData ? sourceData.provider+' · ' : '')+tr('Sample data','Beispieldaten') : sourceData ? sourceData.provider+tr(' · Working copy',' · Arbeitskopie') : tr('Local file','Lokale Datei'))+
     ' · '+model.rows+tr(' rows',' Zeilen')+' · '+tr('as of ','Stand ')+model.as_of
   $('value').textContent=g.included ? money(g.net_spending_minor) : '—'
   $('value').classList.toggle('long',$('value').textContent.length>12)
@@ -483,6 +779,7 @@ function select(g) {
 }
 function closeFile() {
   revision++
+  eraseSource()
   $('pick').value=''
   sample=false
   model=null
@@ -495,7 +792,11 @@ function example() {
   sample=true
   select(model.months[0])
 }
-$('reset').addEventListener('click',()=>{example();$('month').focus()})
+$('reset').addEventListener('click',()=>{
+  if(hosted&&location.hash) history.replaceState(null,'',location.pathname+location.search)
+  example()
+  $('month').focus()
+})
 $('forget').addEventListener('click',()=>{closeFile();$('load').focus()})
 $('load').addEventListener('click',()=>{if(canOpen)$('pick').click()})
 $('currency').addEventListener('change',e=>{
@@ -533,17 +834,201 @@ $('save').addEventListener('click',()=>{
   if(!selected?.included || !$('export').open)return
   const data=$('preview').textContent
   if(data!==JSON.stringify(summaryOf(selected),null,2)+'\n')return
-  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
-  const download=append(document.body,'a')
-  download.download='kontur-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json'
-  download.href=url
-  download.click()
-  download.remove()
-  setTimeout(()=>URL.revokeObjectURL(url),1000)
+  finishDownload(data,'kontur-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json','application/json')
 })
 addEventListener('pagehide',()=>{if(!sample) closeFile()})
-example()
 
+// File conversion is only offered in a top-level local copy. The visible
+// table is always a single account and currency. External labels are opt-in.
+let sourceData=null, groupIndex=0, offset=0, inReview=false
+const pageSize=12
+const kinds={review:['Needs review','Zu prüfen'],pending:['Pending','Vorgemerkt'],purchase:['Purchase','Kauf'],
+  transfer:['Transfer','Umbuchung'],refund:['Refund','Erstattung'],income:['Income','Einnahme']}
+const hints={internal:['Possible transfer','Mögliche Umbuchung'],credit:['Credit','Gutschrift'],debit:['Debit','Belastung'],
+  INFLOW:['Inflow','Eingang'],OUTFLOW:['Outflow','Ausgang'],FEE:['Fee','Gebühr'],INTEREST:['Interest','Zins']}
+const groupNow=()=>sourceData.groups[groupIndex]
+const accountName=g=>tr('Account ','Konto ')+g.index+' · '+g.currency+' · '+g.rows.length+tr(' rows',' Zeilen')
+function createdDate(){
+  const d=new Date()
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function eraseSource(){
+  sourceData=null
+  groupIndex=offset=0
+  inReview=false
+  $('source-files').value=''
+  $('reveal').checked=false
+  $('other-files').open=false
+  for(const id of ['source-rows','group','src-heading','src-status','slice','src-note','src-warning','range-label'])$(id).replaceChildren()
+  $('review-actions').hidden=true
+  $('intake').hidden=true
+}
+function finishDownload(text,name,mime){
+  const dataURL=URL.createObjectURL(new Blob([text],{type:mime}))
+  const anchor=append(document.body,'a')
+  anchor.href=dataURL
+  anchor.download=name
+  anchor.click()
+  anchor.remove()
+  setTimeout(()=>URL.revokeObjectURL(dataURL),1500)
+}
+function updateCount(){
+  const g=groupNow()
+  const open=g.rows.filter(r=>r.kind==='review').length
+  const pending=g.rows.filter(r=>r.kind==='pending').length
+  const decided=g.rows.length-open-pending
+  $('src-status').textContent=decided+tr(' assigned · ',' zugeordnet · ')+open+tr(' to review · ',' zu prüfen · ')+pending+tr(' pending',' vorgemerkt')
+  $('src-view').disabled=decided===0
+  const through=createdDate().slice(0,7)
+  $('src-csv').disabled=!g.rows.some(r=>r.kind!=='pending' && r.date.slice(0,7)<through)
+  $('src-warning').textContent=$('src-csv').disabled?
+    tr('Mac import needs a non-pending entry from a closed month.','Für den Mac-Import brauchst du eine nicht vorgemerkte Zeile aus einem abgeschlossenen Monat.'):''
+}
+function buildChoice(sel,label,key,selectedValue){
+  const o=append(sel,'option',label)
+  o.value=key
+  o.selected=key===selectedValue
+}
+function drawSource(){
+  $('try-sources').hidden=!hosted || !!sourceData
+  $('other-files').hidden=!canOpen || !!sourceData
+  $('source-files').disabled=!canOpen
+  $('intake').hidden=!inReview
+  $('review-actions').hidden=!sourceData||inReview
+  if(!sourceData || !inReview) return
+  const g=groupNow(),end=Math.min(offset+pageSize,g.rows.length)
+  $('forget').hidden=!!sample
+  $('src-heading').textContent=sourceData.provider+(sample ? tr(' · Sample data',' · Beispieldaten') : tr(' · Review a copy',' · Kopie prüfen'))
+  $('src-note').textContent=tr('Only assign confirmed entries. Unresolved items stay out of totals. ','Ordne nur bestätigte Buchungen zu. Ungeklärte Zeilen zählen nicht zu den Summen. ')+
+    (sourceData.provider==='Finanze'?tr('These results do not establish settlement. Check the date, fees and booking status against your statement.','Hier fehlt der Buchungsnachweis. Prüfe Datum, Gebühren und Status am Kontoauszug.'):
+    tr('Pending rows are locked. A credit may be a refund or transfer.','Vorgemerkte Zeilen sind gesperrt. Eine Gutschrift kann eine Erstattung oder Umbuchung sein.'))
+  $('group').replaceChildren()
+  for(const [i,account] of sourceData.groups.entries())buildChoice($('group'),accountName(account),String(i),String(groupIndex))
+  $('source-rows').replaceChildren()
+  const dates=g.rows.map(r=>r.date).sort()
+  $('range-label').textContent=dates[0]+' – '+dates.at(-1)
+  $('slice').textContent=(offset+1)+'–'+end+' / '+g.rows.length
+  $('prev-rows').disabled=offset===0
+  $('next-rows').disabled=end===g.rows.length
+  for(let index=offset;index<end;index++){
+    const data=g.rows[index],row=append($('source-rows'),'div')
+    row.className='entry'
+    const first=append(row,'div')
+    append(first,'b',data.date)
+    const amount=append(row,'strong',money(data.amount,false,false,g.currency))
+    amount.className='number'
+    const desc=data.pending?tr(...kinds.pending):tr(...hints[data.hint])
+    append(first,'small',desc)
+    if($('reveal').checked && data.label)append(first,'bdi',data.label)
+    const type=append(row,'select')
+    type.setAttribute('aria-label',tr('Treatment for entry ','Art der Buchung ')+(index+1))
+    for(const k of permittedKinds(data))buildChoice(type,tr(...kinds[k]),k,data.kind)
+    type.disabled=data.pending
+    const category=append(row,'select')
+    category.setAttribute('aria-label',tr('Category for entry ','Kategorie der Buchung ')+(index+1))
+    for(const k of MAC_CATEGORIES)buildChoice(category,tr(...categoryNames.get(k)),k,data.category)
+    const update=()=>{
+      category.disabled=!['purchase','refund'].includes(data.kind)
+      if(category.disabled)category.value=data.category='other'
+    }
+    update()
+    type.addEventListener('change',()=>{data.kind=type.value;update();updateCount()})
+    category.addEventListener('change',()=>{data.category=category.value})
+  }
+  updateCount()
+}
+function reviewFocus(){
+  drawSource()
+  $('src-heading').focus()
+}
+$('group').addEventListener('change',()=>{
+  groupIndex=Number($('group').value)
+  offset=0
+  $('reveal').checked=false
+  drawSource()
+})
+$('reveal').addEventListener('change',drawSource)
+$('prev-rows').addEventListener('click',()=>{if(offset>=pageSize){offset-=pageSize;reviewFocus()}})
+$('next-rows').addEventListener('click',()=>{if(offset+pageSize<groupNow().rows.length){offset+=pageSize;reviewFocus()}})
+$('src-csv').addEventListener('click',()=>{
+  if((!canOpen&&!sample)|| !inReview || !sourceData || $('src-csv').disabled)return
+  const g=groupNow()
+  finishDownload(reviewCSV(g),'kontur-import-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.csv','text/csv;charset=utf-8')
+})
+$('src-view').addEventListener('click',()=>{
+  if((!canOpen&&!sample)|| !inReview || !sourceData || $('src-view').disabled)return
+  const output=reviewJournal(groupNow(),createdDate())
+  model=analyse(output)
+  inReview=false
+  $('reveal').checked=false
+  $('source-rows').replaceChildren()
+  select(model.months.find(m=>m.included)||model.months[0])
+  $('month').focus()
+})
+$('src-back').addEventListener('click',()=>{
+  if(!sourceData)return
+  model=null
+  inReview=true
+  select(null)
+  $('src-heading').focus()
+})
+$('src-journal').addEventListener('click',()=>{
+  if((!canOpen&&!sample)|| inReview || !sourceData || !model)return
+  const g=groupNow(),file=reviewJournal(g,model.as_of)
+  finishDownload(JSON.stringify(file,null,2)+'\n','kontur-journal-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.json','application/json')
+})
+$('choose-source').addEventListener('click',()=>{if(canOpen)$('source-files').click()})
+$('source-files').addEventListener('change',async e=>{
+  if(!canOpen)return
+  const files=Array.from(e.target.files)
+  if(!files.length)return
+  closeFile()
+  const savedRevision=revision
+  try{
+    if(files.length>250 || files.some(f=>!f.size) || files.reduce((sum,f)=>sum+f.size,0)>MAX_BYTES)throw Error('bridgeSize')
+    const pages=[]
+    for(const file of files){
+      const buf=await file.arrayBuffer().catch(()=>{throw Error('file')})
+      if(revision!==savedRevision)return
+      pages.push(new Uint8Array(buf))
+    }
+    sourceData=savedPages(pages)
+    inReview=true
+    draw()
+    $('src-heading').focus()
+  }catch(err){
+    if(revision!==savedRevision)return
+    closeFile()
+    errorCode=({size:'bridgeSize',file:'file',amount:'importAmount',identity:'identity',date:'date',duplicate:'duplicate',pages:'pages',
+      state:'state',product:'product',currency:'currency'})[err.message]||'provider'
+    $('other-files').open=true
+    draw()
+  }
+})
+
+function tryProvider(key) {
+  if (!hosted || !['finanze','rails'].includes(key))return
+  const wire=key==='finanze'?'ewogICJwYWdlIjogMSwKICAibGltaXQiOiAxMCwKICAidHJhbnNhY3Rpb25zIjogWwogICAgewogICAgICAicmVmIjogIkVYUC0zIiwKICAgICAgInR5cGUiOiAiT1VURkxPVyIsCiAgICAgICJhbW91bnQiOiAxMS4wNiwKICAgICAgImZlZXMiOiAwLjIsCiAgICAgICJyZXRlbnRpb25zIjogMCwKICAgICAgIm5hbWUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTIxVDEyOjM2OjA0KzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTIiLAogICAgICAidHlwZSI6ICJUUkFOU0ZFUl9PVVQiLAogICAgICAiYW1vdW50IjogMjAsCiAgICAgICJmZWVzIjogMCwKICAgICAgInJldGVudGlvbnMiOiAwLAogICAgICAibmFtZSI6ICJJbGx1c3RyYXRpdmUgdHJhbnNmZXIiLAogICAgICAiZGF0ZSI6ICIyMDI2LTExLTExVDEyOjE1OjM4KzAxOjAwIiwKICAgICAgInByb2R1Y3RfdHlwZSI6ICJBQ0NPVU5UIiwKICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICJlbnRpdHlfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwKICAgICAgImVudGl0eV9hY2NvdW50X2lkIjogIjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiIKICAgIH0sCiAgICB7CiAgICAgICJyZWYiOiAiRVhQLTEiLAogICAgICAidHlwZSI6ICJJTlRFUkVTVCIsCiAgICAgICJhbW91bnQiOiA1LjAyLAogICAgICAiZmVlcyI6IDAsCiAgICAgICJyZXRlbnRpb25zIjogMC4zNCwKICAgICAgIm5hbWUiOiAiVGVzdCBpbnRlcmVzdCIsCiAgICAgICJkYXRlIjogIjIwMjYtMTEtMDFUMDA6MDU6MDArMDE6MDAiLAogICAgICAicHJvZHVjdF90eXBlIjogIkFDQ09VTlQiLAogICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgImVudGl0eV9pZCI6ICIwMDAwMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLAogICAgICAiZW50aXR5X2FjY291bnRfaWQiOiAiMDAwMDAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAyIgogICAgfQogIF0KfQo=':'ewogICJkYXRhIjogWwogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDMsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxNDk1CiAgICAgIH0sCiAgICAgICJzaWduZWRfYW1vdW50IjogewogICAgICAgICJjdXJyZW5jeSI6ICJFVVIiLAogICAgICAgICJjZW50cyI6IC0xNDk1CiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiZGViaXQiLAogICAgICAic3RhdHVzIjogInBlbmRpbmciLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjIiLAogICAgICAidGl0bGUiOiAiSWxsdXN0cmF0aXZlIHBlbmRpbmcgcHVyY2hhc2UiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDIsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiA4OTAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogLTg5MAogICAgICB9LAogICAgICAiZGlyZWN0aW9uIjogImRlYml0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMjAiLAogICAgICAidGl0bGUiOiAiRmljdGlvbmFsIGNhZmUiLAogICAgICAiY291bnRlcnBhcnR5X2tpbmQiOiAiZXh0ZXJuYWwiCiAgICB9LAogICAgewogICAgICAic291cmNlX3R5cGUiOiAiQmFua1RyYW5zYWN0aW9uIiwKICAgICAgInNvdXJjZV9pZCI6IDEsCiAgICAgICJiYW5rX2FjY291bnRfaWQiOiA1MCwKICAgICAgImFtb3VudCI6IHsKICAgICAgICAiY3VycmVuY3kiOiAiRVVSIiwKICAgICAgICAiY2VudHMiOiAxODkwMDAKICAgICAgfSwKICAgICAgInNpZ25lZF9hbW91bnQiOiB7CiAgICAgICAgImN1cnJlbmN5IjogIkVVUiIsCiAgICAgICAgImNlbnRzIjogMTg5MDAwCiAgICAgIH0sCiAgICAgICJkaXJlY3Rpb24iOiAiY3JlZGl0IiwKICAgICAgInN0YXR1cyI6ICJib29rZWQiLAogICAgICAiYm9va2luZ19kYXRlIjogIjIwMjYtMTEtMDEiLAogICAgICAidGl0bGUiOiAiVGVzdCBpbmNvbWUiCiAgICB9CiAgXSwKICAicGFnaW5hdGlvbiI6IHsKICAgICJwYWdlIjogMSwKICAgICJsaW1pdCI6IDIwLAogICAgImNvdW50IjogMywKICAgICJwYWdlcyI6IDEKICB9Cn0K'
+  closeFile()
+  sourceData=savedPages([Uint8Array.from(atob(wire),c=>c.charCodeAt(0))])
+  sample=true
+  inReview=true
+  draw()
+  $('src-heading').focus({preventScroll:true})
+}
+for(const provider of ['finanze','rails']) $(provider).addEventListener('click',()=>{
+  if(!hosted)return
+  history.replaceState(null,'','#'+provider)
+  tryProvider(provider)
+})
+if(hosted)addEventListener('hashchange',()=>{
+  const key=location.hash.slice(1)
+  if(['finanze','rails'].includes(key))tryProvider(key)
+  else example()
+})
+
+example()
+if(hosted)tryProvider(location.hash.slice(1))
 }</script>
 </body>
 </html>

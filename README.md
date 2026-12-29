@@ -40,6 +40,8 @@ Choose **Data → Export transactions → JSON** on your Mac. Local files use ne
 
 [Try the sample journal](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html) or [get the offline reader](https://bennetkoch.github.io/kontur-mac/#control). Open the downloaded HTML file to read your own JSON. The hosted sample never opens your files. Compare adjacent months, check excluded rows and review the exact monthly totals before you save them. No separate service is required.
 
+[Try a Finanze file](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html#finanze) · [Try an Open Banking Rails file](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html#rails) · [Supported JSON inputs](journal/#review-saved-responses-from-other-tools)
+
 [Reader source and CLI](journal/) · [JSON Schema](journal/schema.json) · [Fictional export](journal/example.json) · [Monthly summary](journal/month.example.json)
 
 This repository hosts the download page, the journal reader and signed releases. The native app’s source and private workspaces are separate.

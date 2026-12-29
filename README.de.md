@@ -38,6 +38,8 @@ Wähle am Mac **Daten → Buchungen exportieren → JSON**. Lokale Konten erhalt
 
 [Beispieljournal ansehen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de) oder [Offline-Leser laden](https://bennetkoch.github.io/kontur-mac/?lang=de#control). Die heruntergeladene HTML-Datei öffnet dein JSON lokal. Die Online-Demo kann keine eigenen Dateien öffnen. Vergleiche aufeinanderfolgende Monate, prüfe ausgeschlossene Buchungen und sieh dir vor dem Speichern alle exportierten Summen an.
 
+[Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#rails) · [Unterstützte JSON-Formate](journal/#review-saved-responses-from-other-tools)
+
 [Quelltext und CLI](journal/) · [JSON-Schema](journal/schema.json) · [Fiktiver Export](journal/example.json) · [Monatssummen](journal/month.example.json)
 
 Dieses Repository enthält die Download-Seite, den Journal-Leser und die signierten Versionen. Der Quellcode der Mac-App und private Arbeitsbereiche liegen separat.
