@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id)
 const hosted = location.protocol !== 'file:'
 const canOpen = !hosted && window.self === window.top
 const translations = [...document.querySelectorAll('[data-de]')].map(node=>[node,node.textContent,node.dataset.de])
-let lang = location.search === '?lang=de' ? 'de' : 'en'
+let lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en'
 let model, sample, selected, limit = 5, revision = 0, errorCode = ''
 const tr = (en,de) => lang === 'en' ? en : de
 const locale = () => tr('en-IE','de-DE')

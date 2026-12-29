@@ -65,15 +65,15 @@
     gallery.setAttribute('aria-labelledby', tab.id);
     preview.alt = description;
     preview.height = view === 'month' ? 1580 : 1860;
-    preview.srcset = image + '-phone.webp 810w, ' + image + '-small.webp 1440w, ' + image + '.webp 2340w';
-    preview.src = image + '-small.webp';
+    preview.srcset = image + '-phone.webp?v=052 810w, ' + image + '-small.webp?v=052 1440w, ' + image + '.webp?v=052 2340w';
+    preview.src = image + '-small.webp?v=052';
     one('#caption-title').textContent = name + t(' · Sample data', ' · Beispieldaten');
     one('#view-name').textContent = name;
     one('#explain').textContent = description;
     if (viewer.open) {
       zoom(false);
       large.alt = description;
-      large.src = image + '.webp';
+      large.src = image + '.webp?v=052';
     } else if (focus) tab.focus({preventScroll: true});
   }
   tabs.forEach((tab, index) => tab.addEventListener('click', () => display(index)));
@@ -160,7 +160,7 @@
   });
   function translate() {
     root.lang = lang;
-    one('#journal-demo').href = 'journal/Cumulus-Reader.html'+t('', '?lang=de');
+    one('#journal-demo').href = 'journal/Cumulus-Reader.html'+t('?v=052', '?lang=de&v=052');
     for (const provider of ['finanze','rails']) one('#show-'+provider).href = one('#journal-demo').getAttribute('href')+'#'+provider;
     document.title = t(title, 'Cumulus für Mac — Finanzen mit KI-Agenten. Die Daten gehören dir.');
     desc.content = t(description, 'Die API-first-Banking-App für Mac. Verbinde KI-Agenten über acht lokale MCP-Werkzeuge mit deinen Finanzdaten. Vergleiche Ausgaben und teste deinen Plan.');

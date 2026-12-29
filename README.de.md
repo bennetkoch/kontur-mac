@@ -18,7 +18,7 @@ Für den Beispielhaushalt ergibt das in den letzten drei Monaten durchschnittlic
 
 Update von Kontur? Öffne nach der Installation Cumulus. Ändere in manuell eingetragenen MCP-Pfaden nur den App-Ordner zu `Cumulus.app`. Der Programmname am Pfadende bleibt `Kontur`. Das bisherige Journalformat `kontur.journal.v1` bleibt gültig.
 
-**0.5.1** · 6,6 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
+**0.5.2** · 6,5 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
 
 [Versionshinweise und SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installationshilfe](https://bennetkoch.github.io/kontur-mac/?lang=de#installation)
 
