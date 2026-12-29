@@ -1,25 +1,25 @@
 # Take your journal with you
 
-[Open the fictional example](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html) · [Deutsches Beispiel](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de) · [Get the offline reader](https://bennetkoch.github.io/kontur-mac/#control)
+[Open the fictional example](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html) · [Deutsches Beispiel](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de) · [Get the offline reader](https://bennetkoch.github.io/kontur-mac/#control)
 
-The browser reader, JavaScript module and command-line tool work on a file you choose. They need no Kontur app, bank connection, model provider or service. The hosted demos use only fictional data.
+The browser reader, JavaScript module and command-line tool work on a file you choose. They need no Cumulus app, bank connection, model provider or service. The hosted demos use only fictional data.
 
-1. In Kontur for Mac, choose **Data → Export transactions → JSON**. Pick the accounts to include. For a workspace export, consider replacing account aliases with neutral labels. Leave merchant names off unless you need them.
-2. Download **Kontur-Reader.html**. Open that local file in a browser, select **Open JSON** and choose the saved journal. Loading a journal is disabled on the hosted page and inside frames.
+1. In Cumulus for Mac, choose **Data → Export transactions → JSON**. Pick the accounts to include. For a workspace export, consider replacing account aliases with neutral labels. Leave merchant names off unless you need them.
+2. Download **Cumulus-Reader.html**. Open that local file in a browser, select **Open JSON** and choose the saved journal. Loading a journal is disabled on the hosted page and inside frames.
 3. Pick one currency and month. Check which rows were excluded. **Export monthly totals** shows exactly what the JSON download contains. **Close file** clears the displayed data and file selection. It does not erase files on your device.
 
 These files are plaintext. Use a private folder and check which folders sync to the cloud. Even aggregates can reveal an individual purchase. Check the contents before sharing. The reader cannot attest to a file’s origin or completeness. Browser extensions and operating system backups are outside its control. Keep the original statements.
 
 ## Review saved responses from other tools
 
-[Try Finanze](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html#finanze) · [Try Open Banking Rails](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html#rails)
+[Try Finanze](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html#finanze) · [Try Open Banking Rails](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html#rails)
 
 The two examples use invented data. The file adapters are experimental and were tested against the referenced public formats with synthetic fixtures, without connecting a live installation. They operate on a copy. They cannot contact either service, log in, request a sync or make changes to the source. Never load a backup, a connection bundle or a file containing credentials.
 
 1. For the example, assign one debit to **Purchase** and pick a category. A credit could be a refund or income, so choose its treatment yourself. **Review totals** only counts explicit assignments. Known pending rows are locked.
 2. For a file you already hold, download the reader, open it locally, and expand **Review saved files from Finanze or Open Banking Rails**. Select the saved JSON pages of **one** consistent query from a single installation. One object per file or one array of page objects is supported. The adapter cannot prove their origin or detect every inconsistent snapshot.
 3. Review one account and currency at a time. Original descriptions are hidden and can be displayed temporarily. Check signs, dates, completeness, duplicates and settlement against the source. An unresolved row stays out of spending.
-4. **Save CSV for Mac** creates a file for local import in Kontur. It includes the dates and amounts of all rows of the chosen group, with neutral payee labels. Repeated labels can still reveal patterns. Import it as a new source. Kontur may flag similar rows for further review. The importer needs at least one non-pending row in a closed month.
+4. **Save CSV for Mac** creates a file for local import in Cumulus. It includes the dates and amounts of all rows of the chosen group, with neutral payee labels. Repeated labels can still reveal patterns. Import it as a new source. Cumulus may flag similar rows for further review. The importer needs at least one non-pending row in a closed month.
 5. **Review totals → Save full journal** saves a working copy for this group. **Export monthly totals** only exports the selected month’s summary. These files are plaintext. Closing, reloading or opening a different file discards unsaved decisions. Save each account separately.
 
 ### Review similar debits
@@ -41,7 +41,7 @@ The original files remain the record of what the providers returned. There is no
 
 ### Auf Deutsch
 
-[Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Kontur-Reader.html?lang=de#rails)
+[Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#rails)
 
 Die Beispiele sind frei erfunden. Ordne etwa eine Belastung als Kauf ein und wähle eine Kategorie. **Summen prüfen** zeigt die Auswirkung. Der heruntergeladene Leser verarbeitet auch bereits gespeicherte JSON-Antworten der oben genannten Formate. Er verbindet sich mit keinem Anbieter. Wähle alle Seiten derselben Abfrage. Prüfe Buchungsstatus, Datum und Betrag anhand der Quelle. **CSV für Mac sichern** erstellt pro Gruppe eine Datei mit neutralen Namen für den lokalen Import. Speichere die unverschlüsselten Dateien in einem privaten Ordner.
 

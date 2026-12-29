@@ -1,4 +1,4 @@
-// Kontur Journal v1. Standalone reader, no runtime dependencies.
+// Cumulus Journal v1. Standalone reader, no runtime dependencies.
 // The same functions power the offline HTML and the command-line reader.
 export const MAX_BYTES = 16 * 1024 * 1024
 export const MAX_ROWS = 50000

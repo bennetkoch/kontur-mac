@@ -54,8 +54,8 @@ function controls() {
   $('info').textContent = hosted ?
     tr('Try the sample here. To open your own journal, download the reader and open the HTML file on your device.',
        'Hier siehst du das Beispiel. Für dein eigenes Journal lade den Leser herunter und öffne die HTML-Datei auf deinem Gerät.') :
-    canOpen ? tr('Open a Kontur JSON export. No account or connection required.',
-      'Öffne einen JSON-Export aus Kontur. Das geht ohne Konto und Internet.') :
+    canOpen ? tr('Open a Cumulus JSON export. No account or connection required.',
+      'Öffne einen JSON-Export aus Cumulus. Das geht ohne Konto und Internet.') :
     tr('Open the downloaded file in a separate window.','Öffne die geladene Datei in einem eigenen Fenster.')
   const errors = {
     file:tr('The browser could not read this file. Open a local copy in a regular browser window or try another browser.','Der Browser konnte die Datei nicht lesen. Öffne eine lokale Kopie in einem normalen Browserfenster oder nutze einen anderen Browser.'),
@@ -72,7 +72,7 @@ function controls() {
     product:tr('Choose account transactions only. Cash and investment records use other formats.','Wähle nur Kontobuchungen. Bargeld und Anlagen haben eigene Formate.'),
     currency:tr('Unsupported currency. No conversions are performed.','Nicht unterstützte Währung. Es erfolgt keine Umrechnung.'),
     importAmount:tr('Check signs, two-decimal amounts, fees, withholding and net amounts. Nothing has been rounded.','Prüfe Vorzeichen, Nachkommastellen, Gebühren, Abzüge und Nettobeträge. Es wurde nichts gerundet.'),
-    format:tr('Choose an original Kontur journal JSON file (v1).','Wähle ein originales Kontur-Journal im JSON-Format (v1).')
+    format:tr('Choose an original Cumulus journal JSON file (v1).','Wähle ein originales Cumulus-Journal im JSON-Format (v1).')
   }
   $('warning').textContent = errorCode ? errors[errorCode] || errors.format : ''
 }
@@ -238,6 +238,6 @@ $('save').addEventListener('click',()=>{
   if(!selected?.included || !$('export').open)return
   const data=$('preview').textContent
   if(data!==JSON.stringify(summaryOf(selected),null,2)+'\n')return
-  finishDownload(data,'kontur-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json','application/json')
+  finishDownload(data,'cumulus-'+(sample?'sample-':'')+selected.month+'-'+selected.currency+'.json','application/json')
 })
 addEventListener('pagehide',()=>{if(!sample) closeFile()})

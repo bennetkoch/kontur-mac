@@ -203,7 +203,7 @@ $('next-rows').addEventListener('click',()=>{if(offset+pageSize<groupNow().rows.
 $('src-csv').addEventListener('click',()=>{
   if((!canOpen&&!sample)|| !inReview || !sourceData || $('src-csv').disabled)return
   const g=groupNow()
-  finishDownload(reviewCSV(g),'kontur-import-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.csv','text/csv;charset=utf-8')
+  finishDownload(reviewCSV(g),'cumulus-import-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.csv','text/csv;charset=utf-8')
 })
 $('src-view').addEventListener('click',()=>{
   if((!canOpen&&!sample)|| !inReview || !sourceData || $('src-view').disabled)return
@@ -225,7 +225,7 @@ $('src-back').addEventListener('click',()=>{
 $('src-journal').addEventListener('click',()=>{
   if((!canOpen&&!sample)|| inReview || !sourceData || !model)return
   const g=groupNow(),file=reviewJournal(g,model.as_of)
-  finishDownload(JSON.stringify(file,null,2)+'\n','kontur-journal-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.json','application/json')
+  finishDownload(JSON.stringify(file,null,2)+'\n','cumulus-journal-'+(sample?'sample-':'')+g.index+'-'+g.currency+'.json','application/json')
 })
 $('choose-source').addEventListener('click',()=>{if(canOpen)$('source-files').click()})
 $('source-files').addEventListener('change',async e=>{

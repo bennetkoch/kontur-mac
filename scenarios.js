@@ -1,4 +1,4 @@
-// Generated with Kontur's read-only simulate_habit tool on the fictional household.
+// Generated with the Cumulus read-only simulate_habit tool on the fictional household.
 // Each row is [monthly effect, September, October, November] in euro cents.
 // Lookup by order limit * 13 + replacement cost in euros. No network calls.
 const KONTUR_SAMPLE = [

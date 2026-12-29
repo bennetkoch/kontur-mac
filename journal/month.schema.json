@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://bennetkoch.github.io/kontur-mac/journal/month.schema.json",
-  "title": "Kontur monthly summary v1",
+  "title": "Cumulus monthly summary v1",
   "type": "object",
   "additionalProperties": false,
   "required": [

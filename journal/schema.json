@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://bennetkoch.github.io/kontur-mac/journal/schema.json",
-  "title": "Kontur transaction journal v1, reader profile",
+  "title": "Cumulus transaction journal v1, reader profile",
   "type": "object",
   "additionalProperties": false,
   "required": [

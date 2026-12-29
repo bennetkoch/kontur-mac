@@ -2,19 +2,19 @@
 
 [Tool schemas](tools.json) · [Eight example calls](demo.ndjson) · [Expected takeout result](habit.json)
 
-These files describe the standard input and output interface in **Kontur for Mac 0.5.0**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
+These files describe the standard input and output interface in **Cumulus for Mac 0.5.1**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
 
-Download the [signed release](https://github.com/bennetkoch/kontur-mac/releases/tag/v0.5.0) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
+Download the [signed release](https://github.com/bennetkoch/kontur-mac/releases/tag/v0.5.1) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
 
 ```sh
-/Applications/Kontur.app/Contents/MacOS/Kontur --mcp < demo.ndjson
+/Applications/Cumulus.app/Contents/MacOS/Kontur --mcp < demo.ndjson
 ```
 
 This command uses only sample data. It reads one JSON-RPC message per line. The requests initialize the session, acknowledge initialization, list tools and call all eight. Response 7 contains the takeout scenario. With four orders a month and a €6 replacement meal, the calculated change is 10,698 cents per month in the bundled example. Actual results depend on the input.
 
 ## Connect your own client
 
-Use **Agents** in Kontur to set up a client for local imports. The `--companion` mode requires a separate approval in the Mac UI. Review the data, tool selection and duration before you approve. A local process does not establish the identity of an AI provider.
+Use **Agents** in Cumulus to set up a client for local imports. The `--companion` mode requires a separate approval in the Mac UI. Review the data, tool selection and duration before you approve. A local process does not establish the identity of an AI provider.
 
 | Local tool | Purpose | Initially selected for local imports |
 | --- | --- | --- |

@@ -17,12 +17,16 @@ const demoSource=read('review.js')
 const js = "'use strict';\n{\n"+read('journal.mjs').replace(/^export /gm,'')+
   '\n'+bridge+'\n'+read('reader.js').replace('{{DEMO}}',()=>sample.toString('base64'))+'\n'+demoSource+'\nexample()\nif(hosted)tryProvider(location.hash.slice(1))\n}'
 const css = read('reader.css').replace('{{SKY}}',()=>image('horizon.webp','webp'))
+  .replace('{{FIGURES}}',()=> 'data:font/woff2;base64,'+readFileSync(file('../assets/cumulus-figures.woff2')).toString('base64'))
 const mark = image('mark.svg','svg+xml')
 if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw Error('Unsafe inline content')
 const fields = {JS:js,CSS:css,JS_HASH:digest(js),CSS_HASH:digest(css),MARK:mark}
 const output=read('reader.tmpl').replace(/\{\{([A-Z_]+)\}\}/g,(_,k)=>fields[k])
 if (/{{[A-Z_]+}}/.test(output)) throw Error('Unresolved reference')
+// Keep previous reader bookmarks working, including language, fragment and file access rules.
+for (const target of ['Cumulus-Reader.html','Kontur-Reader.html']) {
 if(process.argv.includes('--check')){
-  if(read('Kontur-Reader.html')!==output) throw Error('Rebuild with node build.mjs')
-}else writeFileSync(file('Kontur-Reader.html'),output)
-console.log('Kontur-Reader.html',Buffer.byteLength(output),'bytes',createHash('sha256').update(output).digest('hex'))
+  if(read(target)!==output) throw Error('Rebuild with node build.mjs')
+}else writeFileSync(file(target),output)
+}
+console.log('Cumulus-Reader.html',Buffer.byteLength(output),'bytes',createHash('sha256').update(output).digest('hex'))

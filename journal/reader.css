@@ -75,7 +75,7 @@ pre{background:#f1f5fb;border-radius:12px;color:#152d51;white-space:pre-wrap;ove
 footer{align-items:flex-start;padding:28px 2px 40px;gap:6%;font-size:.83rem}
 footer div{flex:1}footer p{font-size:.8rem;margin-top:4px}
 @media(max-width:840px){.tools{align-items:flex-start;flex-direction:column;gap:14px}.files{justify-content:flex-start}.columns{grid-template-columns:1fr}.balance dl{gap:12px}.balance dl div+div{padding-left:12px}.balance dd{font-size:1.04rem}}
-@media(max-width:680px){.overview{grid-template-columns:1fr}.wrap{width:calc(100% - 30px)}.bar{height:60px}.brand{font-size:1.15rem}.brand img{width:27px;height:27px}.tools{margin:22px 2px}.toolbar{gap:9px}#results{border-radius:21px}#bars svg{height:62px}.columns{gap:34px}footer{flex-direction:column;gap:16px}#value{font-size:2.95rem}.balance dl{margin-top:18px}.balance dd{font-size:1.16rem}table{font-size:.79rem}thead th{font-size:.75rem}th,td{padding:11px 2px}th:first-child{width:29%}body::before{background-size:cover}}
+@media(max-width:680px){.overview{grid-template-columns:1fr}.wrap{width:calc(100% - 30px)}.bar{height:60px}.brand{font-size:1.15rem}.brand img{width:30px;height:30px}.tools{margin:22px 2px}.toolbar{gap:9px}#results{border-radius:21px}#bars svg{height:62px}.columns{gap:34px}footer{flex-direction:column;gap:16px}#value{font-size:2.95rem}.balance dl{margin-top:18px}.balance dd{font-size:1.16rem}table{font-size:.79rem}thead th{font-size:.75rem}th,td{padding:11px 2px}th:first-child{width:29%}body::before{background-size:cover}}
 @media(max-width:410px){.wrap{width:calc(100% - 20px)}.balance dd{font-size:1rem}.overview,.columns,.toolbar{padding:14px}#scope{font-size:.8rem}#bars{gap:1px}table{font-size:.73rem}thead th{font-size:.7rem}.files button, .files a{padding:8px 13px}.files{gap:5px}.choices{gap:5px}th:first-child{width:28%}#chart{padding:15px 11px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none}}
 @media(forced-colors:active){#bars svg{fill:CanvasText}#bars button[aria-current=true] svg{fill:Highlight}.switch [aria-pressed=true]{border:1px solid Highlight}}
@@ -124,4 +124,22 @@ button:disabled,select:disabled,button:disabled:hover{opacity:.55;cursor:default
   .repeat-slot details[open] label{max-width:33rem}
   .repeat-slot details[open] p{float:right;margin:4px 0 12px 24px;width:34%;padding-left:22px;border-left:1px solid #294c7a25}
   .repeat-slot details[open]::after{display:block;content:"";clear:both}
+}
+
+/* Local color figures. The typeface only covers numerals and financial
+   symbols, so currency codes and labels use the existing interface font. */
+@font-face {
+  font-family:"Cumulus Figures";
+  src:url("{{FIGURES}}") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0024-0025,U+002B-002C,U+002E-0039,U+00A3,U+00A5,U+20AC,U+2212;
+}
+@media screen and (forced-colors:none) and (prefers-contrast:no-preference) {
+  :root:not([data-kt-contrast=high]) :is(#value) {
+    font-family:"Cumulus Figures",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-synthesis:none;
+    letter-spacing:0;
+    font-variant-numeric:normal;
+  }
 }
