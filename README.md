@@ -1,21 +1,35 @@
-[![Kontur für Mac – Sparen mit Spielraum. Zur interaktiven Vorschau](assets/kontur-mac.png)](https://bennetkoch.github.io/kontur-mac/)
+[![Kontur for Mac. Your bank data, ready for AI agents. You decide what they see.](assets/kontur-mac.png)](https://bennetkoch.github.io/kontur-mac/)
 
-# Kontur für Mac
+# Kontur for Mac
 
-Wie viel bleibt für die nächste Reise, wenn du seltener bestellst? Mit Kontur vergleichst du Ausgaben, setzt ein Sparziel und spielst verschiedene Möglichkeiten durch. Ein fiktiver Haushalt mit sechs Monaten Beispieldaten ist schon dabei.
+**[Download for Mac ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip)**   ·   [Interactive demo](https://bennetkoch.github.io/kontur-mac/#demo)   ·   [Agent API](https://bennetkoch.github.io/kontur-mac/#api)   ·   [Deutsch](README.de.md)
 
-**[↓ Kontur für Mac laden · ZIP, 5 MB](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip)**　 · 　[App ansehen](https://bennetkoch.github.io/kontur-mac/#einblicke)　 · 　[Häufige Fragen](https://bennetkoch.github.io/kontur-mac/#fragen)
+Kontur is an **AI-native, API-first banking app** for your own data. Ask an agent how your spending changed or what it would take to save more. Kontur runs the calculations on your Mac through eight read-only tools for the Model Context Protocol (MCP).
 
-Für **macOS 14 oder neuer** auf einem Mac mit **Apple Silicon** (M1 oder neuer). Die App ist auf Deutsch, mit einer Developer ID signiert und von Apple notarisiert.
+> What would I save if I ordered in four times a month and spent €6 on each meal I cooked instead?
 
-## In drei Schritten starten
+With the sample household, the last three months work out to **€106.98 less per month** on average. [Change the assumptions and inspect the API call.](https://bennetkoch.github.io/kontur-mac/#demo)
 
-1. Öffne **Kontur-Mac.zip**, falls Safari die Datei noch nicht entpackt hat.
-2. Ziehe **Kontur.app** im Finder nach **Programme**. Bei einem Update beende Kontur vorher mit **⌘ Q**.
-3. Öffne Kontur und teste mit den Beispieldaten dein erstes Sparziel. Dafür brauchst du weder ein Konto bei GitHub noch eine Bankverbindung.
+## Install
 
-[![Kontur zeigt die Ausgaben eines fiktiven Haushalts in sechs Monaten. Zur Galerie mit vier App-Ansichten](assets/ausgaben-small.webp)](https://bennetkoch.github.io/kontur-mac/#einblicke)
+1. [Download Kontur-Mac.zip](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip) and open the archive. No GitHub login is required.
+2. Quit any older version with **⌘Q**. Drag **Kontur.app** into **Applications**.
+3. Open Kontur. Try the fictional household or import your own statement under **Data**. Use **EN / DE** at the top of the window to switch languages.
 
-**Vorschau 0.3.0** · Die berechneten Beträge sind Szenarien. Bewahre deine Originaldateien separat auf. Bitte teile keine persönlichen Finanzdaten oder echten Kontoauszüge auf GitHub.
+**0.4.1** · 6.3 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
 
-[Version und Prüfsumme](https://github.com/bennetkoch/kontur-mac/releases/latest)　 · 　[Installationshilfe](https://bennetkoch.github.io/kontur-mac/#installation)
+[Release notes and SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installation help](https://bennetkoch.github.io/kontur-mac/#installation)
+
+## Connect an agent
+
+Open **Agents** in Kontur and choose **Connect agent** for your client’s settings. For Codex with Kontur installed in `/Applications`, run
+
+```sh
+codex mcp add kontur -- /Applications/Kontur.app/Contents/MacOS/Kontur --companion
+```
+
+The local companion can share a summary of your imported data after you approve a 15-minute session. The agent can compare spending, test a plan and propose changes for review. It cannot make payments. Your AI client may forward approved results to its model provider. [Read about permissions.](https://bennetkoch.github.io/kontur-mac/#control)
+
+The app includes local imports and the MCP companion. Bank connections and shared workspaces require separate setup. Keep your original files and avoid sharing personal financial data on GitHub.
+
+This repository hosts the download page and signed releases. The native app’s source and private workspaces are separate.

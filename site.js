@@ -1,166 +1,180 @@
 'use strict';
 
-const one = (query, root = document) => root.querySelector(query);
-const all = (query, root = document) => Array.from(root.querySelectorAll(query));
-
-const views = {
-  ausgaben: {
-    title: 'Wohin geht dein Geld?',
-    description: 'Vergleiche die letzten sechs Monate und sieh, welche Ausgaben sich verändert haben.',
-    alt: 'Ausgaben im Beispielhaushalt. Balken zeigen die Monatswerte von Juni bis November.',
-    height: 930
-  },
-  plan: {
-    title: 'Was soll bleiben, wie es ist?',
-    description: 'Im Beispiel bleiben Sport und Reisen unangetastet. Für Lieferdienste, Shopping und Restaurants schlägt Kontur Monatslimits vor.',
-    alt: 'Beispiel für einen Sparplan. Das Ziel liegt bei 150 Euro, das berechnete Potenzial bei 162 Euro im Monat.',
-    height: 930
-  },
-  szenarien: {
-    title: 'Was wäre, wenn du öfter selbst kochst?',
-    description: 'Ersetze einzelne Bestellungen und rechne die Lebensmittel gleich mit ein. Kontur prüft, wie der Plan in den vergangenen Monaten abgeschnitten hätte.',
-    alt: 'Szenario mit drei Restaurantbesuchen und sechs Lieferbestellungen weniger. Die Kosten für Alternativen sind eingerechnet.',
-    height: 790
-  },
-  monat: {
-    title: 'Hat dein Plan funktioniert?',
-    description: 'Vergleiche am Monatsende deine tatsächlichen Ausgaben mit den Limits, die du dir vorher gesetzt hast.',
-    alt: 'Fiktives Monatsende. Die Ausgaben in den geplanten Kategorien liegen 110,10 Euro unter dem Vergleichswert.',
-    height: 790
+(() => {
+  const one = (q, root = document) => root.querySelector(q);
+  const all = (q, root = document) => [...root.querySelectorAll(q)];
+  const root = document.documentElement;
+  const query = new URL(location.href);
+  const preference = 'kontur.interface.language.v1';
+  const saved = () => { try { return localStorage.getItem(preference); } catch { return null; } };
+  let lang = (query.searchParams.get('lang') || saved()) === 'de' ? 'de' : 'en';
+  const t = (en, de) => lang === 'en' ? en : de;
+  const text = all('[data-de]').map(node => [node, node.textContent, node.dataset.de]);
+  const labels = all('[data-label-de]').map(node => [node, node.getAttribute('aria-label'), node.dataset.labelDe]);
+  const title = document.title;
+  const desc = one('[name=description]');
+  const description = desc.content;
+  const menu = one('#menu'), nav = one('#links');
+  function menuState(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    one('use', menu).setAttribute('href', open ? '#cross' : '#bars');
   }
-};
-
-const tabs = all('[role="tab"]');
-const panel = one('#screen');
-const screenshot = one('#preview');
-const viewer = one('#viewer');
-const full = one('.full-image');
-const large = one('#large');
-const zoom = one('#zoom');
-let current = 0;
-let frame;
-
-function setZoom(enabled) {
-  full.classList.toggle('zoomed', enabled);
-  zoom.setAttribute('aria-pressed', String(enabled));
-  full.scrollTo(0, 0);
-}
-
-function syncLarge() {
-  const tab = tabs[current];
-  const data = views[tab.dataset.view];
-  one('#large-title').textContent = tab.textContent.trim();
-  large.alt = data.alt;
-  large.height = data.height;
-  large.src = 'assets/' + tab.dataset.view + '.webp';
-  setZoom(false);
-}
-
-function select(index, focusTab = false) {
-  current = (index + tabs.length) % tabs.length;
-  const tab = tabs[current];
-  const key = tab.dataset.view;
-  const data = views[key];
-  tabs.forEach((item, i) => {
-    item.tabIndex = i === current ? 0 : -1;
-    item.setAttribute('aria-selected', String(i === current));
-  });
-  panel.setAttribute('aria-labelledby', tab.id);
-  if (focusTab) tab.focus({preventScroll:true});
-  screenshot.alt = data.alt;
-  const src = 'assets/' + key;
-  screenshot.height = data.height * 2;
-  screenshot.srcset = src + '-small.webp 1170w, ' + src + '.webp 2340w';
-  screenshot.src = src + '.webp';
-  one('#view-title').textContent = data.title;
-  one('#view-copy').textContent = data.description;
-  if (viewer.open) syncLarge();
-}
-
-tabs.forEach((tab, index) => tab.addEventListener('click', () => select(index)));
-all('[data-step]').forEach(button => button.addEventListener('click', () =>
-  select(current + Number(button.dataset.step))
-));
-for (const area of [one('.tabs'), viewer]) {
-  area.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || (viewer.open && full.classList.contains('zoomed') && full.contains(event.target))) return;
-    const destination = {ArrowLeft: current-1, ArrowRight: current+1, Home: 0, End: tabs.length-1}[event.key];
-    if (typeof destination !== 'number') return;
-    event.preventDefault();
-    select(destination, area !== viewer);
-  });
-}
-for (const dialog of all('dialog')) {
-  one('.dialog-close', dialog).addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-  });
-}
-function openPreview() {
-  syncLarge();
-  if (viewer.showModal) viewer.showModal();
-  else window.location.assign(large.src);
-}
-for (const button of all('.enlarge,.screen-shot')) button.addEventListener('click',openPreview);
-zoom.addEventListener('click', () => setZoom(!full.classList.contains('zoomed')));
-large.addEventListener('click', () => setZoom(!full.classList.contains('zoomed')));
-viewer.addEventListener('close', () => setZoom(false));
-
-const install = one('#install');
-one('#install-steps').append(...all('#steps li').map(step => step.cloneNode(true)));
-for (const button of all('[data-download]')) {
-  button.addEventListener('click', event => {
-    if (event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.button !== 0) return;
-    // The normal link downloads the file even if JavaScript is disabled.
-    if (install.showModal && !install.open) {
-      install.showModal();
-      install.scrollTop = 0;
+  menu.addEventListener('click', () => menuState(!nav.classList.contains('open')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) menuState(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      menuState(false);
+      menu.focus();
     }
   });
-}
-
-one('.mobile-copy').hidden = false;
-let messageTimeout;
-async function copy(button) {
-  const link = button.dataset.copy !== 'hash';
-  const value = button.dataset.copy === 'page' ? one('link[rel=canonical]').href :
-    link ? one('[data-download]').href : one('.checksum code').textContent;
-  try {
-    await navigator.clipboard.writeText(value);
-    if (link) {
-      const label = one('span', button) || button;
-      label.textContent = 'Link kopiert';
-      clearTimeout(button.resetLabel);
-      button.resetLabel = setTimeout(() => { label.textContent = 'Link kopieren'; }, 2100);
-    } else {
-      clearTimeout(messageTimeout);
-      one('#notice').textContent = 'Prüfsumme kopiert';
-      messageTimeout = setTimeout(() => { one('#notice').textContent = ''; }, 2300);
+  menu.addEventListener('keydown', e => {
+    if (nav.classList.contains('open') && e.key === 'Tab' && !e.shiftKey) {
+      e.preventDefault();
+      one('a', nav).focus();
     }
-  } catch {
-    window.prompt(link ? 'Link kopieren' : 'Prüfsumme kopieren', value);
-  }
-}
-all('[data-copy]').forEach(button => button.addEventListener('click', () => copy(button)));
-
-const art = one('.art');
-const fine = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-art.addEventListener('pointermove', event => {
-  if (!fine.matches) return;
-  const rect = art.getBoundingClientRect();
-  const x = (event.clientX-rect.left)/rect.width - .5;
-  const y = (event.clientY-rect.top)/rect.height - .5;
-  cancelAnimationFrame(frame);
-  frame = requestAnimationFrame(() => {
-    art.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
-    art.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
   });
-});
-function rest() {
-  cancelAnimationFrame(frame);
-  art.style.removeProperty('--ry');
-  art.style.removeProperty('--rx');
-}
-art.addEventListener('pointerleave', rest);
-fine.addEventListener('change', rest);
+  document.addEventListener('focusin', e => {
+    if (!e.target.closest('.mast')) menuState(false);
+  });
+
+  const tabs = all('[data-view]');
+  const gallery = one('#screen'), preview = one('#preview'), viewer = one('#viewer');
+  const magnify = one('#magnify'), large = one('#large'), scroller = one('.full-image');
+  const views = {
+    plan: ['The sample plan finds €162 in potential monthly savings without cutting sports or travel.', 'Der Beispielplan zeigt 162 € Sparpotenzial im Monat. Sport und Reisen bleiben unangetastet.'],
+    agents: ['Review the question and the tools available to your AI agent before sharing a summary.', 'Prüfe die Frage und die Werkzeuge deines KI-Agenten, bevor du eine Zusammenfassung freigibst.'],
+    spending: ['Compare six months of sample spending and see which categories changed most.', 'Vergleiche sechs Monate mit Beispieldaten und erkenne die größten Veränderungen.'],
+    scenarios: ['Four orders a month and €6 per home-cooked meal would save this household an average of €106.98 a month.', 'Vier Bestellungen pro Monat und 6 € pro selbst gekochter Mahlzeit würden dem Beispielhaushalt im Schnitt 106,98 € pro Monat sparen.'],
+    month: ['At the simulated month-end, the household spent €110.10 less than the reference amount.', 'Am simulierten Monatsende hat der Beispielhaushalt 110,10 € weniger ausgegeben als im Vergleichszeitraum.']
+  };
+  let current = 0;
+  function zoom(on) {
+    magnify.setAttribute('aria-pressed', String(on));
+    scroller.scrollTo(0, 0);
+  }
+  function display(index, focus = false) {
+    current = (index + tabs.length) % tabs.length;
+    const tab = tabs[current], view = tab.dataset.view, image = 'assets/' + lang + '/' + view;
+    tabs.forEach((el, i) => {
+      el.setAttribute('aria-selected', String(i === current));
+      el.tabIndex = i === current ? 0 : -1;
+    });
+    const name = one('span', tab).textContent;
+    const description = t(...views[view]);
+    gallery.setAttribute('aria-labelledby', tab.id);
+    preview.alt = description;
+    preview.height = view === 'month' ? 1580 : 1860;
+    preview.srcset = image + '-phone.webp 810w, ' + image + '-small.webp 1440w, ' + image + '.webp 2340w';
+    preview.src = image + '-small.webp';
+    one('#caption-title').textContent = name + t(' · Sample data', ' · Beispieldaten');
+    one('#view-name').textContent = name;
+    one('#explain').textContent = description;
+    if (viewer.open) {
+      zoom(false);
+      large.alt = description;
+      large.src = image + '.webp';
+    } else if (focus) tab.focus({preventScroll: true});
+  }
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => display(index)));
+  all('[data-step]').forEach(btn => btn.addEventListener('click', () => display(current + Number(btn.dataset.step))));
+  for (const area of [one('.dock'), viewer]) {
+    area.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || (viewer.open && magnify.getAttribute('aria-pressed') === 'true')) return;
+      const target = {ArrowLeft:current-1, ArrowRight:current+1, Home:0, End:tabs.length-1}[e.key];
+      if (!Number.isInteger(target)) return;
+      e.preventDefault();
+      display(target, area !== viewer);
+    });
+  }
+  for (const dialog of all('dialog')) {
+    one('.close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+  }
+  const inspect = () => { viewer.showModal(); display(current); };
+  one('#inspect').addEventListener('click', inspect);
+  one('#caption-title').addEventListener('click', inspect);
+  magnify.addEventListener('click', () => zoom(magnify.getAttribute('aria-pressed') !== 'true'));
+  viewer.addEventListener('close', () => zoom(false));
+
+  const orders = one('#orders'), cost = one('#cost');
+  function compute() {
+    const cap = Number(orders.value), meal = Number(cost.value);
+    const [avg, ...months] = KONTUR_SAMPLE[cap * 13 + meal];
+    const money = amount => (amount/100).toLocaleString(t('en-GB', 'de-DE'), {style:'currency', currency:'EUR'});
+    one('#limit').textContent = String(cap);
+    one('#price').textContent = t('€' + meal, meal + ' €');
+    cost.setAttribute('aria-valuetext', one('#price').textContent);
+    one('#saving').textContent = money(avg);
+    all('.bars meter').forEach((bar, index) => {
+      bar.value = months[index];
+      bar.nextElementSibling.textContent = money(months[index]);
+      bar.setAttribute('aria-valuetext', money(months[index]));
+    });
+    const request = {method: 'tools/call', params: {name: 'simulate_habit', arguments: {category:'takeaway', monthly_cap:cap, replacement_minor:meal * 100}}};
+    one('#rpc').textContent = JSON.stringify(request, null, 2);
+  }
+  for (const input of [orders, cost]) input.addEventListener('input', compute);
+  for (const button of all('[data-demo]')) button.addEventListener('click', () => {
+    for (const item of all('[data-demo]')) {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.dataset.demo).hidden = item !== button;
+    }
+  });
+  const install = one('#install');
+  for (const link of all('[data-download]')) {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey || e.button !== 0) return;
+      if (install.showModal && !install.open) {
+        one('#install-steps').replaceChildren(...all('#steps li').map(step => step.cloneNode(true)));
+        install.showModal();
+        install.scrollTop = 0;
+      }
+    });
+  }
+  const openDetails = () => {
+    if (location.hash === '#installation') one('#installation').open = true;
+  };
+  window.addEventListener('hashchange', openDetails);
+  openDetails();
+  let timer;
+  for (const btn of all('[data-copy]')) btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    const value = el.href || el.textContent;
+    const status = one('#feedback');
+    try {
+      await navigator.clipboard.writeText(value);
+      status.textContent = t('Copied', 'Kopiert');
+      const icon = one('use', btn);
+      icon.setAttribute('href', '#check');
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ''; }, 2300);
+      setTimeout(() => icon.setAttribute('href', '#copy'), 2300);
+    } catch {
+      window.prompt(t('Copy this text', 'Text kopieren'), value);
+    }
+  });
+  function translate() {
+    root.lang = lang;
+    document.title = t(title, 'Kontur für Mac — Banking mit KI-Agenten und deinen eigenen Daten');
+    desc.content = t(description, 'Die API-first-Banking-App für Mac. Verbinde KI-Agenten über acht lokale MCP-Werkzeuge mit deinen Finanzdaten. Vergleiche Ausgaben und teste deinen Plan.');
+    text.forEach(([node, en, de]) => { node.textContent = t(en, de); });
+    labels.forEach(([node, en, de]) => node.setAttribute('aria-label', t(en, de)));
+    all('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    display(current);
+    compute();
+  }
+  all('[data-lang]').forEach(button => button.addEventListener('click', () => {
+    lang = button.dataset.lang;
+    try { localStorage.setItem(preference, lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url);
+    translate();
+  }));
+  translate();
+})();
