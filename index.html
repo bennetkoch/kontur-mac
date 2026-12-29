@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <title>Kontur für Mac – Sparen mit Spielraum</title>
+  <meta name="description" content="Vergleiche deine Ausgaben, teste Sparziele und schütze deine Prioritäten. Kontur startet mit Beispieldaten. Für Macs mit Apple Silicon ab macOS 14.">
+  <link rel="canonical" href="https://bennetkoch.github.io/kontur-mac/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kontur für Mac – Sparen mit Spielraum">
+  <meta property="og:description" content="Finde heraus, wie dein Sparziel zu deinem Alltag passt. Direkt auf dem Mac, mit Beispieldaten zum Ausprobieren.">
+  <meta property="og:url" content="https://bennetkoch.github.io/kontur-mac/">
+  <meta property="og:image" content="https://bennetkoch.github.io/kontur-mac/assets/kontur-mac.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kontur für Mac. Drei schimmernde Karten neben dem Schriftzug Sparen mit Spielraum.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/graphite.svg" as="image">
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6m16-10-6.5 6.5M4 20l6.5-6.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5L12 2Zm-3.5 9.5 2.5 2.7 5-5.2"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10m5.4 10V4m5.3 16V13m5.3 7V7"/></symbol>
+    <symbol id="plan" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 9v11h12V9m-8 11v-6h4v6"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4m8-4v4M3.5 10H20M8 15h3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.6"/><path d="M15 5a2 2 0 0 0-2-2H6a2.5 2.5 0 0 0-2.5 2.5v8A2.5 2.5 0 0 0 6 16"/></symbol>
+  </svg>
+  <header class="header wrap">
+    <a class="wordmark" href="./" aria-label="Kontur Startseite"><img width="42" height="42" src="assets/kontur.png" alt="">Kontur</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#einblicke">Einblicke</a><a href="#installation">Installation</a><a href="#fragen">Fragen</a>
+    </nav>
+    <a class="repo" href="https://github.com/bennetkoch/kontur-mac">GitHub <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main id="inhalt">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-content">
+        <a class="release" href="https://github.com/bennetkoch/kontur-mac/releases/latest"><span>0.3.0</span> Kontur für Mac · Vorschau <svg class="i" aria-hidden="true"><use href="#forward"/></svg></a>
+        <h1 id="headline">Sparen mit<br><em>Spielraum.</em></h1>
+        <p>Wie viel bleibt für die nächste Reise, wenn du seltener bestellst? Kontur zeigt es dir anhand deiner Ausgaben.</p>
+        <div class="actions">
+          <a href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" class="primary" data-download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Für Mac laden</a>
+          <button type="button" class="mobile-copy" data-copy="page" hidden><svg class="i" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Link kopieren</span></button>
+          <a class="secondary" href="#einblicke">App ansehen <svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <p class="meta">macOS 14+ <b>·</b> Apple Silicon <b>·</b> ZIP, 5 MB</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="stack">
+          <img class="card back" src="assets/peach.svg" alt="" width="428" height="344" draggable="false">
+          <img class="card mid" src="assets/iris.svg" alt="" width="428" height="344" draggable="false">
+          <img class="card top" src="assets/graphite.svg" alt="" width="428" height="344" fetchpriority="high" draggable="false">
+        </div>
+      </div>
+    </section>
+    <section class="showcase wrap" id="einblicke" aria-label="Einblicke in Kontur mit Beispieldaten">
+      <div class="window">
+        <div class="bar">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="tabs" role="tablist" aria-label="App-Ansicht">
+            <button type="button" role="tab" id="tab-ausgaben" aria-selected="true" aria-controls="screen" data-view="ausgaben"><svg class="i" aria-hidden="true"><use href="#chart"/></svg>Ausgaben</button>
+            <button type="button" role="tab" id="tab-plan" aria-selected="false" aria-controls="screen" tabindex="-1" data-view="plan"><svg class="i" aria-hidden="true"><use href="#plan"/></svg>Sparplan</button>
+            <button type="button" role="tab" id="tab-szenarien" aria-selected="false" aria-controls="screen" tabindex="-1" data-view="szenarien"><svg class="i" aria-hidden="true"><use href="#sliders"/></svg>Szenarien</button>
+            <button type="button" role="tab" id="tab-monat" aria-selected="false" aria-controls="screen" tabindex="-1" data-view="monat"><svg class="i" aria-hidden="true"><use href="#calendar"/></svg>Monat</button>
+          </div>
+          <button type="button" class="icon-btn enlarge" aria-label="Ansicht vergrößern" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <div id="screen" tabindex="0" role="tabpanel" aria-labelledby="tab-ausgaben">
+          <button type="button" class="screen-shot" aria-label="Vollständigen Screenshot öffnen" aria-haspopup="dialog">
+            <img id="preview" src="assets/ausgaben.webp" srcset="assets/ausgaben-small.webp 1170w, assets/ausgaben.webp 2340w" sizes="(max-width: 1200px) 92vw, 1100px" width="2340" height="1860" alt="Ausgaben im Beispielhaushalt. Balken zeigen die Monatswerte von Juni bis November.">
+          </button>
+        </div>
+      </div>
+      <div class="caption">
+        <div class="caption-text" aria-live="polite" aria-atomic="true">
+          <h2 id="view-title">Wohin geht dein Geld?</h2>
+          <p id="view-copy">Vergleiche die letzten sechs Monate und sieh, welche Ausgaben sich verändert haben.</p>
+        </div>
+        <div class="switcher">
+          <span>Beispieldaten</span>
+          <button class="icon-btn prev" type="button" data-step="-1" aria-label="Vorherige Ansicht"><svg class="i" aria-hidden="true"><use href="#forward"/></svg></button>
+          <button class="icon-btn" type="button" data-step="1" aria-label="Nächste Ansicht"><svg class="i" aria-hidden="true"><use href="#forward"/></svg></button>
+        </div>
+      </div>
+      <noscript>
+        <nav class="plain-gallery" aria-label="Screenshots vergrößern">
+          <a href="assets/ausgaben.webp">Ausgaben</a>
+          <a href="assets/plan.webp">Sparplan</a>
+          <a href="assets/szenarien.webp">Szenarien</a>
+          <a href="assets/monat.webp">Monat</a>
+        </nav>
+      </noscript>
+    </section>
+
+    <section id="installation" class="split wrap" aria-labelledby="setup-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Installation</p>
+        <h2 id="setup-heading">Direkt auf<br>deinem Mac.</h2>
+        <a href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" class="primary" data-download><svg class="i" aria-hidden="true"><use href="#download"/></svg>Für Mac laden</a>
+        <p class="meta secure"><svg class="i" aria-hidden="true"><use href="#shield"/></svg>Von Apple notarisiert</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li><h3>ZIP öffnen</h3><p>Öffne <strong>Kontur-Mac.zip</strong> in deinen Downloads. Safari entpackt die Datei je nach Einstellung schon beim Laden.</p></li>
+        <li><h3>In „Programme“ ziehen</h3><p>Ziehe <strong>Kontur.app</strong> im Finder nach „Programme“. Bei einem Update beende Kontur vorher mit <kbd>⌘</kbd> <kbd>Q</kbd>.</p></li>
+        <li><h3>Mit Beispieldaten starten</h3><p>Öffne Kontur und teste dein erstes Sparziel. Das geht ohne Anmeldung oder Bankverbindung.</p></li>
+      </ol>
+    </section>
+
+    <section id="fragen" class="split wrap" aria-labelledby="faq-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Häufige Fragen</p>
+        <h2 id="faq-heading">Kurz erklärt.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Funktioniert Kontur auf meinem Mac?</summary><p>Du brauchst einen Mac mit Apple-Chip (M1 oder neuer) und macOS 14 Sonoma oder neuer. Beides findest du im Apple-Menü unter „Über diesen Mac“. Die App ist auf Deutsch.</p></details>
+        <details><summary>Welche Daten kann ich importieren?</summary><p>Unter „Daten“ kannst du Kontoauszüge als CSV oder TSV sowie unterstützte camt.053-Dateien öffnen. Prüfe nach dem Import die Zuordnung und den erfassten Zeitraum. Zum Ausprobieren genügt der fiktive Haushalt.</p></details>
+        <details><summary>Wie berechnet Kontur das Sparpotenzial?</summary><p>Im Beispiel erstellt Kontur aus drei Monaten einen Plan und prüft ihn an den drei Folgemonaten. Du kannst Kategorien schützen und die Kosten für Alternativen einrechnen. Die angezeigten Beträge sind Szenarien. Deine tatsächliche Ersparnis kann abweichen.</p></details>
+        <details><summary>Bleiben meine Daten auf dem Mac?</summary><p>Im lokalen Modus wertet Kontur deine Dateien auf dem Mac aus. Wenn du einen lokalen Stand speicherst, wird er mit einem Schlüssel auf deinem Gerät verschlüsselt. Deine ursprünglichen Dateien bleiben unverändert. Bei optionalen Bank-, Cloud- oder Agentenfunktionen können Daten an weitere Dienste gehen.</p><p>Kontur 0.3.0 ist eine Vorschau. Beginne am besten mit den Beispieldaten und bewahre deine Originaldateien separat auf.</p></details>
+        <details><summary>Wie prüfe ich den Download?</summary><p>Die App ist mit einer Developer ID signiert und von Apple notarisiert. Das Ticket ist in Kontur.app enthalten. Die Prüfsumme der ZIP findest du auch im <a href="https://github.com/bennetkoch/kontur-mac/releases/latest">GitHub-Release</a>.</p>
+        <p class="checksum"><span>SHA-256</span><code>b0a04aa79e0bbea13239a7ba2b83fa28f4a9ed962d9487ce229fa0789515e6ca</code><button type="button" data-copy="hash" class="icon-btn" aria-label="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">
+    <a class="wordmark" href="#inhalt"><img width="30" height="30" loading="lazy" src="assets/kontur.png" alt="">Kontur</a>
+    <span>Vorschau 0.3.0</span>
+    <a href="https://github.com/bennetkoch/kontur-mac/releases/latest">Release <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://github.com/bennetkoch/kontur-mac">GitHub <svg class="i" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-label="App-Screenshot mit Beispieldaten">
+    <div class="view-bar">
+      <span id="large-title" aria-live="polite">Ausgaben</span>
+      <button class="icon-btn prev" type="button" data-step="-1" aria-label="Vorheriger Screenshot"><svg class="i" aria-hidden="true"><use href="#forward"/></svg></button>
+      <button class="icon-btn" type="button" data-step="1" aria-label="Nächster Screenshot"><svg class="i" aria-hidden="true"><use href="#forward"/></svg></button>
+      <button class="icon-btn" id="zoom" type="button" aria-pressed="false" aria-label="Originalgröße umschalten"><svg class="i" aria-hidden="true"><use href="#expand"/></svg></button>
+      <button class="icon-btn dialog-close" type="button" autofocus aria-label="Screenshot schließen"><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="full-image" tabindex="0" role="group" aria-label="Screenshot"><img alt="" id="large" width="1170" height="930"></div>
+  </dialog>
+  <dialog id="install" aria-labelledby="install-title">
+    <button class="icon-btn dialog-close" type="button" aria-label="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    <img src="assets/kontur.png" width="60" height="60" alt="">
+    <h2 id="install-title">Kontur installieren</h2>
+    <p>Für Macs mit Apple Silicon ab macOS 14.</p>
+    <ol class="steps" id="install-steps"></ol>
+    <a href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Kontur-Mac.zip" class="again">ZIP erneut laden <svg class="i" aria-hidden="true"><use href="#download"/></svg></a>
+    <button type="button" data-copy="link" class="copy-link" aria-live="polite">Link kopieren</button>
+  </dialog>
+  <p id="notice" role="status" aria-live="polite"></p>
+</body>
+</html>
