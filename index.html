@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- After changes run python3 scripts/render-site-de.py and include de/index.html. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,14 +8,18 @@
   <meta name="theme-color" content="#8ecbff">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
-  <title>Cumulus for Mac — Agentic Finance. API first. The data is yours.</title>
-  <meta name="description" content="An API-first banking app for Mac. Connect AI agents to your own financial data through eight read-only MCP tools. Compare expenses and test a budget.">
+  <title>Cumulus for Mac – Personal finance with AI agents and MCP</title>
+  <meta name="description" content="Cumulus is a personal finance app for macOS. Test a budget with a fictional household and explore its local, read-only MCP interface.">
   <link rel="canonical" href="https://bennetkoch.github.io/kontur-mac/">
+  <link rel="alternate" hreflang="en" href="https://bennetkoch.github.io/kontur-mac/">
+  <link rel="alternate" hreflang="de" href="https://bennetkoch.github.io/kontur-mac/de/">
+  <link rel="alternate" hreflang="x-default" href="https://bennetkoch.github.io/kontur-mac/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bennetkoch.github.io/kontur-mac/#page","name":"Cumulus for Mac – Personal finance with AI agents and MCP","url":"https://bennetkoch.github.io/kontur-mac/","inLanguage":"en","mainEntity":{"@id":"https://bennetkoch.github.io/kontur-mac/#app"}},{"@type":"SoftwareApplication","@id":"https://bennetkoch.github.io/kontur-mac/#app","name":"Cumulus for Mac","url":"https://bennetkoch.github.io/kontur-mac/","description":"Cumulus is a personal finance app for macOS. Test a budget with a fictional household and explore its local, read-only MCP interface.","operatingSystem":"macOS 14 or later","processorRequirements":"Apple silicon (M1 or later)","applicationCategory":"FinanceApplication","inLanguage":["en","de"],"downloadUrl":"https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip","creator":{"@type":"Person","@id":"https://bennetkoch.com/#person","name":"Bennet Luis Koch","url":"https://bennetkoch.com/"}}]}</script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_DE">
-  <meta property="og:title" content="Cumulus for Mac — Agentic Finance. API first. The data is yours.">
-  <meta property="og:description" content="Where could you save €150 a month? Connect your AI agent to your bank data with eight local MCP tools.">
+  <meta property="og:title" content="Cumulus for Mac – Personal finance with AI agents and MCP">
+  <meta property="og:description" content="Cumulus is a personal finance app for macOS. Test a budget with a fictional household and explore its local, read-only MCP interface.">
   <meta property="og:url" content="https://bennetkoch.github.io/kontur-mac/">
   <meta property="og:image" content="https://bennetkoch.github.io/kontur-mac/assets/kontur-mac.png?v=052">
   <meta property="og:image:width" content="1200">
@@ -24,9 +29,9 @@
   <link rel="icon" href="assets/favicon.png?v=052" type="image/png">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=052">
+  <link rel="stylesheet" href="style.css?v=052-locale">
   <script src="scenarios.js" defer></script>
-  <script src="site.js?v=052" defer></script>
+  <script src="site.js?v=052-locale" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt" data-de="Zum Inhalt">Skip to content</a>
@@ -55,7 +60,7 @@
     </nav>
     <div class="mast-actions">
       <div class="languages" role="group" aria-label="Language" data-label-de="Sprache">
-        <button lang="en" type="button" data-lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button lang="de" type="button" data-lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+        <a lang="en" data-lang="en" hreflang="en" aria-label="English" href="./" aria-current="page">EN</a><span aria-hidden="true">/</span><a lang="de" data-lang="de" hreflang="de" aria-label="Deutsch" href="de/">DE</a>
       </div>
       <a class="small-pill" aria-label="GitHub" href="https://github.com/bennetkoch/kontur-mac"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu" data-label-de="Menü"><svg class="i" aria-hidden="true"><use href="#bars"/></svg></button>
@@ -66,7 +71,7 @@
       <div class="sky" aria-hidden="true"></div>
       <div class="promise">
         <h1 id="headline"><span data-de="Deine Bankdaten für KI‑Agenten.">Your bank data, ready for AI agents.</span> <span data-de="Du bestimmst, was sie sehen.">You decide what they see.</span></h1>
-        <p data-de="„Wo kann ich 150 € im Monat sparen?“ Über die MCP-API von Cumulus prüft dein KI-Agent, welcher Plan zu deinen tatsächlichen Ausgaben passt.">“Where could I save €150 a month?” Cumulus is an API-first Mac app. Connect your agent over MCP to test a plan against your spending.</p>
+        <p data-de="„Wo kann ich 150 € im Monat sparen?“ Cumulus für Mac ist eine Finanz-App für macOS. Über MCP prüft dein KI-Agent den Plan anhand deiner Ausgaben.">“Where could I save €150 a month?” Cumulus for Mac is a personal finance app. Connect your AI agent over MCP to test a plan against your spending.</p>
         <div class="ctas">
           <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span data-de="Für Mac laden">Download for Mac</span></a>
           <a class="button glass" href="#demo"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span data-de="Demo testen">Try the demo</span></a>
@@ -216,6 +221,7 @@
   </main>
   <footer class="wrap">
     <a class="wordmark" href="#inhalt"><img src="assets/mark.svg?v=052" width="34" height="34" alt="">Cumulus</a>
+    <a href="https://bennetkoch.com/" rel="author"><span data-de="Entwickelt von">Developed by</span> Bennet Luis Koch</a>
     <a href="#installation" data-de="Installation">Installation</a>
     <a href="https://github.com/bennetkoch/kontur-mac/releases/latest"><span data-de="Versionshinweise">Release notes</span> <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
     <a href="https://github.com/bennetkoch/kontur-mac">GitHub <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>

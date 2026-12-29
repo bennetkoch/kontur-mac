@@ -1,0 +1,252 @@
+<!doctype html>
+<!-- After changes run python3 scripts/render-site-de.py and include de/index.html. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#8ecbff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <title>Cumulus für Mac – Ausgaben mit KI-Agenten und MCP auswerten</title>
+  <meta name="description" content="Cumulus ist eine Finanz-App für macOS. Teste ein Budget mit einem fiktiven Haushalt und nutze die lokale, nur lesende MCP-Schnittstelle.">
+  <link rel="canonical" href="https://bennetkoch.github.io/kontur-mac/de/">
+  <link rel="alternate" hreflang="en" href="https://bennetkoch.github.io/kontur-mac/">
+  <link rel="alternate" hreflang="de" href="https://bennetkoch.github.io/kontur-mac/de/">
+  <link rel="alternate" hreflang="x-default" href="https://bennetkoch.github.io/kontur-mac/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bennetkoch.github.io/kontur-mac/de/#page","name":"Cumulus für Mac – Ausgaben mit KI-Agenten und MCP auswerten","url":"https://bennetkoch.github.io/kontur-mac/de/","inLanguage":"de","mainEntity":{"@id":"https://bennetkoch.github.io/kontur-mac/#app"}},{"@type":"SoftwareApplication","@id":"https://bennetkoch.github.io/kontur-mac/#app","name":"Cumulus for Mac","url":"https://bennetkoch.github.io/kontur-mac/","description":"Cumulus ist eine Finanz-App für macOS. Teste ein Budget mit einem fiktiven Haushalt und nutze die lokale, nur lesende MCP-Schnittstelle.","operatingSystem":"macOS 14 or later","processorRequirements":"Apple silicon (M1 or later)","applicationCategory":"FinanceApplication","inLanguage":["en","de"],"downloadUrl":"https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip","creator":{"@type":"Person","@id":"https://bennetkoch.com/#person","name":"Bennet Luis Koch","url":"https://bennetkoch.com/"}}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Cumulus für Mac – Ausgaben mit KI-Agenten und MCP auswerten">
+  <meta property="og:description" content="Cumulus ist eine Finanz-App für macOS. Teste ein Budget mit einem fiktiven Haushalt und nutze die lokale, nur lesende MCP-Schnittstelle.">
+  <meta property="og:url" content="https://bennetkoch.github.io/kontur-mac/de/">
+  <meta property="og:image" content="https://bennetkoch.github.io/kontur-mac/assets/kontur-mac.png?v=052">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cumulus für Mac zeigt den Sparplan eines fiktiven Haushalts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.png?v=052" type="image/png">
+  <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/horizon.webp" as="image">
+  <link rel="stylesheet" href="../style.css?v=052-locale">
+  <script src="../scenarios.js" defer></script>
+  <script src="../site.js?v=052-locale" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17 12.65c-.03-2.9 2.36-4.31 2.47-4.38-1.35-1.98-3.45-2.25-4.2-2.28-1.78-.19-3.48 1.05-4.38 1.05-.91 0-2.3-1.03-3.8-1-1.94.03-3.74 1.13-4.75 2.87-2.03 3.52-.52 8.72 1.46 11.59.97 1.4 2.13 2.97 3.65 2.91 1.47-.06 2.02-.95 3.8-.95s2.29.95 3.85.92c1.58-.03 2.58-1.43 3.54-2.84 1.12-1.63 1.58-3.2 1.6-3.28-.04-.01-3.21-1.23-3.24-4.61ZM14.15 4.1C14.96 3.12 15.5 1.76 15.35.4c-1.17.05-2.59.78-3.44 1.77-.75.86-1.42 2.24-1.24 3.56 1.31.1 2.66-.66 3.48-1.63Z" transform="translate(1 0)"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.8 11.8 0 0 0-3.74 23c.6.11.81-.26.81-.57v-2.25c-3.32.72-4.02-1.4-4.02-1.4-.54-1.39-1.33-1.76-1.33-1.76-1.08-.74.08-.73.08-.73 1.2.09 1.83 1.23 1.83 1.23 1.06 1.82 2.79 1.29 3.47.98.11-.77.41-1.29.76-1.58-2.65-.31-5.44-1.34-5.44-5.96 0-1.32.46-2.4 1.22-3.25-.12-.3-.53-1.53.12-3.19 0 0 1-.32 3.28 1.24a11.3 11.3 0 0 1 5.96 0c2.28-1.56 3.28-1.24 3.28-1.24.65 1.66.24 2.89.12 3.19.76.85 1.22 1.93 1.22 3.25 0 4.63-2.8 5.64-5.46 5.94.43.38.81 1.11.81 2.24v3.28c0 .31.21.69.82.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path fill="currentColor" stroke="none" d="M10 7.9v8.2l6.3-4.1z"/></symbol>
+    <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  </svg>
+  <header class="mast wrap">
+    <a class="wordmark" href="#inhalt"><img src="../assets/mark.svg?v=052" width="38" height="38" alt="">Cumulus</a>
+    <nav id="links" aria-label="Navigation">
+      <a href="#einblicke">App</a>
+      <a href="#demo">Beispiel</a>
+      <a href="#api">Agenten-API</a>
+      <a href="#control">Datenschutz</a>
+      <a href="#fragen">FAQ</a>
+    </nav>
+    <div class="mast-actions">
+      <div class="languages" role="group" aria-label="Sprache">
+        <a lang="en" data-lang="en" hreflang="en" aria-label="English" href="../">EN</a><span aria-hidden="true">/</span><a lang="de" data-lang="de" hreflang="de" aria-label="Deutsch" href="./" aria-current="page">DE</a>
+      </div>
+      <a class="small-pill" aria-label="GitHub" href="https://github.com/bennetkoch/kontur-mac"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menü"><svg class="i" aria-hidden="true"><use href="#bars"/></svg></button>
+    </div>
+  </header>
+  <main id="inhalt">
+    <section class="intro" aria-labelledby="headline">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="promise">
+        <h1 id="headline"><span>Deine Bankdaten für KI‑Agenten.</span> <span>Du bestimmst, was sie sehen.</span></h1>
+        <p>„Wo kann ich 150 € im Monat sparen?“ Cumulus für Mac ist eine Finanz-App für macOS. Über MCP prüft dein KI-Agent den Plan anhand deiner Ausgaben.</p>
+        <div class="ctas">
+          <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span>Für Mac laden</span></a>
+          <a class="button glass" href="#demo"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>Demo testen</span></a>
+        </div>
+      </div>
+      <div class="gallery" id="einblicke">
+        <div class="stage" id="screen" role="tabpanel" aria-labelledby="tab-plan">
+          <button type="button" class="window" id="inspect" aria-label="App-Vorschau vergrößern">
+            <img id="preview" width="2340" height="1860" src="../assets/de/plan-small.webp?v=052" srcset="../assets/de/plan-phone.webp?v=052 810w, ../assets/de/plan-small.webp?v=052 1440w, ../assets/de/plan.webp?v=052 2340w" sizes="(max-width: 760px) 95vw, (max-width: 1280px) 64vw, 790px" alt="Beispielplan mit 162 € monatlichem Sparpotenzial." fetchpriority="high">
+            <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="expand"><svg class="i" aria-hidden="true"><use href="#expand"/></svg></span>
+          </button>
+        </div>
+        <div class="dock-wrap">
+          <div class="dock" role="tablist" aria-label="App-Ansichten">
+            <button id="tab-plan" type="button" role="tab" aria-controls="screen" aria-selected="true" data-view="plan"><img src="../assets/kontur.png?v=052" alt="" width="50" height="50"><span>Übersicht</span></button>
+            <button id="tab-agents" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="agents"><img src="../assets/dock-agents.svg" alt="" width="40" height="40"><span>Agenten</span></button>
+            <button id="tab-spending" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="spending"><img src="../assets/dock-spending.svg" alt="" width="40" height="40"><span>Ausgaben</span></button>
+            <button id="tab-scenarios" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="scenarios"><img src="../assets/dock-scenarios.svg" alt="" width="40" height="40"><span>Szenarien</span></button>
+            <button id="tab-month" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="month"><img src="../assets/dock-month.svg" alt="" width="40" height="40"><span>Mein Monat</span></button>
+          </div>
+        </div>
+        <div class="caption">
+          <button class="round" data-step="-1" aria-label="Vorherige Ansicht"><svg class="i" aria-hidden="true"><use href="#left"/></svg></button>
+          <button class="caption-title" id="caption-title" type="button" aria-live="polite">Übersicht · Beispieldaten</button>
+          <button class="round" data-step="1" aria-label="Nächste Ansicht"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="demo" class="wrap section demo" aria-labelledby="demo-title">
+      <div class="story">
+        <div class="eyeline"><img src="../assets/dock-scenarios.svg" alt="" width="24" height="24"><span>Szenario mit Beispieldaten</span></div>
+        <h2 id="demo-title">Was spare ich, wenn ich seltener bestelle?</h2>
+        <p>Teste die Frage an einem fiktiven Haushalt. Cumulus berücksichtigt auch, was es kostet, stattdessen selbst zu kochen.</p>
+        <div class="controls">
+          <label for="orders"><span>Max. Bestellungen pro Monat</span><output id="limit" for="orders">4</output></label>
+          <input type="range" min="0" max="10" step="1" value="4" id="orders">
+          <label for="cost"><span>Kosten pro selbst gekochter Mahlzeit</span><output id="price" for="cost">6 €</output></label>
+          <input type="range" min="0" max="12" step="1" value="6" id="cost">
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="segmented" role="group" aria-label="Demoansicht">
+          <button type="button" aria-pressed="true" aria-controls="answer" data-demo="answer">Ergebnis</button>
+          <button type="button" aria-pressed="false" aria-controls="request" data-demo="request">API-Aufruf</button>
+        </div>
+        <div id="answer">
+          <p class="answer-label">Im Schnitt pro Monat gespart</p>
+          <output id="saving" for="orders cost" aria-live="polite">106,98 €</output>
+          <div class="bars">
+            <div><span>Sep.</span><meter max="28000" min="0" value="11130" aria-label="September"></meter><span>111,30 €</span></div>
+            <div><span>Okt.</span><meter max="28000" min="0" value="8855" aria-label="Oktober"></meter><span>88,55 €</span></div>
+            <div><span>Nov.</span><meter max="28000" min="0" value="12110" aria-label="November"></meter><span>121,10 €</span></div>
+          </div>
+          <p class="footnote">Cumulus rechnet mit dem durchschnittlichen Bestellwert des jeweiligen Monats. Das Ergebnis ist eine Simulation.</p>
+        </div>
+        <div id="request" hidden>
+          <pre><code id="rpc"></code></pre>
+          <p class="footnote">Die Beispielwerte stammen aus der Mac-App. Beim Ausprobieren werden keine Daten gesendet.</p>
+        </div>
+      </div>
+    </section>
+    <section id="api" class="section wrap api" aria-labelledby="api-title">
+      <div class="story">
+        <div class="eyeline"><img src="../assets/dock-agents.svg" alt="" width="24" height="24"><span>Agenten-API</span></div>
+        <h2 id="api-title">Acht Werkzeuge direkt auf dem Mac.</h2>
+        <p>Du wählst die Werkzeuge für deinen Agenten. Cumulus rechnet mit deinen Vorgaben, etwa einem Sparziel von 150 € ohne Kürzungen bei Sport und Reisen.</p>
+        <p>Verbinde einen lokalen MCP-Client über „Agenten“ in Cumulus. Für Codex kannst du diesen Befehl verwenden, wenn die App im Ordner „Programme“ liegt.</p>
+        <div class="command"><code id="command">codex mcp add kontur -- /Applications/Cumulus.app/Contents/MacOS/Kontur --companion</code><button type="button" data-copy="command" aria-label="Befehl kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
+        <div class="journal-links">
+          <a href="https://github.com/bennetkoch/kontur-mac/tree/main/api">API-Beispiele</a>
+          <a href="../api/tools.json">Werkzeuge als JSON</a>
+        </div>
+      </div>
+      <div class="tool-list">
+        <h3>Lokale MCP-Werkzeuge</h3>
+        <ul>
+          <li><code>spending_clusters</code><span>Ausgaben gruppieren</span></li>
+          <li><code>explain_changes</code><span>Veränderungen erklären</span></li>
+          <li><code>recurring_costs</code><span>Fixkosten erkennen</span></li>
+          <li><code>compare_strategies</code><span>Sparpläne vergleichen</span></li>
+          <li><code>simulate_habit</code><span>Eine Gewohnheit ändern</span></li>
+          <li><code>simulate_savings</code><span>Sparziel prüfen</span></li>
+          <li><code>plan_progress</code><span>Fortschritt messen</span></li>
+          <li><code>optimize_routine</code><span>Änderungen kombinieren</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="control" class="section wrap data" aria-labelledby="data-title">
+      <div class="story">
+        <div class="eyeline"><img src="../assets/dock-spending.svg" alt="" width="24" height="24"><span>Eigene Daten</span></div>
+        <h2 id="data-title">Deine Daten bleiben nutzbar. Auch ohne Cumulus.</h2>
+        <p>Exportiere deine Buchungen als JSON oder CSV. Der Offline-Leser zeigt dir Monatswerte und Veränderungen direkt aus dem JSON.</p>
+        <div class="journal-links">
+          <a id="offline" href="../journal/Cumulus-Reader.html?v=052" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span>Offline-Leser laden</span></a>
+          <a id="journal-demo" href="../journal/Cumulus-Reader.html?lang=de&amp;v=052">Beispiel ansehen</a>
+          <a href="../journal/schema.json">JSON-Schema</a>
+        </div>
+      </div>
+      <div class="policies">
+        <article><h3>Starte mit einem Kontoauszug</h3><p>Importiere eine unterstützte Datei auf deinem Mac oder nutze den Beispielhaushalt. Dafür brauchst du weder ein Bank-Login noch ein Konto bei Cumulus.</p></article>
+        <article><h3>Werkzeuge und Dauer festlegen</h3><p>Bei lokalen Importen sind Ausgabengruppen, Veränderungen und Fixkosten für fünf Minuten vorausgewählt. Passe die Auswahl an, verlängere sie auf 15 Minuten oder beende den Zugriff vorzeitig. In der Sitzung siehst du die letzten Werkzeugaufrufe.</p></article>
+        <article><h3>Prüfe, was im Chat bleibt</h3><p>Der lokale Begleiter lässt Kontonummern, Händlernamen und Buchungstexte weg. Dein Client kann die freigegebenen Summen an seinen KI-Anbieter senden. Bereits übermittelte Antworten können im Chat verbleiben, auch wenn der Zugriff endet.</p></article>
+      </div>
+    </section>
+    <section class="section wrap questions" id="fragen" aria-labelledby="faq-title">
+      <h2 id="faq-title">Häufige Fragen</h2>
+      <div>
+        <details><summary>Kann ein Agent Geld überweisen?</summary>
+          <p>Nein. Die MCP-Werkzeuge in Cumulus haben nur Lesezugriff. Dein Agent kann einen Plan vorschlagen. Ob du ihn in Cumulus übernimmst, entscheidest du. Cumulus löst keine Zahlungen aus.</p></details>
+        <details><summary>Welche KI-Clients kann ich nutzen?</summary>
+          <p>Cumulus unterstützt lokale MCP-Verbindungen über stdio, zum Beispiel mit Codex. Wenn dein Chat keine lokalen Werkzeuge unterstützt, kannst du eine einzelne Frage samt Berechnung prüfen und kopieren. Dein KI-Client hat eigene Nutzungsbedingungen und gegebenenfalls eigene Kosten.</p></details>
+        <details><summary>Wie kommen meine Daten in Cumulus?</summary>
+          <p>Öffne „Daten“ in der Mac-App. Unterstützt werden CSV, TSV, camt.053 und bestimmte JSON-Exporte. Ein Beispielexport zeigt das erwartete Format. Hebe deine Originaldateien separat auf.</p></details>
+        <details id="file-review"><summary>Kann ich Daten aus Finanze und Open Banking Rails nutzen?</summary>
+          <p>Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Exportiere anschließend eine CSV für Cumulus auf dem Mac. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.</p>
+          <div class="journal-links">
+            <a id="show-finanze" href="../journal/Cumulus-Reader.html?lang=de&amp;v=052#finanze">Finanze testen</a>
+            <a id="show-rails" href="../journal/Cumulus-Reader.html?lang=de&amp;v=052#rails">Open Banking Rails testen</a>
+          </div>
+        </details>
+        <details id="portable"><summary>Wie behalte ich eine unabhängige Kopie?</summary>
+          <p>Öffne in der Mac-App „Daten“ und exportiere deine Buchungen als JSON. Lokale Konten erhalten neutrale Namen, Händler sind optional. Öffne die heruntergeladene HTML-Datei, dann das JSON. Die Dateien sind unverschlüsselt. Bewahre die Originalauszüge auf. Die Summen enthalten keine Kontodaten, können aber einzelne Beträge verraten.</p>
+          <p><a href="https://github.com/bennetkoch/kontur-mac/tree/main/journal">Quelltext und Dateiformat ansehen</a></p></details>
+        <details><summary>Was ist im Download enthalten?</summary>
+          <p>Die Mac-App enthält den Beispielhaushalt, lokalen Dateiimport und den MCP-Begleiter. Eine Bankanbindung oder ein gemeinsamer Arbeitsbereich erfordert eine separate Einrichtung. Im gemeinsamen Arbeitsbereich gelten die Freigaben des jeweiligen Zugriffsprofils.</p></details>
+        <details><summary>Welche Macs werden unterstützt?</summary>
+          <p>Du brauchst einen Mac mit Apple Silicon (M1 oder neuer) und macOS 14 oder neuer. Die App startet auf Englisch. Oben im Fenster wechselst du zwischen EN und DE.</p></details>
+        <details id="installation"><summary>Wie installiere und prüfe ich Cumulus?</summary>
+          <ol id="steps">
+            <li>Öffne Cumulus-Mac.zip, falls Safari die Datei noch nicht entpackt hat.</li>
+            <li>Beende eine ältere Version mit ⌘Q. Ziehe Cumulus.app im Finder in den Ordner „Programme“.</li>
+            <li>Öffne Cumulus. Starte mit dem Beispielhaushalt oder importiere deine eigenen Daten.</li>
+          </ol>
+          <p>Update von Kontur? Öffne nach der Installation Cumulus. Wenn du einen MCP-Pfad von Hand eingerichtet hast, ändere darin Kontur.app zu Cumulus.app. Der Programmname am Ende des Pfads bleibt Kontur.</p>
+          <p><a href="https://github.com/bennetkoch/kontur-mac/releases/latest">Aktuelle Version und SHA-256-Prüfsumme auf GitHub prüfen</a></p>
+        </details>
+      </div>
+    </section>
+    <section class="end" aria-labelledby="end-title">
+      <img src="../assets/kontur.png?v=052" width="98" height="98" alt="" loading="lazy">
+      <h2 id="end-title">Cumulus für Mac</h2>
+      <p>Apple Silicon · macOS 14 oder neuer</p>
+      <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span>Für Mac laden</span></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="#inhalt"><img src="../assets/mark.svg?v=052" width="34" height="34" alt="">Cumulus</a>
+    <a href="https://bennetkoch.com/" rel="author"><span>Entwickelt von</span> Bennet Luis Koch</a>
+    <a href="#installation">Installation</a>
+    <a href="https://github.com/bennetkoch/kontur-mac/releases/latest"><span>Versionshinweise</span> <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
+    <a href="https://github.com/bennetkoch/kontur-mac">GitHub <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+  <dialog id="install" aria-labelledby="install-title">
+    <button class="round close" type="button" aria-label="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
+    <img src="../assets/kontur.png?v=052" alt="" width="76" height="76">
+    <h2 id="install-title">Cumulus installieren</h2>
+    <p>Apple Silicon · macOS 14 oder neuer</p>
+    <ol id="install-steps"></ol>
+    <div class="download-actions">
+      <a class="button primary" id="retry" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip">Erneut laden</a>
+      <button type="button" data-copy="retry" class="button glass"><svg class="i" aria-hidden="true"><use href="#copy"/></svg><span>Link kopieren</span></button>
+    </div>
+    <a class="release" href="https://github.com/bennetkoch/kontur-mac/releases/latest">Version und Prüfsumme auf GitHub</a>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="view-name">
+    <div class="viewer-header">
+      <button class="round" data-step="-1" aria-label="Vorherige Ansicht"><svg class="i" aria-hidden="true"><use href="#left"/></svg></button>
+      <h2 id="view-name" aria-live="polite">Overview</h2>
+      <button class="round" data-step="1" aria-label="Nächste Ansicht"><svg class="i" aria-hidden="true"><use href="#right"/></svg></button>
+      <button class="round close" type="button" aria-label="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="full-image"><button id="magnify" type="button" aria-pressed="false" aria-label="Vergrößern"><img id="large" alt=""></button></div>
+    <p id="explain"></p>
+  </dialog>
+  <div id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

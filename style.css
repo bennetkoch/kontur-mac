@@ -21,14 +21,14 @@ svg,img{vertical-align:middle}
 .wordmark{gap:7px;justify-self:start;font-weight:660;font-size:24px;line-height:1;letter-spacing:-.064em}
 .wordmark img{display:block;filter:drop-shadow(0 1px 2px #114ca339)}
 .mast nav{gap:clamp(18px,2.2vw,34px);font-size:14px;font-weight:500;letter-spacing:-.025em}
-.mast nav a,.languages button,footer a:not(.wordmark){padding:10px 0}
+.mast nav a,.languages a,footer a:not(.wordmark){padding:10px 0}
 .mast nav a:hover,footer a:hover,.release:hover{text-decoration:underline;text-underline-offset:.27em}
 .mast-actions{justify-self:end;gap:19px}
 .languages{gap:2px;font-size:12px;font-weight:560;letter-spacing:0}
 .languages span{opacity:.45}
-.languages button{min-width:32px;color:#2f4963}
-.languages button[aria-pressed=true]{font-weight:720;color:#07101f}
-.languages button:hover{text-decoration:underline;text-underline-offset:4px}
+.languages a{text-align:center;min-width:32px;color:#2f4963}
+.languages a[aria-current=page]{font-weight:720;color:#07101f}
+.languages a:hover{text-decoration:underline;text-underline-offset:4px}
 .small-pill{background:#151b27;box-shadow:inset 0 1px 0 #ffffff2e,0 1px 2px #1d26311f;color:white;padding:0 15px;height:35px;border-radius:40px;font-weight:540;font-size:13px;gap:7px}
 .small-pill:hover{background:#273348}
 .small-pill .i{width:16px;height:16px}
@@ -132,7 +132,7 @@ ol li+li{margin-top:8px}
 .end{padding:90px 20px 120px;text-align:center;background:linear-gradient(white,transparent 80%),url("assets/horizon.webp") 50% 76%/cover}
 .end h2{margin-top:12px}
 .end p{margin:14px 0 28px}
-footer{display:flex;align-items:center;gap:26px;min-height:98px;font-size:14px}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:26px;min-height:98px;font-size:14px}
 footer .wordmark{margin-right:auto;font-size:21px}
 footer .i{width:14px;height:14px;margin-left:1px}
 :root:has(dialog[open]){overflow:hidden}
@@ -216,7 +216,7 @@ dialog .close .i{width:21px;height:21px}
  .mast-actions{gap:5px}
  .mast-actions .small-pill{margin-left:3px}
  .languages{font-size:12px}
- .languages button{min-width:30px;min-height:40px}
+ .languages a{min-width:30px;min-height:40px}
  #menu{margin-right:-6px}
  .promise{padding:60px 17px 0}
  .sky{background-size:100% 100%,100% 89%}
@@ -272,7 +272,7 @@ dialog .close .i{width:21px;height:21px}
  .promise{padding-inline:12px}
  .wrap{width:calc(100% - 32px)}
  .languages{font-size:11px}
- .languages button{min-width:27px}
+ .languages a{min-width:27px}
  .small-pill{width:31px;height:31px}
  .wordmark{font-size:20px}
  .section h2{font-size:31px}
@@ -280,7 +280,7 @@ dialog .close .i{width:21px;height:21px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.sky{background:#deefff;mask-image:linear-gradient(black,transparent)}.result-card,.end{background:#e9f4ff}.dock,.glass,.mast nav.open{backdrop-filter:none;background:white}.stage{mask-image:none;aspect-ratio:auto}.dock-wrap{margin-top:24px}.primary{background:#143eb5}.wordmark,.promise p,.caption,.story p,.policies p,.questions p,.questions ol{color:#111827}}
-@media(forced-colors:active){.button,.dock,.small-pill,.command,.dock button[aria-selected=true],.languages button[aria-pressed=true],.segmented button[aria-pressed=true]{outline:1px solid ButtonText}.stage{mask-image:none;aspect-ratio:auto}.dock-wrap{margin-top:22px}}
+@media(forced-colors:active){.button,.dock,.small-pill,.command,.dock button[aria-selected=true],.languages a[aria-current=page],.segmented button[aria-pressed=true]{outline:1px solid ButtonText}.stage{mask-image:none;aspect-ratio:auto}.dock-wrap{margin-top:22px}}
 
 .gallery::before{content:"";position:absolute;width:94%;height:58%;left:3%;top:1.6%;border-radius:24px;box-shadow:0 -5px 45px 8px #4b547c1c;pointer-events:none}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){.gallery::before{display:none}}

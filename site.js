@@ -6,14 +6,27 @@
   const root = document.documentElement;
   const query = new URL(location.href);
   const preference = 'kontur.interface.language.v1';
-  const saved = () => { try { return localStorage.getItem(preference); } catch { return null; } };
-  let lang = (query.searchParams.get('lang') || saved()) === 'de' ? 'de' : 'en';
+  const lang = root.lang;
   const t = (en, de) => lang === 'en' ? en : de;
-  const text = all('[data-de]').map(node => [node, node.textContent, node.dataset.de]);
-  const labels = all('[data-label-de]').map(node => [node, node.getAttribute('aria-label'), node.dataset.labelDe]);
-  const title = document.title;
-  const desc = one('[name=description]');
-  const description = desc.content;
+  const requested = query.searchParams.get('lang');
+  const links = all('[data-lang]');
+  const base = new URL('.', document.currentScript.src);
+  // Preserve bookmarks to the original query-string language switcher.
+  if (requested === 'de' || requested === 'en') {
+    query.searchParams.delete('lang');
+    query.pathname = links.find(link => link.dataset.lang === requested).pathname;
+    if (requested !== lang) {
+      location.replace(query.href);
+      return;
+    }
+    history.replaceState(null, '', query);
+  }
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      link.hash = location.hash;
+      try { localStorage.setItem(preference, link.dataset.lang); } catch {}
+    });
+  }
   const menu = one('#menu'), nav = one('#links');
   function menuState(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -55,7 +68,7 @@
   }
   function display(index, focus = false) {
     current = (index + tabs.length) % tabs.length;
-    const tab = tabs[current], view = tab.dataset.view, image = 'assets/' + lang + '/' + view;
+    const tab = tabs[current], view = tab.dataset.view, image = base.href + 'assets/' + lang + '/' + view;
     tabs.forEach((el, i) => {
       el.setAttribute('aria-selected', String(i === current));
       el.tabIndex = i === current ? 0 : -1;
@@ -158,25 +171,6 @@
       window.prompt(t('Copy this text', 'Text kopieren'), value);
     }
   });
-  function translate() {
-    root.lang = lang;
-    one('#journal-demo').href = 'journal/Cumulus-Reader.html'+t('?v=052', '?lang=de&v=052');
-    for (const provider of ['finanze','rails']) one('#show-'+provider).href = one('#journal-demo').getAttribute('href')+'#'+provider;
-    document.title = t(title, 'Cumulus für Mac — Finanzen mit KI-Agenten. Die Daten gehören dir.');
-    desc.content = t(description, 'Die API-first-Banking-App für Mac. Verbinde KI-Agenten über acht lokale MCP-Werkzeuge mit deinen Finanzdaten. Vergleiche Ausgaben und teste deinen Plan.');
-    text.forEach(([node, en, de]) => { node.textContent = t(en, de); });
-    labels.forEach(([node, en, de]) => node.setAttribute('aria-label', t(en, de)));
-    all('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
-    display(current);
-    compute();
-  }
-  all('[data-lang]').forEach(button => button.addEventListener('click', () => {
-    lang = button.dataset.lang;
-    try { localStorage.setItem(preference, lang); } catch {}
-    const url = new URL(location.href);
-    url.searchParams.set('lang', lang);
-    history.replaceState(null, '', url);
-    translate();
-  }));
-  translate();
+  display(current);
+  compute();
 })();
