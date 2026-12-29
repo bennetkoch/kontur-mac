@@ -5,7 +5,16 @@
   const all = (q, root = document) => [...root.querySelectorAll(q)];
   const root = document.documentElement;
   const query = new URL(location.href);
-  const preference = 'kontur.interface.language.v1';
+  const switchKey = 'cumulus.landing.language-switch.v1';
+  // Keep the selected example across the two indexable language routes.
+  // No personal data enters this demo. The next page consumes this state once.
+  let sample = null;
+  try {
+    const raw = sessionStorage.getItem(switchKey);
+    sessionStorage.removeItem(switchKey);
+    const state = raw && JSON.parse(raw);
+    if (state?.to === root.lang && Date.now() - state.created < 30000) sample = state;
+  } catch {}
   const lang = root.lang;
   const t = (en, de) => lang === 'en' ? en : de;
   const requested = query.searchParams.get('lang');
@@ -24,7 +33,13 @@
   for (const link of links) {
     link.addEventListener('click', () => {
       link.hash = location.hash;
-      try { localStorage.setItem(preference, link.dataset.lang); } catch {}
+      try {
+        sessionStorage.setItem(switchKey, JSON.stringify({
+          to: link.dataset.lang, created: Date.now(), current,
+          cap: orders.valueAsNumber, cost: cost.valueAsNumber,
+          request: !one('#request').hidden
+        }));
+      } catch {}
     });
   }
   const menu = one('#menu'), nav = one('#links');
@@ -61,7 +76,7 @@
     scenarios: ['Four orders a month and €6 per home-cooked meal would save this household an average of €106.98 a month.', 'Vier Bestellungen pro Monat und 6 € pro selbst gekochter Mahlzeit würden dem Beispielhaushalt im Schnitt 106,98 € pro Monat sparen.'],
     month: ['At the simulated month-end, the household spent €110.10 less than the reference amount.', 'Am simulierten Monatsende hat der Beispielhaushalt 110,10 € weniger ausgegeben als im Vergleichszeitraum.']
   };
-  let current = 0;
+  let current = Number.isInteger(sample?.current) && sample.current >= 0 && sample.current < tabs.length ? sample.current : 0;
   function zoom(on) {
     magnify.setAttribute('aria-pressed', String(on));
     scroller.scrollTo(0, 0);
@@ -78,15 +93,15 @@
     gallery.setAttribute('aria-labelledby', tab.id);
     preview.alt = description;
     preview.height = view === 'month' ? 1580 : 1860;
-    preview.srcset = image + '-phone.webp?v=052 810w, ' + image + '-small.webp?v=052 1440w, ' + image + '.webp?v=052 2340w';
-    preview.src = image + '-small.webp?v=052';
+    preview.srcset = image + '-phone.webp?v=060-cover 810w, ' + image + '-small.webp?v=060-cover 1440w, ' + image + '.webp?v=060-cover 2340w';
+    preview.src = image + '-small.webp?v=060-cover';
     one('#caption-title').textContent = name + t(' · Sample data', ' · Beispieldaten');
     one('#view-name').textContent = name;
     one('#explain').textContent = description;
     if (viewer.open) {
       zoom(false);
       large.alt = description;
-      large.src = image + '.webp?v=052';
+      large.src = image + '.webp?v=060-cover';
     } else if (focus) tab.focus({preventScroll: true});
   }
   tabs.forEach((tab, index) => tab.addEventListener('click', () => display(index)));
@@ -171,6 +186,11 @@
       window.prompt(t('Copy this text', 'Text kopieren'), value);
     }
   });
+  if (sample && Number.isInteger(sample.cap) && Number.isInteger(sample.cost)) {
+    orders.value = String(sample.cap);
+    cost.value = String(sample.cost);
+    if (sample.request === true) one('[data-demo=request]').click();
+  }
   display(current);
   compute();
 })();

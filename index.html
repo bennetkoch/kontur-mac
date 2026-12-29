@@ -21,17 +21,17 @@
   <meta property="og:title" content="Cumulus for Mac – Personal finance with AI agents and MCP">
   <meta property="og:description" content="Cumulus is a personal finance app for macOS. Test a budget with a fictional household and explore its local, read-only MCP interface.">
   <meta property="og:url" content="https://bennetkoch.github.io/kontur-mac/">
-  <meta property="og:image" content="https://bennetkoch.github.io/kontur-mac/assets/kontur-mac.png?v=052">
+  <meta property="og:image" content="https://bennetkoch.github.io/kontur-mac/assets/kontur-mac.png?v=060-cover">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Cumulus for Mac shows a savings plan that protects sports and travel in a fictional household.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.png?v=052" type="image/png">
+  <link rel="icon" href="assets/favicon.png?v=060-cover" type="image/png">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=052-locale">
+  <link rel="stylesheet" href="style.css?v=060-cover">
   <script src="scenarios.js" defer></script>
-  <script src="site.js?v=052-locale" defer></script>
+  <script src="site.js?v=060-cover" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt" data-de="Zum Inhalt">Skip to content</a>
@@ -50,7 +50,7 @@
     <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
   </svg>
   <header class="mast wrap">
-    <a class="wordmark" href="#inhalt"><img src="assets/mark.svg?v=052" width="38" height="38" alt="">Cumulus</a>
+    <a class="wordmark" href="#inhalt"><img src="assets/mark.svg?v=060-cover" width="38" height="38" alt="">Cumulus</a>
     <nav id="links" aria-label="Main" data-label-de="Navigation">
       <a href="#einblicke" data-de="App">Overview</a>
       <a href="#demo" data-de="Beispiel">Demo</a>
@@ -60,7 +60,7 @@
     </nav>
     <div class="mast-actions">
       <div class="languages" role="group" aria-label="Language" data-label-de="Sprache">
-        <a lang="en" data-lang="en" hreflang="en" aria-label="English" href="./" aria-current="page">EN</a><span aria-hidden="true">/</span><a lang="de" data-lang="de" hreflang="de" aria-label="Deutsch" href="de/">DE</a>
+        <a lang="en" data-lang="en" hreflang="en" aria-label="EN · English" href="./" aria-current="page">EN</a><span aria-hidden="true">/</span><a lang="de" data-lang="de" hreflang="de" aria-label="DE · Deutsch" href="de/">DE</a>
       </div>
       <a class="small-pill" aria-label="GitHub" href="https://github.com/bennetkoch/kontur-mac"><svg class="i" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu" data-label-de="Menü"><svg class="i" aria-hidden="true"><use href="#bars"/></svg></button>
@@ -80,14 +80,14 @@
       <div class="gallery" id="einblicke">
         <div class="stage" id="screen" role="tabpanel" aria-labelledby="tab-plan">
           <button type="button" class="window" id="inspect" aria-label="Enlarge app preview" data-label-de="App-Vorschau vergrößern">
-            <img id="preview" width="2340" height="1860" src="assets/en/plan-small.webp?v=052" srcset="assets/en/plan-phone.webp?v=052 810w, assets/en/plan-small.webp?v=052 1440w, assets/en/plan.webp?v=052 2340w" sizes="(max-width: 760px) 95vw, (max-width: 1280px) 64vw, 790px" alt="Cumulus sample plan with €162 in potential monthly savings." fetchpriority="high">
+            <img id="preview" width="2340" height="1860" src="assets/en/plan-small.webp?v=060-cover" srcset="assets/en/plan-phone.webp?v=060-cover 810w, assets/en/plan-small.webp?v=060-cover 1440w, assets/en/plan.webp?v=060-cover 2340w" sizes="(max-width: 760px) 95vw, (max-width: 1280px) 64vw, 790px" alt="Cumulus sample plan with €162 in potential monthly savings." fetchpriority="high">
             <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="expand"><svg class="i" aria-hidden="true"><use href="#expand"/></svg></span>
           </button>
         </div>
         <div class="dock-wrap">
           <div class="dock" role="tablist" aria-label="App screens" data-label-de="App-Ansichten">
-            <button id="tab-plan" type="button" role="tab" aria-controls="screen" aria-selected="true" data-view="plan"><img src="assets/kontur.png?v=052" alt="" width="50" height="50"><span data-de="Übersicht">Overview</span></button>
+            <button id="tab-plan" type="button" role="tab" aria-controls="screen" aria-selected="true" data-view="plan"><img src="assets/kontur.png?v=060-cover" alt="" width="50" height="50"><span data-de="Übersicht">Overview</span></button>
             <button id="tab-agents" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="agents"><img src="assets/dock-agents.svg" alt="" width="40" height="40"><span data-de="Agenten">Agents</span></button>
             <button id="tab-spending" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="spending"><img src="assets/dock-spending.svg" alt="" width="40" height="40"><span data-de="Ausgaben">Spending</span></button>
             <button id="tab-scenarios" type="button" role="tab" aria-controls="screen" aria-selected="false" tabindex="-1" data-view="scenarios"><img src="assets/dock-scenarios.svg" alt="" width="40" height="40"><span data-de="Szenarien">Scenarios</span></button>
@@ -166,8 +166,8 @@
         <h2 id="data-title" data-de="Deine Daten bleiben nutzbar. Auch ohne Cumulus.">Your data works without Cumulus.</h2>
         <p data-de="Exportiere deine Buchungen als JSON oder CSV. Der Offline-Leser zeigt dir Monatswerte und Veränderungen direkt aus dem JSON.">Export your transactions as JSON or CSV. Open the JSON in the offline reader to see monthly totals and what changed.</p>
         <div class="journal-links">
-          <a id="offline" href="journal/Cumulus-Reader.html?v=052" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-de="Offline-Leser laden">Download reader</span></a>
-          <a id="journal-demo" href="journal/Cumulus-Reader.html?v=052" data-de="Beispiel ansehen">Try a sample</a>
+          <a id="offline" href="journal/Cumulus-Reader.html?v=060-cover" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-de="Offline-Leser laden">Download reader</span></a>
+          <a id="journal-demo" href="journal/Cumulus-Reader.html?v=060-cover" data-de="Beispiel ansehen">Try a sample</a>
           <a href="journal/schema.json" data-de="JSON-Schema">JSON schema</a>
         </div>
       </div>
@@ -189,8 +189,8 @@
         <details id="file-review"><summary data-de="Kann ich Daten aus Finanze und Open Banking Rails nutzen?">Can I bring data from Finanze or Open Banking Rails?</summary>
           <p data-de="Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Exportiere anschließend eine CSV für Cumulus auf dem Mac. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.">The downloaded reader can review supported JSON responses locally. You decide which entries count, then save a CSV for Cumulus on Mac. Try either format with fictional data. No live connection is made.</p>
           <div class="journal-links">
-            <a id="show-finanze" href="journal/Cumulus-Reader.html?v=052#finanze" data-de="Finanze testen">Try Finanze</a>
-            <a id="show-rails" href="journal/Cumulus-Reader.html?v=052#rails" data-de="Open Banking Rails testen">Try Open Banking Rails</a>
+            <a id="show-finanze" href="journal/Cumulus-Reader.html?v=060-cover#finanze" data-de="Finanze testen">Try Finanze</a>
+            <a id="show-rails" href="journal/Cumulus-Reader.html?v=060-cover#rails" data-de="Open Banking Rails testen">Try Open Banking Rails</a>
           </div>
         </details>
         <details id="portable"><summary data-de="Wie behalte ich eine unabhängige Kopie?">How do I keep an independent copy?</summary>
@@ -213,14 +213,14 @@
       </div>
     </section>
     <section class="end" aria-labelledby="end-title">
-      <img src="assets/kontur.png?v=052" width="98" height="98" alt="" loading="lazy">
+      <img src="assets/kontur.png?v=060-cover" width="98" height="98" alt="" loading="lazy">
       <h2 id="end-title" data-de="Cumulus für Mac">Cumulus for Mac</h2>
       <p data-de="Version 0.5.2 · Apple Silicon · macOS 14 oder neuer">Version 0.5.2 · Apple silicon · macOS 14 or later</p>
       <a class="button primary" href="https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#apple"/></svg><span data-de="Für Mac laden">Download for Mac</span></a>
     </section>
   </main>
   <footer class="wrap">
-    <a class="wordmark" href="#inhalt"><img src="assets/mark.svg?v=052" width="34" height="34" alt="">Cumulus</a>
+    <a class="wordmark" href="#inhalt"><img src="assets/mark.svg?v=060-cover" width="34" height="34" alt="">Cumulus</a>
     <a href="https://bennetkoch.com/" rel="author"><span data-de="Entwickelt von">Developed by</span> Bennet Luis Koch</a>
     <a href="#installation" data-de="Installation">Installation</a>
     <a href="https://github.com/bennetkoch/kontur-mac/releases/latest"><span data-de="Versionshinweise">Release notes</span> <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
@@ -228,7 +228,7 @@
   </footer>
   <dialog id="install" aria-labelledby="install-title">
     <button class="round close" type="button" aria-label="Close" data-label-de="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
-    <img src="assets/kontur.png?v=052" alt="" width="76" height="76">
+    <img src="assets/kontur.png?v=060-cover" alt="" width="76" height="76">
     <h2 id="install-title" data-de="Cumulus installieren">Install Cumulus</h2>
     <p data-de="0.5.2 · 6,5 MB · Apple Silicon · ab macOS 14">0.5.2 · 6.5 MB · Apple silicon · macOS 14+</p>
     <ol id="install-steps"></ol>

@@ -97,7 +97,7 @@ function drawBars(months) {
     const b=append(group,'button')
     b.type='button'
     const title = monthName(g.month)+' · '+(g.included ? money(g.net_spending_minor) : tr('No eligible rows','Keine auswertbaren Zeilen'))
-    b.setAttribute('aria-label',title)
+    b.setAttribute('aria-label',monthName(g.month,true,false)+' · '+title)
     b.title=title
     b.setAttribute('aria-current',String(g===selected))
     const chart=svgPart(b,'svg',{viewBox:'0 0 38 88',preserveAspectRatio:'none','aria-hidden':'true'})

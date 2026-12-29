@@ -296,7 +296,7 @@ dialog .close .i{width:21px;height:21px}
    symbols, so currency codes and labels use the existing interface font. */
 @font-face {
   font-family:"Cumulus Figures";
-  src:url("assets/cumulus-figures.woff2?v=052") format("woff2");
+  src:url("assets/cumulus-figures.woff2?v=060-cover") format("woff2");
   font-weight:100 900;
   font-display:swap;
   unicode-range:U+0024-0025,U+002B-002C,U+002E-0039,U+00A3,U+00A5,U+20AC,U+2212;
