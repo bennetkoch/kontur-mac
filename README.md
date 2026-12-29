@@ -2,6 +2,8 @@
 
 # Cumulus for Mac
 
+[**Open-source project**](https://github.com/bennetkoch/cumulus) · [iPhone app](https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone) · [Self-hosting](https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.md) · [Support](support/) · [Privacy](privacy/)
+
 **[Download for Mac ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip)**   ·   [Interactive demo](https://bennetkoch.github.io/kontur-mac/#demo)   ·   [Agent API](https://bennetkoch.github.io/kontur-mac/#api)   ·   [Deutsch](README.de.md)
 
 **Where could you save €150 a month without giving up travel?** Cumulus brings your own bank data to your AI agent through a local API. Ask an agent how your spending changed or what it would take to save more. Cumulus runs the calculations on your Mac through eight read-only tools for the Model Context Protocol (MCP).
@@ -20,7 +22,7 @@ With the sample household, the last three months work out to **€106.98 less pe
 
 Upgrading from Kontur? Open Cumulus after installing. In any manually configured MCP path, change only the app folder to `Cumulus.app`. The executable remains `Kontur`. Existing journal files still use `kontur.journal.v1`.
 
-**0.5.2** · 6.5 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
+**0.6.0** · 7.5 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
 
 [Release notes and SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installation help](https://bennetkoch.github.io/kontur-mac/#installation)
 
@@ -46,4 +48,4 @@ Choose **Data → Export transactions → JSON** on your Mac. Local files use ne
 
 [Reader source and CLI](journal/) · [JSON Schema](journal/schema.json) · [Fictional export](journal/example.json) · [Monthly summary](journal/month.example.json)
 
-This repository hosts the download page, the journal reader and signed releases. The native app’s source and private workspaces are separate.
+This repository keeps existing downloads and website links working. The [main project](https://github.com/bennetkoch/cumulus) includes the native Mac and iPhone apps, API, and encrypted sync schema. You can build the iPhone app in Xcode. Public App Store distribution and managed subscriptions are not yet available.

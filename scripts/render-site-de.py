@@ -11,11 +11,10 @@ import sys
 root = Path(__file__).resolve().parents[1]
 out = root / 'de' / 'index.html'
 page = (root / 'index.html').read_text(encoding='utf-8')
-home = 'https://bennetkoch.github.io/kontur-mac/'
-release = 'https://github.com/bennetkoch/kontur-mac/releases/latest'
-title = 'Cumulus für Mac – Ausgaben mit KI-Agenten und MCP auswerten'
-description = ('Cumulus ist eine Finanz-App für macOS. Teste ein Budget mit einem '
-               'fiktiven Haushalt und nutze die lokale, nur lesende MCP-Schnittstelle.')
+home = 'https://cumulus.bennetk.com/'
+title = 'Cumulus – Open-Source-Finanz-App für Mac und iPhone'
+description = ('Verstehe Ausgaben und teste einen Sparplan. Lade die kostenlose Mac-App, '
+               'baue die iPhone-App, hoste den verschlüsselten Abgleich selbst oder nutze KI-Agenten über MCP.')
 
 
 def localize(page):
@@ -47,13 +46,9 @@ def localize(page):
     page = page.replace('Overview · Sample data', 'Übersicht · Beispieldaten')
     page = re.sub(r'>€(\d+)(?:\.(\d\d))?<', lambda m: '>' + m[1] + (',' + m[2] if m[2] else '') + ' €<', page)
     page = re.sub(r'(id="(?:journal-demo|show-rails|show-finanze)" href="[^"]+)\?v=', r'\1?lang=de&amp;v=', page)
-    # The download link always targets latest. Do not duplicate a stale binary digest.
-    page = re.sub(r'<p>Die App ist mit einer Developer ID[^<]+</p>\s*<div class="command"><code id="checksum">.*?</div>',
-                  '<p><a href="' + release + '">Aktuelle Version und SHA-256-Prüfsumme auf GitHub prüfen</a></p>', page)
-    page = re.sub(r'<p>(?:Version )?\d+\.\d+\.\d+ · [^<]*Apple Silicon[^<]*</p>',
-                  '<p>Apple Silicon · macOS 14 oder neuer</p>', page)
-    if 'id="checksum"' in page or re.search(r'>[^<>]*\d+\.\d+\.\d+ · ', page):
-        raise ValueError('Check the localized link to the current release')
+    page = page.replace('/docs/self-hosting.md"', '/docs/self-hosting.de.md"')
+    if 'id="checksum"' not in page or re.search(r' data-(?:label-)?de=', page):
+        raise ValueError('Check the localized release metadata')
     data = re.search(r'<script type="application/ld\+json">(.+?)</script>', page)[1]
     graph = json.loads(data)
     entry = graph['@graph'][0]

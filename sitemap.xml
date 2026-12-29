@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bennetkoch.github.io/kontur-mac/</loc></url>
-  <url><loc>https://bennetkoch.github.io/kontur-mac/de/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/de/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/support/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/de/support/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/imprint/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/de/imprint/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/privacy/</loc></url>
+  <url><loc>https://cumulus.bennetk.com/de/privacy/</loc></url>
 </urlset>

@@ -1,5 +1,7 @@
 # Cumulus für Mac
 
+[**Zum Open-Source-Projekt**](https://github.com/bennetkoch/cumulus/blob/main/README.de.md) · [iPhone-App](https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone) · [Selbst hosten](https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.de.md) · [Hilfe](de/support/) · [Datenschutz](de/privacy/)
+
 **[Für Mac laden ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip)**   ·   [Interaktive Demo](https://bennetkoch.github.io/kontur-mac/?lang=de#demo)   ·   [Agenten-API](https://bennetkoch.github.io/kontur-mac/?lang=de#api)   ·   [English](README.md)
 
 **Wo kannst du 150 € im Monat sparen, ohne auf Reisen zu verzichten?** Cumulus verbindet deinen KI-Agenten über eine lokale API mit deinen eigenen Bankdaten. Ein KI-Agent kann dir erklären, warum sich deine Ausgaben verändert haben oder wie du ein Sparziel erreichst. Dafür stellt Cumulus über das Model Context Protocol (MCP) acht lokale Werkzeuge mit Lesezugriff bereit.
@@ -18,7 +20,7 @@ Für den Beispielhaushalt ergibt das in den letzten drei Monaten durchschnittlic
 
 Update von Kontur? Öffne nach der Installation Cumulus. Ändere in manuell eingetragenen MCP-Pfaden nur den App-Ordner zu `Cumulus.app`. Der Programmname am Pfadende bleibt `Kontur`. Das bisherige Journalformat `kontur.journal.v1` bleibt gültig.
 
-**0.5.2** · 6,5 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
+**0.6.0** · 7,5 MB · Apple Silicon (M1 oder neuer) · ab macOS 14 · mit Developer ID signiert und von Apple notarisiert
 
 [Versionshinweise und SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installationshilfe](https://bennetkoch.github.io/kontur-mac/?lang=de#installation)
 
@@ -44,4 +46,4 @@ Wähle am Mac **Daten → Buchungen exportieren → JSON**. Lokale Konten erhalt
 
 [Quelltext und CLI](journal/) · [JSON-Schema](journal/schema.json) · [Fiktiver Export](journal/example.json) · [Monatssummen](journal/month.example.json)
 
-Dieses Repository enthält die Download-Seite, den Journal-Leser und die signierten Versionen. Der Quellcode der Mac-App und private Arbeitsbereiche liegen separat.
+Dieses Repository hält bestehende Download-Links und die Website erreichbar. Mac, iPhone, die API und das Schema für den verschlüsselten Abgleich findest du im [Hauptprojekt](https://github.com/bennetkoch/cumulus). Die iPhone-App kannst du in Xcode bauen. Es gibt noch keinen öffentlichen App-Store-Download. Cumulus Cloud ist noch nicht buchbar.

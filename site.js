@@ -35,7 +35,7 @@
       link.hash = location.hash;
       try {
         sessionStorage.setItem(switchKey, JSON.stringify({
-          to: link.dataset.lang, created: Date.now(), current,
+          to: link.dataset.lang, created: Date.now(), current, phone,
           cap: orders.valueAsNumber, cost: cost.valueAsNumber,
           request: !one('#request').hidden
         }));
@@ -153,6 +153,39 @@
       document.getElementById(item.dataset.demo).hidden = item !== button;
     }
   });
+  const tour = one('#phone-tour'), shot = one('#phone-shot');
+  const notes = all('[data-feature]', tour), place = one('#phone-place');
+  let phone = 0;
+  function selectPhone(index) {
+    phone = (index + notes.length) % notes.length;
+    notes.forEach((p, i) => { p.hidden = i !== phone; });
+    const note = notes[phone];
+    const title = note.firstElementChild.textContent;
+    const key = note.dataset.feature;
+    const src = base.href + 'assets/' + lang + '/iphone-' + key + '.webp';
+    if (shot.src !== src) shot.src = src;
+    shot.alt = title + t(' on iPhone, sample data.', ' auf dem iPhone, Beispieldaten.');
+    place.firstElementChild.textContent = title;
+    place.lastElementChild.textContent = [phone + 1, notes.length].map(n => String(n).padStart(2, '0')).join(' / ');
+  }
+  all('[data-jump]', tour).forEach(btn => btn.addEventListener('click', () => selectPhone(phone + Number(btn.dataset.jump))));
+  tour.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !e.target.closest('[data-jump]')) return;
+    const target = ({ArrowLeft:phone - 1, ArrowRight:phone + 1, Home:0, End:notes.length - 1})[e.key];
+    if (Number.isInteger(target)) { e.preventDefault(); selectPhone(target); }
+  });
+  let startTouch;
+  shot.addEventListener('touchstart', e => {
+    startTouch = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive:true });
+  shot.addEventListener('touchend', e => {
+    if (!startTouch || e.touches.length) return;
+    const dx = e.changedTouches[0].screenX - startTouch.screenX;
+    const dy = e.changedTouches[0].screenY - startTouch.screenY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > 2 * Math.abs(dy)) selectPhone(phone + (dx < 0 ? 1 : -1));
+    startTouch = null;
+  }, { passive:true });
+  selectPhone(Number.isInteger(sample?.phone) && sample.phone >= 0 && sample.phone < notes.length ? sample.phone : 0);
   const install = one('#install');
   for (const link of all('[data-download]')) {
     link.addEventListener('click', e => {

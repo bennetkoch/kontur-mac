@@ -1,0 +1,268 @@
+{
+  "support": [
+    [
+      "Support",
+      "Hilfe"
+    ],
+    [
+      "Get help with Cumulus",
+      "Hilfe zu Cumulus"
+    ],
+    [
+      "Start with the step that’s giving you trouble. You can use the free apps without a Cumulus account.",
+      "Hier findest du Hilfe zu den wichtigsten Schritten. Die kostenlosen Apps kannst du ohne Cumulus-Konto nutzen."
+    ],
+    [
+      [
+        "Get started on Mac or iPhone",
+        "Auf dem Mac oder iPhone starten"
+      ],
+      [
+        "{Mac} · Download the signed app for Apple silicon and macOS 14 or later. Quit an older copy, unzip the file and move Cumulus.app to Applications. Start with the sample data, then open Data for a local import or Devices and sync for a personal workspace.",
+        "{Mac} · Lade die signierte App für Apple Silicon ab macOS 14. Beende eine ältere Kopie, öffne die ZIP-Datei und verschiebe Cumulus.app in „Programme“. Beginne mit den Beispieldaten. Unter „Daten“ kannst du eine Datei importieren. Den persönlichen Bereich findest du unter „Geräte und Sync“."
+      ],
+      [
+        "{iPhone} · The native SwiftUI app requires iOS 17 or later. You can currently [build it in Xcode](build). There is no public TestFlight or App Store link yet. Choose the sample household to explore first.",
+        "{iPhone} · Die native SwiftUI-App benötigt iOS 17 oder neuer. Du kannst sie aktuell [mit Xcode bauen](build). Einen öffentlichen TestFlight- oder App-Store-Link gibt es noch nicht. Probiere zuerst den Beispielhaushalt aus."
+      ],
+      [
+        "[Mac installation and checksum](install) · [Source code](repo)",
+        "[Mac-Installation und Prüfsumme](install) · [Quellcode](repo)"
+      ]
+    ],
+    [
+      [
+        "Sync two devices",
+        "Zwei Geräte abgleichen"
+      ],
+      [
+        "On the first device, use a personal workspace. Choose My server, add your dedicated Supabase project URL and publishable key, then test the connection. Never enter your database password or a secret API key in the app.",
+        "Wähle auf dem ersten Gerät einen persönlichen Bereich. Gib unter „Eigener Server“ die URL und den öffentlichen Schlüssel deines eigenen Supabase-Projekts ein. Teste dann die Verbindung. Gib niemals dein Datenbankpasswort oder einen geheimen API-Schlüssel in die App ein."
+      ],
+      [
+        "Confirm your email and save the recovery key separately. Check the revision after the first upload. On the second device, use the same server and email and enter the recovery key. Compare your totals before editing.",
+        "Bestätige deine E-Mail und sichere den Wiederherstellungsschlüssel separat. Prüfe nach dem ersten Upload die Version. Nutze auf dem zweiten Gerät denselben Server und dieselbe E-Mail-Adresse. Gib den Schlüssel ein und vergleiche die Summen vor der ersten Änderung."
+      ],
+      [
+        "Check spam, the host’s email-code template, expiry and rate limits if a code is missing. Only your host can investigate delivery. Cumulus Cloud registration is currently closed.",
+        "Falls kein Code ankommt, prüfe Spam-Ordner, E-Mail-Vorlage, Gültigkeitsdauer und Versandlimits deines Servers. Nur dein Betreiber kann den Versand prüfen. Für Cumulus Cloud kannst du dich aktuell noch nicht registrieren."
+      ],
+      [
+        "[Self-hosting instructions](setup) · [What the server can see](architecture)",
+        "[Anleitung für den eigenen Server](setup) · [Was der Server sehen kann](architecture)"
+      ]
+    ],
+    [
+      [
+        "Missing key or sync conflict",
+        "Schlüssel verloren oder Konflikt beim Abgleich"
+      ],
+      [
+        "Keep any working device signed in. Make an encrypted backup and save its separate backup key. An email code cannot decrypt your data. Without a working device, the correct key or a readable backup, we cannot recover the contents.",
+        "Lass ein funktionierendes Gerät angemeldet. Erstelle eine verschlüsselte Sicherung und verwahre ihren eigenen Sicherungsschlüssel getrennt. Ein E-Mail-Code kann Daten nicht entschlüsseln. Ohne funktionierendes Gerät, passenden Schlüssel oder lesbare Sicherung können wir den Inhalt nicht wiederherstellen."
+      ],
+      [
+        "If two versions differ, pause editing. Save both versions separately before choosing one. Entries aren’t merged automatically. [How to move or restore your workspace](move).",
+        "Wenn zwei Versionen voneinander abweichen, bearbeite sie zunächst nicht weiter. Sichere beide getrennt, bevor du eine auswählst. Buchungen werden nicht automatisch zusammengeführt. [Bereich umziehen oder wiederherstellen](move)."
+      ]
+    ],
+    [
+      [
+        "Ask an AI agent",
+        "Einen KI-Agenten fragen"
+      ],
+      [
+        "On iPhone, check the preview before copying text to a chat. On Mac, choose the tools and duration under Agents. For a personal workspace, start the MCP process with {--personal}. For a local file session use {--companion}. The time limit ends new requests. Remove existing conversations with the relevant provider.",
+        "Prüfe auf dem iPhone die Vorschau, bevor du Text in einen Chat kopierst. Auf dem Mac legst du unter „Agenten“ Werkzeuge und Dauer fest. Nutze für deinen persönlichen Bereich {--personal}, für eine lokale Dateisitzung {--companion}. Nach Ablauf sind keine neuen Anfragen möglich. Alte Chats löschst du beim jeweiligen Anbieter."
+      ],
+      [
+        "[MCP setup and examples](api)",
+        "[MCP einrichten und ausprobieren](api)"
+      ]
+    ],
+    [
+      [
+        "Delete your account or cancel a subscription",
+        "Konto löschen oder Abo kündigen"
+      ],
+      [
+        "Export the files you want to keep. In Sync and account sign in again, choose Delete account and data and confirm within five minutes. On a compatible server this removes the enrolled account and its live copy as well as the personal workspace on this device. For older accounts, contact your server operator.",
+        "Exportiere zuerst, was du behalten möchtest. Melde dich unter „Sync und Konto“ erneut an, wähle „Konto und Daten löschen“ und bestätige innerhalb von fünf Minuten. Auf einem kompatiblen Server werden das registrierte Konto, die aktive Kopie und der persönliche Bereich auf diesem Gerät entfernt. Wende dich bei älteren Konten an deinen Betreiber."
+      ],
+      [
+        "Disconnecting keeps a local copy. Delete other device copies, exports and backups separately. Removing the app alone cannot cancel an Apple subscription. No Cumulus Cloud purchase is currently offered. [Manage Apple subscriptions](subscriptions).",
+        "Beim Trennen bleibt eine lokale Kopie erhalten. Lösche Daten auf anderen Geräten, Exporte und Sicherungen separat. Das Löschen einer App beendet kein Apple-Abo. Cumulus Cloud ist derzeit nicht buchbar. [Apple-Abos verwalten](subscriptions)."
+      ]
+    ],
+    [
+      [
+        "Contact support",
+        "Support kontaktieren"
+      ],
+      [
+        "Email [cumulus@bennetk.com](mail) with your app version, device model, OS version, steps and the exact error with private details removed. Please use fictional examples. Do not send bank statements, account numbers, passwords, sign-in codes, keys or unredacted screenshots.",
+        "Schreib an [cumulus@bennetk.com](mail). Nenne App-Version, Gerätemodell, Betriebssystem, die Schritte und die Fehlermeldung ohne persönliche Angaben. Nutze erfundene Beispiele. Sende keine Kontoauszüge, Kontonummern, Passwörter, Anmeldecodes, Schlüssel oder ungeschwärzten Screenshots."
+      ],
+      [
+        "[Report a security issue privately](security) · [Privacy notice](privacy)",
+        "[Sicherheitsproblem vertraulich melden](security) · [Datenschutz](privacy)"
+      ]
+    ]
+  ],
+  "imprint": [
+    [
+      "Legal notice",
+      "Impressum"
+    ],
+    [
+      "Legal notice",
+      "Impressum"
+    ],
+    [
+      "Provider information under § 5 of the German Digital Services Act (DDG).",
+      "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)."
+    ],
+    [
+      [
+        "Service provider",
+        "Diensteanbieter"
+      ],
+      [
+        "{Bennet Luis Koch}\nSole proprietor\nKunstwerkerstraße 143\n45136 Essen\nGermany",
+        "{Bennet Luis Koch}\nEinzelunternehmer\nKunstwerkerstraße 143\n45136 Essen\nDeutschland"
+      ],
+      [
+        "Email · [cumulus@bennetk.com](mail)",
+        "E-Mail · [cumulus@bennetk.com](mail)"
+      ]
+    ],
+    [
+      [
+        "About the project",
+        "Zum Angebot"
+      ],
+      [
+        "Cumulus is open-source software for personal finance. The public download does not initiate payments, provide a bank account or include a live bank connection. The examples use fictional figures. Calculations depend on your inputs and do not guarantee future savings.",
+        "Cumulus ist Open-Source-Software für private Finanzen. Der öffentliche Download löst keine Zahlungen aus und enthält weder ein Bankkonto noch einen eingerichteten Bankzugang. Die Beispiele verwenden fiktive Daten. Die Berechnungen hängen von deinen Eingaben ab und garantieren keine künftigen Einsparungen."
+      ],
+      [
+        "[Apache License 2.0](license) · [Third-party notices](notices) · [Support](support)",
+        "[Apache-Lizenz 2.0](license) · [Hinweise zu Drittanbietern](notices) · [Hilfe](support)"
+      ]
+    ]
+  ],
+  "privacy": [
+    [
+      "Privacy",
+      "Datenschutz"
+    ],
+    [
+      "Your data in Cumulus",
+      "Deine Daten in Cumulus"
+    ],
+    [
+      "What the free apps, the website and your chosen providers can see. Updated 29 December 2026.",
+      "Welche Daten die kostenlosen Apps, die Website und deine Anbieter verarbeiten. Stand 29. Dezember 2026."
+    ],
+    [
+      [
+        "Who is responsible?",
+        "Wer ist verantwortlich?"
+      ],
+      [
+        "For this website and support, the controller is Bennet Luis Koch, Kunstwerkerstraße 143, 45136 Essen, Germany. Contact [cumulus@bennetk.com](mail) about privacy or your rights. [Legal notice](imprint).",
+        "Verantwortlich für diese Website und den Support ist Bennet Luis Koch, Kunstwerkerstraße 143, 45136 Essen, Deutschland. Fragen zum Datenschutz und zu deinen Rechten kannst du an [cumulus@bennetk.com](mail) richten. [Impressum](imprint)."
+      ],
+      [
+        "The publicly distributed apps work offline. You choose whether to connect a server, an assistant or another service. Operators of self-hosted installations are responsible for their own practices. This notice does not cover independent forks or other operators’ services.",
+        "Die öffentlich angebotenen Apps funktionieren offline. Du entscheidest, ob du einen Server, einen Assistenten oder einen anderen Dienst verbindest. Betreiber eigener Installationen sind für deren Datenverarbeitung verantwortlich. Diese Hinweise gelten nicht für unabhängige Varianten oder Dienste anderer Betreiber."
+      ]
+    ],
+    [
+      [
+        "On your device",
+        "Auf deinem Gerät"
+      ],
+      [
+        "In your personal workspace the app stores entries, categories, account labels, plans and settings so you can track spending and run calculations. Your personal document is encrypted on the device. A device key is held in the system Keychain. The system handles Face ID or passcode authentication. Cumulus does not receive your face scan.",
+        "Im persönlichen Bereich verarbeitet die App Buchungen, Kategorien, Kontobezeichnungen, Pläne und Einstellungen für Übersicht und Berechnungen. Sie verschlüsselt dein persönliches Dokument auf dem Gerät. Der Geräteschlüssel liegt im Systemschlüsselbund. Face ID und Gerätecode prüft das Betriebssystem. Cumulus erhält keinen Gesichtsscan."
+      ],
+      [
+        "Local calculations don’t require sending a statement to us. The standalone reader processes files locally. CSV and JSON exports, clipboard contents, originals and screenshots can contain readable financial information. Protect them separately. An unlocked or compromised device can expose data.",
+        "Lokale Berechnungen erfordern keinen Versand deiner Kontoauszüge an uns. Der eigenständige Leser verarbeitet Dateien lokal. CSV- und JSON-Exporte, Zwischenablage, Originale und Screenshots können Finanzdaten im Klartext enthalten. Schütze sie gesondert. Auf einem entsperrten oder kompromittierten Gerät können Daten zugänglich sein."
+      ],
+      [
+        "We do not sell financial data, use it for advertising or train models on it. The apps contain no advertising or cross-app tracking SDK. There is no automated credit decision.",
+        "Wir verkaufen keine Finanzdaten, nutzen sie nicht für Werbung und trainieren damit keine Modelle. Die Apps enthalten keine Werbe- oder App-übergreifenden Tracking-SDKs. Es gibt keine automatisierte Kreditentscheidung."
+      ]
+    ],
+    [
+      [
+        "Optional sync",
+        "Freiwillige Synchronisierung"
+      ],
+      [
+        "When you test a server, it receives the connection request and network metadata. Email sign-in sends your address to the chosen server and a temporary code through its email provider. The server handles your account ID, session, IP address, times, revision history metadata and encrypted document size.",
+        "Beim Verbindungstest erhält der Server die Anfrage und Netzwerkdaten. Bei der E-Mail-Anmeldung verarbeitet der gewählte Server deine Adresse. Sein E-Mail-Dienst übermittelt einen temporären Code. Der Server verarbeitet Konto-ID, Sitzung, IP-Adresse, Zeitpunkte, Versionsangaben und Größe des verschlüsselten Dokuments."
+      ],
+      [
+        "The standard clients encrypt your personal entries and plan before upload. They do not send the recovery key to the sync server. Keep the key separate. Hosting operators can restrict or remove access, and their logs and backups have their own retention periods. Review your host’s terms before using it.",
+        "Die regulären Apps verschlüsseln persönliche Buchungen und Pläne vor dem Upload. Sie senden den Wiederherstellungsschlüssel nicht an den Sync-Server. Bewahre ihn getrennt auf. Betreiber können den Zugriff einschränken oder beenden. Für Protokolle und Sicherungen gelten ihre Aufbewahrungsfristen. Prüfe die Bedingungen deines Anbieters."
+      ],
+      [
+        "Cumulus Cloud is closed to registration and purchases. No managed service is offered under this notice. We will identify the hosting, billing, retention and transfer arrangements before opening it. An independent bank connection or paired report can involve a separate server that can read financial records. Verify its operator and permissions first.",
+        "Anmeldung und Kauf für Cumulus Cloud sind geschlossen. Diese Hinweise betreffen keinen laufenden Hosting-Vertrag. Vor einer Freischaltung nennen wir Anbieter, Abrechnung, Speicherdauer und Übermittlungen. Separate Bankanbindungen oder gekoppelte Berichte können Server nutzen, die Finanzdaten lesen können. Prüfe zuvor Betreiber und Rechte."
+      ]
+    ],
+    [
+      [
+        "Agents and outside services",
+        "Agenten und externe Dienste"
+      ],
+      [
+        "The Mac API exposes selected calculations to a local MCP client for a limited time. An amount or a small group can still be identifying. On iPhone you can preview text and copy it. Your client, clipboard service or AI provider may transfer and retain the result under its own terms. Revocation stops future access. It cannot recall a conversation.",
+        "Die Mac-API gibt ausgewählte Berechnungen zeitlich begrenzt an einen lokalen MCP-Client frei. Kleine Gruppen und einzelne Beträge können Rückschlüsse zulassen. Auf dem iPhone kannst du Texte vor dem Kopieren prüfen. Dein Client, Zwischenablagedienst oder KI-Anbieter kann die Ergebnisse gemäß eigenen Bedingungen übertragen und speichern. Ein Widerruf stoppt neue Zugriffe. Bestehende Chats bleiben davon unberührt."
+      ]
+    ],
+    [
+      [
+        "Website, downloads and support",
+        "Website, Downloads und Support"
+      ],
+      [
+        "GitHub Pages serves these pages. GitHub also hosts releases and may log your IP address, access time, requested file and browser information for delivery and security. The DNS provider is Cloudflare. The site uses local fonts and no advertising or analytics trackers. The sample calculator runs in your browser. Switching languages temporarily stores the selected example in this tab, reads it once within 30 seconds and discards it on load or when you close the tab.",
+        "GitHub Pages liefert diese Seiten aus. GitHub stellt auch die Downloads bereit und kann IP-Adresse, Zeitpunkt, abgerufene Datei und Browserinformationen für Auslieferung und Sicherheit protokollieren. DNS-Anbieter ist Cloudflare. Die Website verwendet lokale Schriften und keine Werbe- oder Analysetracker. Der Beispielrechner läuft im Browser. Beim Sprachwechsel wird das gewählte Beispiel in diesem Tab zwischengespeichert, innerhalb von 30 Sekunden einmal verwendet und beim Laden oder beim Schließen des Tabs verworfen."
+      ],
+      [
+        "When you write to support, Cloudflare routes your email to Gmail. We process your email address, message, any attachments and delivery details to handle the request. Replies may be delivered through Resend. Keep financial details, keys and codes out of support requests. Public GitHub issues are visible to everyone.",
+        "Wenn du dem Support schreibst, leitet Cloudflare deine E-Mail an Gmail weiter. Wir verarbeiten deine E-Mail-Adresse, Nachricht, eventuelle Anhänge und Zustelldaten zur Bearbeitung. Antworten können über Resend zugestellt werden. Sende keine Finanzdetails, Schlüssel oder Codes. Öffentliche GitHub-Issues sind für alle sichtbar."
+      ],
+      [
+        "The basis for technical delivery, security and general support is our legitimate interest in making the software available, answering questions and preventing abuse under Art. 6(1)(f) GDPR. For requests about a contract or prior steps, Art. 6(1)(b) applies. A required retention may follow Art. 6(1)(c). The short-lived language preference serves the switch you request (§ 25(2) no. 2 TDDDG).",
+        "Grundlage für technische Bereitstellung, Sicherheit und allgemeine Hilfe ist unser berechtigtes Interesse an der Verfügbarkeit, der Beantwortung von Fragen und dem Schutz vor Missbrauch gemäß Art. 6 Abs. 1 lit. f DSGVO. Bei Vertragsanfragen oder vorvertraglichen Maßnahmen gilt Art. 6 Abs. 1 lit. b, bei gesetzlichen Aufbewahrungspflichten lit. c. Der kurzzeitige Sprachwechsel dient der von dir gewünschten Funktion (§ 25 Abs. 2 Nr. 2 TDDDG)."
+      ],
+      [
+        "We retain correspondence while needed to resolve your request, meet record-keeping duties or handle legal claims. Service providers set their own technical log periods. Providers may process data outside the EEA, including in the US. Check their notices for retention, recipients and transfer safeguards such as applicable adequacy decisions or standard contractual clauses. You can request details by email.",
+        "Wir speichern Korrespondenz, solange sie für die Bearbeitung, gesetzliche Nachweise oder die Abwehr und Durchsetzung von Ansprüchen nötig ist. Technische Protokolle unterliegen den Fristen der Anbieter. Anbieter können Daten außerhalb des EWR verarbeiten, auch in den USA. Informationen über Fristen, Empfänger und Übermittlungsgrundlagen wie anwendbare Angemessenheitsbeschlüsse oder Standardvertragsklauseln findest du in deren Hinweisen. Details kannst du per E-Mail anfordern."
+      ],
+      [
+        "[GitHub](githubpolicy) · [Cloudflare](cfpolicy) · [Google](googlepolicy) · [Resend](resendpolicy) · [Apple](applepolicy)",
+        "[GitHub](githubpolicy) · [Cloudflare](cfpolicy) · [Google](googlepolicy) · [Resend](resendpolicy) · [Apple](applepolicy)"
+      ]
+    ],
+    [
+      [
+        "Export, deletion and your rights",
+        "Export, Löschung und deine Rechte"
+      ],
+      [
+        "Your personal copy remains until you erase or replace it. Make a backup before deleting. Disconnecting is different from deleting a server account. Sign in again and confirm account deletion in Sync and account. Erase other devices, backups and files separately. Contact your operator for retained server records. [Step-by-step help](support) · [Export and deletion](move).",
+        "Deine persönliche Kopie bleibt erhalten, bis du sie löschst oder ersetzt. Erstelle vor dem Löschen eine Sicherung. Das Trennen der Verbindung löscht das Serverkonto nicht. Melde dich unter „Sync und Konto“ erneut an und bestätige die Kontolöschung. Bereinige andere Geräte, Sicherungen und Dateien separat. Wende dich wegen verbliebener Serverdaten an deinen Betreiber. [Schrittweise Hilfe](support) · [Export und Löschung](move)."
+      ],
+      [
+        "Where applicable, you can request access, correction, erasure, restriction and portability. You may object to processing based on legitimate interests for reasons relating to your circumstances and withdraw any consent with future effect. You can complain to a supervisory authority such as [LDI NRW](ldi). Email is voluntary, but we need a return address to respond.",
+        "Du hast nach Maßgabe der DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit. Einer Verarbeitung auf Grundlage berechtigter Interessen kannst du aus Gründen deiner besonderen Situation widersprechen. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Du kannst dich bei einer Aufsichtsbehörde wie der [LDI NRW](ldi) beschweren. Eine E-Mail ist freiwillig. Für eine Antwort benötigen wir eine Rückadresse."
+      ]
+    ]
+  ]
+}

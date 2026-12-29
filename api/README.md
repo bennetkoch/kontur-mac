@@ -2,15 +2,25 @@
 
 [Tool schemas](tools.json) · [Eight example calls](demo.ndjson) · [Expected takeout result](habit.json)
 
-These files describe the standard input and output interface in **Cumulus for Mac 0.5.2**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
+These files describe the standard input and output interface in **Cumulus for Mac 0.6.0**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
 
-Download the [signed release](https://github.com/bennetkoch/kontur-mac/releases/tag/v0.5.2) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
+Download the [signed release](https://github.com/bennetkoch/cumulus/releases/tag/v0.6.0) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
 
 ```sh
 /Applications/Cumulus.app/Contents/MacOS/Kontur --mcp < demo.ndjson
 ```
 
 This command uses only sample data. It reads one JSON-RPC message per line. The requests initialize the session, acknowledge initialization, list tools and call all eight. Response 7 contains the takeout scenario. With four orders a month and a €6 replacement meal, the calculated change is 10,698 cents per month in the bundled example. Actual results depend on the input.
+
+## Choose the data source
+
+| Executable option | When to use it |
+| --- | --- |
+| `--mcp` | Built-in example household. No personal data. |
+| `--personal` | Read a time-limited selection from the personal workspace stored on this Mac. Start in **Devices and sync → Agents**. |
+| `--companion` | The main Mac app’s local import or a separately configured owner profile. Check the source before approving. |
+
+The personal companion cannot choose a server or sign in on your behalf. A local client can impersonate a familiar name. Review data and time limits in the app. The companion never needs a recovery key as a command-line argument.
 
 ## Connect your own client
 

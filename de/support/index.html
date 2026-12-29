@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#b3deff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <title>Hilfe · Cumulus</title>
+  <meta name="description" content="Hier findest du Hilfe zu den wichtigsten Schritten. Die kostenlosen Apps kannst du ohne Cumulus-Konto nutzen.">
+  <link rel="canonical" href="https://cumulus.bennetk.com/de/support/">
+  <link rel="alternate" hreflang="en" href="https://cumulus.bennetk.com/support/">
+  <link rel="alternate" hreflang="de" href="https://cumulus.bennetk.com/de/support/">
+  <link rel="alternate" hreflang="x-default" href="https://cumulus.bennetk.com/support/">
+  <link rel="icon" href="../../assets/favicon.png" type="image/png">
+  <link rel="preload" href="../../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=060-native">
+</head>
+<body class="guide">
+  <a class="skip" href="#content">Zum Inhalt</a>
+  <header class="wrap">
+    <a class="wordmark" href="../"><img src="../../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <div class="languages" role="group" aria-label="Sprache"><a href="../../support/" lang="en" hreflang="en" aria-label="EN · English">EN</a><span aria-hidden="true">/</span><a href="../../de/support/" lang="de" hreflang="de" aria-label="DE · Deutsch" aria-current="page">DE</a></div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Hilfe zu Cumulus</h1>
+    <p class="lead">Hier findest du Hilfe zu den wichtigsten Schritten. Die kostenlosen Apps kannst du ohne Cumulus-Konto nutzen.</p>
+    <section aria-labelledby="part-1"><h2 id="part-1">Auf dem Mac oder iPhone starten</h2>
+    <p><strong>Mac</strong> · Lade die signierte App für Apple Silicon ab macOS 14. Beende eine ältere Kopie, öffne die ZIP-Datei und verschiebe Cumulus.app in „Programme“. Beginne mit den Beispieldaten. Unter „Daten“ kannst du eine Datei importieren. Den persönlichen Bereich findest du unter „Geräte und Sync“.</p>
+    <p><strong>iPhone</strong> · Die native SwiftUI-App benötigt iOS 17 oder neuer. Du kannst sie aktuell <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone">mit Xcode bauen</a>. Einen öffentlichen TestFlight- oder App-Store-Link gibt es noch nicht. Probiere zuerst den Beispielhaushalt aus.</p>
+    <p><a href="../#installation">Mac-Installation und Prüfsumme</a> · <a href="https://github.com/bennetkoch/cumulus">Quellcode</a></p>
+    </section>
+    <section aria-labelledby="part-2"><h2 id="part-2">Zwei Geräte abgleichen</h2>
+    <p>Wähle auf dem ersten Gerät einen persönlichen Bereich. Gib unter „Eigener Server“ die URL und den öffentlichen Schlüssel deines eigenen Supabase-Projekts ein. Teste dann die Verbindung. Gib niemals dein Datenbankpasswort oder einen geheimen API-Schlüssel in die App ein.</p>
+    <p>Bestätige deine E-Mail und sichere den Wiederherstellungsschlüssel separat. Prüfe nach dem ersten Upload die Version. Nutze auf dem zweiten Gerät denselben Server und dieselbe E-Mail-Adresse. Gib den Schlüssel ein und vergleiche die Summen vor der ersten Änderung.</p>
+    <p>Falls kein Code ankommt, prüfe Spam-Ordner, E-Mail-Vorlage, Gültigkeitsdauer und Versandlimits deines Servers. Nur dein Betreiber kann den Versand prüfen. Für Cumulus Cloud kannst du dich aktuell noch nicht registrieren.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.de.md">Anleitung für den eigenen Server</a> · <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/architecture.md">Was der Server sehen kann</a></p>
+    </section>
+    <section aria-labelledby="part-3"><h2 id="part-3">Schlüssel verloren oder Konflikt beim Abgleich</h2>
+    <p>Lass ein funktionierendes Gerät angemeldet. Erstelle eine verschlüsselte Sicherung und verwahre ihren eigenen Sicherungsschlüssel getrennt. Ein E-Mail-Code kann Daten nicht entschlüsseln. Ohne funktionierendes Gerät, passenden Schlüssel oder lesbare Sicherung können wir den Inhalt nicht wiederherstellen.</p>
+    <p>Wenn zwei Versionen voneinander abweichen, bearbeite sie zunächst nicht weiter. Sichere beide getrennt, bevor du eine auswählst. Buchungen werden nicht automatisch zusammengeführt. <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/portability.md">Bereich umziehen oder wiederherstellen</a>.</p>
+    </section>
+    <section aria-labelledby="part-4"><h2 id="part-4">Einen KI-Agenten fragen</h2>
+    <p>Prüfe auf dem iPhone die Vorschau, bevor du Text in einen Chat kopierst. Auf dem Mac legst du unter „Agenten“ Werkzeuge und Dauer fest. Nutze für deinen persönlichen Bereich <strong>--personal</strong>, für eine lokale Dateisitzung <strong>--companion</strong>. Nach Ablauf sind keine neuen Anfragen möglich. Alte Chats löschst du beim jeweiligen Anbieter.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/tree/main/api">MCP einrichten und ausprobieren</a></p>
+    </section>
+    <section aria-labelledby="part-5"><h2 id="part-5">Konto löschen oder Abo kündigen</h2>
+    <p>Exportiere zuerst, was du behalten möchtest. Melde dich unter „Sync und Konto“ erneut an, wähle „Konto und Daten löschen“ und bestätige innerhalb von fünf Minuten. Auf einem kompatiblen Server werden das registrierte Konto, die aktive Kopie und der persönliche Bereich auf diesem Gerät entfernt. Wende dich bei älteren Konten an deinen Betreiber.</p>
+    <p>Beim Trennen bleibt eine lokale Kopie erhalten. Lösche Daten auf anderen Geräten, Exporte und Sicherungen separat. Das Löschen einer App beendet kein Apple-Abo. Cumulus Cloud ist derzeit nicht buchbar. <a href="https://apps.apple.com/account/subscriptions">Apple-Abos verwalten</a>.</p>
+    </section>
+    <section aria-labelledby="part-6"><h2 id="part-6">Support kontaktieren</h2>
+    <p>Schreib an <a href="mailto:cumulus@bennetk.com">cumulus@bennetk.com</a>. Nenne App-Version, Gerätemodell, Betriebssystem, die Schritte und die Fehlermeldung ohne persönliche Angaben. Nutze erfundene Beispiele. Sende keine Kontoauszüge, Kontonummern, Passwörter, Anmeldecodes, Schlüssel oder ungeschwärzten Screenshots.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/security/advisories/new">Sicherheitsproblem vertraulich melden</a> · <a href="../privacy/">Datenschutz</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="../"><img src="../../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <a href="../support/" aria-current="page">Hilfe</a> <a href="../imprint/">Impressum</a> <a href="../privacy/">Datenschutz</a>
+    <a href="https://github.com/bennetkoch/cumulus">GitHub</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#b3deff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <title>Support · Cumulus</title>
+  <meta name="description" content="Start with the step that’s giving you trouble. You can use the free apps without a Cumulus account.">
+  <link rel="canonical" href="https://cumulus.bennetk.com/support/">
+  <link rel="alternate" hreflang="en" href="https://cumulus.bennetk.com/support/">
+  <link rel="alternate" hreflang="de" href="https://cumulus.bennetk.com/de/support/">
+  <link rel="alternate" hreflang="x-default" href="https://cumulus.bennetk.com/support/">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=060-native">
+</head>
+<body class="guide">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="wrap">
+    <a class="wordmark" href="../"><img src="../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <div class="languages" role="group" aria-label="Language"><a href="../support/" lang="en" hreflang="en" aria-label="EN · English" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../de/support/" lang="de" hreflang="de" aria-label="DE · Deutsch">DE</a></div>
+  </header>
+  <main class="wrap" id="content">
+    <h1>Get help with Cumulus</h1>
+    <p class="lead">Start with the step that’s giving you trouble. You can use the free apps without a Cumulus account.</p>
+    <section aria-labelledby="part-1"><h2 id="part-1">Get started on Mac or iPhone</h2>
+    <p><strong>Mac</strong> · Download the signed app for Apple silicon and macOS 14 or later. Quit an older copy, unzip the file and move Cumulus.app to Applications. Start with the sample data, then open Data for a local import or Devices and sync for a personal workspace.</p>
+    <p><strong>iPhone</strong> · The native SwiftUI app requires iOS 17 or later. You can currently <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone">build it in Xcode</a>. There is no public TestFlight or App Store link yet. Choose the sample household to explore first.</p>
+    <p><a href="../#installation">Mac installation and checksum</a> · <a href="https://github.com/bennetkoch/cumulus">Source code</a></p>
+    </section>
+    <section aria-labelledby="part-2"><h2 id="part-2">Sync two devices</h2>
+    <p>On the first device, use a personal workspace. Choose My server, add your dedicated Supabase project URL and publishable key, then test the connection. Never enter your database password or a secret API key in the app.</p>
+    <p>Confirm your email and save the recovery key separately. Check the revision after the first upload. On the second device, use the same server and email and enter the recovery key. Compare your totals before editing.</p>
+    <p>Check spam, the host’s email-code template, expiry and rate limits if a code is missing. Only your host can investigate delivery. Cumulus Cloud registration is currently closed.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/blob/main/docs/self-hosting.md">Self-hosting instructions</a> · <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/architecture.md">What the server can see</a></p>
+    </section>
+    <section aria-labelledby="part-3"><h2 id="part-3">Missing key or sync conflict</h2>
+    <p>Keep any working device signed in. Make an encrypted backup and save its separate backup key. An email code cannot decrypt your data. Without a working device, the correct key or a readable backup, we cannot recover the contents.</p>
+    <p>If two versions differ, pause editing. Save both versions separately before choosing one. Entries aren’t merged automatically. <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/portability.md">How to move or restore your workspace</a>.</p>
+    </section>
+    <section aria-labelledby="part-4"><h2 id="part-4">Ask an AI agent</h2>
+    <p>On iPhone, check the preview before copying text to a chat. On Mac, choose the tools and duration under Agents. For a personal workspace, start the MCP process with <strong>--personal</strong>. For a local file session use <strong>--companion</strong>. The time limit ends new requests. Remove existing conversations with the relevant provider.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/tree/main/api">MCP setup and examples</a></p>
+    </section>
+    <section aria-labelledby="part-5"><h2 id="part-5">Delete your account or cancel a subscription</h2>
+    <p>Export the files you want to keep. In Sync and account sign in again, choose Delete account and data and confirm within five minutes. On a compatible server this removes the enrolled account and its live copy as well as the personal workspace on this device. For older accounts, contact your server operator.</p>
+    <p>Disconnecting keeps a local copy. Delete other device copies, exports and backups separately. Removing the app alone cannot cancel an Apple subscription. No Cumulus Cloud purchase is currently offered. <a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a>.</p>
+    </section>
+    <section aria-labelledby="part-6"><h2 id="part-6">Contact support</h2>
+    <p>Email <a href="mailto:cumulus@bennetk.com">cumulus@bennetk.com</a> with your app version, device model, OS version, steps and the exact error with private details removed. Please use fictional examples. Do not send bank statements, account numbers, passwords, sign-in codes, keys or unredacted screenshots.</p>
+    <p><a href="https://github.com/bennetkoch/cumulus/security/advisories/new">Report a security issue privately</a> · <a href="../privacy/">Privacy notice</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="../"><img src="../assets/mark.svg" width="38" height="38" alt="">Cumulus</a>
+    <a href="../support/" aria-current="page">Support</a> <a href="../imprint/">Legal notice</a> <a href="../privacy/">Privacy</a>
+    <a href="https://github.com/bennetkoch/cumulus">GitHub</a>
+  </footer>
+</body>
+</html>
