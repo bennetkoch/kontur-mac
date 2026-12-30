@@ -162,7 +162,7 @@
     const note = notes[phone];
     const title = note.firstElementChild.textContent;
     const key = note.dataset.feature;
-    const src = base.href + 'assets/' + lang + '/iphone-' + key + '.webp';
+    const src = base.href + 'assets/' + lang + '/iphone-' + key + '.webp' + (key === 'sync' ? '?v=061' : '');
     if (shot.src !== src) shot.src = src;
     shot.alt = title + t(' on iPhone, sample data.', ' auf dem iPhone, Beispieldaten.');
     place.firstElementChild.textContent = title;

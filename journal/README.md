@@ -4,7 +4,7 @@
 
 The browser reader, JavaScript module and command-line tool work on a file you choose. They need no Cumulus app, bank connection, model provider or service. The hosted demos use only fictional data.
 
-1. In Cumulus for Mac, choose **Data → Export transactions → JSON**. Pick the accounts to include. For a workspace export, consider replacing account aliases with neutral labels. Leave merchant names off unless you need them.
+1. In a personal workspace, choose **Journal** and one account from **Data → Export and backup** on iPhone or **Devices and sync → Data → Backup & export** on Mac (0.6.1 or later). This saves dates, amounts, currencies, categories, types and status with a neutral account alias and no merchant names. In the separate desktop journal, choose **Data → Export transactions → JSON**. Pick the accounts to include. For a workspace export, consider replacing account aliases with neutral labels. Leave merchant names off unless you need them.
 2. Download **Cumulus-Reader.html**. Open that local file in a browser, select **Open JSON** and choose the saved journal. Loading a journal is disabled on the hosted page and inside frames.
 3. Pick one currency and month. Check which rows were excluded. **Export monthly totals** shows exactly what the JSON download contains. **Close file** clears the displayed data and file selection. It does not erase files on your device.
 
@@ -19,7 +19,7 @@ The two examples use invented data. The file adapters are experimental and were 
 1. For the example, assign one debit to **Purchase** and pick a category. A credit could be a refund or income, so choose its treatment yourself. **Review totals** only counts explicit assignments. Known pending rows are locked.
 2. For a file you already hold, download the reader, open it locally, and expand **Review saved files from Finanze or Open Banking Rails**. Select the saved JSON pages of **one** consistent query from a single installation. One object per file or one array of page objects is supported. The adapter cannot prove their origin or detect every inconsistent snapshot.
 3. Review one account and currency at a time. Original descriptions are hidden and can be displayed temporarily. Check signs, dates, completeness, duplicates and settlement against the source. An unresolved row stays out of spending.
-4. **Save CSV for Mac** creates a file for local import in Cumulus. It includes the dates and amounts of all rows of the chosen group, with neutral payee labels. Repeated labels can still reveal patterns. Import it as a new source. Cumulus may flag similar rows for further review. The importer needs at least one non-pending row in a closed month.
+4. **Save CSV for Cumulus** creates a local import file for Mac and iPhone. On iPhone, choose **Data → Import or restore**. It includes the dates and amounts of all rows of the chosen group, with neutral payee labels. Repeated labels can still reveal patterns. Import it as a new source. Cumulus may flag similar rows for further review. Use a complete month with at least one non-pending row.
 5. **Review totals → Save full journal** saves a working copy for this group. **Export monthly totals** only exports the selected month’s summary. These files are plaintext. Closing, reloading or opening a different file discards unsaved decisions. Save each account separately.
 
 ### Review similar debits
@@ -43,7 +43,7 @@ The original files remain the record of what the providers returned. There is no
 
 [Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#rails)
 
-Die Beispiele sind frei erfunden. Ordne etwa eine Belastung als Kauf ein und wähle eine Kategorie. **Summen prüfen** zeigt die Auswirkung. Der heruntergeladene Leser verarbeitet auch bereits gespeicherte JSON-Antworten der oben genannten Formate. Er verbindet sich mit keinem Anbieter. Wähle alle Seiten derselben Abfrage. Prüfe Buchungsstatus, Datum und Betrag anhand der Quelle. **CSV für Mac sichern** erstellt pro Gruppe eine Datei mit neutralen Namen für den lokalen Import. Speichere die unverschlüsselten Dateien in einem privaten Ordner.
+Die Beispiele sind frei erfunden. Ordne etwa eine Belastung als Kauf ein und wähle eine Kategorie. **Summen prüfen** zeigt die Auswirkung. Der heruntergeladene Leser verarbeitet auch bereits gespeicherte JSON-Antworten der oben genannten Formate. Er verbindet sich mit keinem Anbieter. Wähle alle Seiten derselben Abfrage. Prüfe Buchungsstatus, Datum und Betrag anhand der Quelle. **CSV für Cumulus sichern** erstellt pro Gruppe eine Datei mit neutralen Namen für den lokalen Import auf Mac oder iPhone. Speichere die unverschlüsselten Dateien in einem privaten Ordner.
 
 Bei der Café-Abbuchung kannst du **Kauf → Kaffee → Gleiche Abbuchungen prüfen** wählen. Markiere die passenden Daten und bestätige die Auswahl. **Rückgängig** nimmt die letzte Sammelzuordnung zurück, solange du noch keine weitere Zuordnung geändert hast. Der Leser speichert keine Regel.
 
@@ -98,4 +98,4 @@ node build.mjs
 
 ## Kurz auf Deutsch
 
-Wähle am Mac **Daten → Buchungen exportieren → JSON**. Öffne den heruntergeladenen Leser lokal und dann das Journal. Oben kannst du auf Deutsch wechseln. Im Browser werden Monate und Währungen getrennt ausgewertet. Vor dem Speichern der Monatssummen siehst du die vollständige Datei. Sie enthält keine Kontokürzel, Händler oder Kategorien. Beträge können trotzdem einzelne Zahlungen erkennen lassen. Exporte sind unverschlüsselt. Sie sichern ausgewählte Buchungen, keine Zugangsdaten, Belege oder Regeln.
+Wähle im persönlichen Bereich ab Version 0.6.1 **Journal** und genau ein Konto. Auf dem iPhone findest du die Funktion unter **Daten → Export und Sicherung**, am Mac unter **Geräte und Sync → Daten → Sicherung & Export**. Im separaten Mac-Journal nutze **Daten → Buchungen exportieren → JSON**. Öffne den heruntergeladenen Leser lokal und dann das Journal. Oben kannst du auf Deutsch wechseln. Im Browser werden Monate und Währungen getrennt ausgewertet. Vor dem Speichern der Monatssummen siehst du die vollständige Datei. Sie enthält keine Kontokürzel, Händler oder Kategorien. Beträge können trotzdem einzelne Zahlungen erkennen lassen. Exporte sind unverschlüsselt. Sie sichern ausgewählte Buchungen, keine Zugangsdaten, Belege oder Regeln.

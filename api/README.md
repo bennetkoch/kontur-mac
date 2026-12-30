@@ -2,9 +2,9 @@
 
 [Tool schemas](tools.json) · [Eight example calls](demo.ndjson) · [Expected takeout result](habit.json)
 
-These files describe the standard input and output interface in **Cumulus for Mac 0.6.0**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
+These files describe the standard input and output interface in **Cumulus for Mac 0.6.x**. The API uses the Model Context Protocol over local stdio. It does not need a listening network port.
 
-Download the [signed release](https://github.com/bennetkoch/cumulus/releases/tag/v0.6.0) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
+Download the [signed release](https://github.com/bennetkoch/cumulus/releases/latest) and open the ZIP. With the app in Applications and the current directory set to this folder, run the complete example against the built-in fictional household.
 
 ```sh
 /Applications/Cumulus.app/Contents/MacOS/Kontur --mcp < demo.ndjson

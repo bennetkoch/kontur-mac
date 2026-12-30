@@ -31,7 +31,7 @@
   <link rel="preload" href="assets/horizon.webp" as="image">
   <link rel="stylesheet" href="style.css?v=060-native">
   <script src="scenarios.js" defer></script>
-  <script src="site.js?v=060-native" defer></script>
+  <script src="site.js?v=061-devices" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt" data-de="Zum Inhalt">Skip to content</a>
@@ -157,7 +157,7 @@
           <p data-feature="plan" hidden><span data-de="Limits">Limits</span> <span data-de="Lege dein Ziel und Tempo fest. Lass wichtige Kategorien außen vor und prüfe, wie oft dein Plan in den letzten drei Monaten aufgegangen wäre.">Set a goal, choose a pace and protect what matters to you. See how often the plan would have worked in the last three months.</span></p>
           <p data-feature="scenario" hidden><span data-de="Was wäre, wenn?">What if?</span> <span data-de="Vier Bestellungen im Monat bleiben. Bei 6 € pro selbst gekochtem Essen hätte der Beispielhaushalt im Schnitt 106,98 € im Monat gespart.">Keep four deliveries a month. At €6 per home-cooked meal, the sample household would have saved €106.98 per month on average.</span></p>
           <p data-feature="agent" hidden><span data-de="Agenten">Agents</span> <span data-de="Wähle eine Frage und prüfe den vollständigen Text. Du entscheidest, ob du ihn in einen KI-Chat kopierst.">Choose a question and review the exact text. Copy it to your preferred AI chat only when you’re ready.</span></p>
-          <p data-feature="sync" hidden><span data-de="Sync">Sync</span> <span data-de="Verbinde deinen eigenen Server und teste ihn vor der Anmeldung. Die App verschlüsselt deinen Plan und deine Buchungen auf dem Gerät.">Connect your own server and test it before you sign in. The app encrypts your plan and entries on the device.</span></p>
+          <p data-feature="sync" hidden><span data-de="Sync">Sync</span> <span data-de="Öffne die Einrichtungsdatei vom Mac. Prüfe die Adresse deines Servers und melde dich an. Der Schlüssel für deine Buchungen bleibt getrennt.">Open the setup file from your Mac, check the server address and sign in. Your recovery key stays separate.</span></p>
         </div>
         <div class="journal-links">
           <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone"><span data-de="iPhone-App in Xcode bauen">Build for iPhone in Xcode</span> <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
@@ -224,10 +224,10 @@
       <div class="story">
         <div class="eyeline"><img src="assets/dock-spending.svg" alt="" width="24" height="24"><span data-de="Eigene Daten">Your data</span></div>
         <h2 id="data-title" data-de="Deine Daten bleiben nutzbar. Auch ohne Cumulus.">Your data works without Cumulus.</h2>
-        <p data-de="Sichere deinen persönlichen Bereich als verschlüsselte Datei. Exportiere Buchungen als JSON oder CSV. Der Offline-Leser öffnet das Journal-JSON aus der Mac-App.">Back up your personal workspace in an encrypted file, or export entries as JSON or CSV. Use the offline reader with the journal JSON from the Mac app.</p>
+        <p data-de="Sichere alles verschlüsselt. Oder prüfe ein einzelnes Konto im Offline-Leser. Das Journal aus der Mac- oder iPhone-App enthält weder Konto- noch Händlernamen.">Keep an encrypted backup or check one account in the offline reader. The personal journal from Mac or iPhone leaves out account and merchant names.</p>
         <div class="journal-links">
-          <a id="offline" href="journal/Cumulus-Reader.html?v=060-cover" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-de="Offline-Leser laden">Download reader</span></a>
-          <a id="journal-demo" href="journal/Cumulus-Reader.html?v=060-cover" data-de="Beispiel ansehen">Try a sample</a>
+          <a id="offline" href="journal/Cumulus-Reader.html?v=061-journal" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span data-de="Offline-Leser laden">Download reader</span></a>
+          <a id="journal-demo" href="journal/Cumulus-Reader.html?v=061-journal" data-de="Beispiel ansehen">Try a sample</a>
           <a href="journal/schema.json" data-de="JSON-Schema">JSON schema</a>
           <a href="privacy/" data-de="Datenschutz">Privacy policy</a>
         </div>
@@ -255,14 +255,14 @@
         <details><summary data-de="Wie kommen meine Daten in Cumulus?">How do I bring my own data?</summary>
           <p data-de="Öffne „Daten“ in der Mac-App. Unterstützt werden CSV, TSV, camt.053 und bestimmte JSON-Exporte. Ein Beispielexport zeigt das erwartete Format. Hebe deine Originaldateien separat auf.">Open Data on the Mac. Cumulus supports CSV, TSV, camt.053 and compatible JSON exports. A sample export shows the expected format. Keep a separate copy of your original files.</p></details>
         <details id="file-review"><summary data-de="Kann ich Daten aus Finanze und Open Banking Rails nutzen?">Can I bring data from Finanze or Open Banking Rails?</summary>
-          <p data-de="Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Exportiere anschließend eine CSV für Cumulus auf dem Mac. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.">The downloaded reader can review supported JSON responses locally. You decide which entries count, then save a CSV for Cumulus on Mac. Try either format with fictional data. No live connection is made.</p>
+          <p data-de="Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Speichere die CSV für den Import auf Mac oder iPhone. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.">The downloaded reader can review supported JSON responses locally. You decide which entries count, then save a CSV to import on Mac or iPhone. Try either format with fictional data. No live connection is made.</p>
           <div class="journal-links">
-            <a id="show-finanze" href="journal/Cumulus-Reader.html?v=060-cover#finanze" data-de="Finanze testen">Try Finanze</a>
-            <a id="show-rails" href="journal/Cumulus-Reader.html?v=060-cover#rails" data-de="Open Banking Rails testen">Try Open Banking Rails</a>
+            <a id="show-finanze" href="journal/Cumulus-Reader.html?v=061-journal#finanze" data-de="Finanze testen">Try Finanze</a>
+            <a id="show-rails" href="journal/Cumulus-Reader.html?v=061-journal#rails" data-de="Open Banking Rails testen">Try Open Banking Rails</a>
           </div>
         </details>
         <details id="portable"><summary data-de="Wie behalte ich eine unabhängige Kopie?">How do I keep an independent copy?</summary>
-          <p data-de="Öffne in der Mac-App „Daten“ und exportiere deine Buchungen als JSON. Lokale Konten erhalten neutrale Namen, Händler sind optional. Öffne die heruntergeladene HTML-Datei, dann das JSON. Die Dateien sind unverschlüsselt. Bewahre die Originalauszüge auf. Die Summen enthalten keine Kontodaten, können aber einzelne Beträge verraten.">Under Data on your Mac, export transactions as JSON. Local accounts get neutral labels and merchant names are optional. Open the downloaded HTML reader, then choose the JSON. The files are unencrypted. Keep your original statements. Monthly summaries omit account details but may still reveal individual amounts.</p>
+          <p data-de="Wähle im persönlichen Bereich „Export und Sicherung“ auf dem iPhone oder „Geräte und Sync → Daten“ auf dem Mac. Wähle „Journal“ und ein Konto. Öffne die heruntergeladene HTML-Datei am Computer und lade das Journal. Die JSON-Datei ist unverschlüsselt. Beträge und Daten können einzelne Zahlungen erkennbar machen.">Choose Export and backup on iPhone or Devices and sync → Data on Mac. Choose Journal and select one account. Open the downloaded HTML reader on a computer and load that file. The JSON is unencrypted. Amounts and dates can still reveal individual purchases.</p>
           <p><a href="https://github.com/bennetkoch/cumulus/tree/main/journal" data-de="Quelltext und Dateiformat ansehen">Inspect the reader and file format</a></p></details>
         <details><summary data-de="Was ist im Download enthalten?">What comes with the download?</summary>
           <p data-de="Die Mac-App enthält den Beispielhaushalt, lokalen Dateiimport und den MCP-Begleiter. Eine Bankanbindung oder ein gemeinsamer Arbeitsbereich erfordert eine separate Einrichtung. Im gemeinsamen Arbeitsbereich gelten die Freigaben des jeweiligen Zugriffsprofils.">The Mac app includes the sample household, local file import and the MCP companion. A bank connection or shared workspace requires separate setup. In shared workspaces, access follows the permissions of each connection profile.</p></details>
@@ -275,15 +275,15 @@
             <li data-de="Öffne Cumulus. Starte mit dem Beispielhaushalt oder importiere deine eigenen Daten.">Open Cumulus. Start with the sample household or import your own data.</li>
           </ol>
           <p data-de="Update von Kontur? Öffne nach der Installation Cumulus. Wenn du einen MCP-Pfad von Hand eingerichtet hast, ändere darin Kontur.app zu Cumulus.app. Der Programmname am Ende des Pfads bleibt Kontur.">Upgrading from Kontur? Open Cumulus after installing. If you set up an MCP path manually, change Kontur.app to Cumulus.app. Keep the executable name at the end of the path as Kontur.</p>
-          <p data-de="Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.6.0 (SHA-256)">The app is Developer ID signed and notarized by Apple. ZIP checksum for version 0.6.0 (SHA-256)</p>
-          <div class="command"><code id="checksum">5c35fb24e9bb03247579e24979276199e485863aede97237c3d634a1590e7508</code><button type="button" data-copy="checksum" aria-label="Copy checksum" data-label-de="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p data-de="Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.6.1 (SHA-256)">The app is Developer ID signed and notarized by Apple. ZIP checksum for version 0.6.1 (SHA-256)</p>
+          <div class="command"><code id="checksum">d404114b5775eecf11d814b4144a3e190d3d6f13d43d8e6fca6ed729e888750a</code><button type="button" data-copy="checksum" aria-label="Copy checksum" data-label-de="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
         </details>
       </div>
     </section>
     <section class="end" aria-labelledby="end-title">
       <img src="assets/kontur.png?v=060-cover" width="98" height="98" alt="" loading="lazy">
       <h2 id="end-title" data-de="Cumulus für Mac">Cumulus for Mac</h2>
-      <p data-de="Version 0.6.0 · Apple Silicon · macOS 14 oder neuer">Version 0.6.0 · Apple silicon · macOS 14 or later</p>
+      <p data-de="Version 0.6.1 · Apple Silicon · macOS 14 oder neuer">Version 0.6.1 · Apple silicon · macOS 14 or later</p>
       <a class="button primary" href="https://github.com/bennetkoch/cumulus/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#mac"/></svg><span data-de="Für Mac laden">Download for Mac</span></a>
     </section>
   </main>
@@ -301,7 +301,7 @@
     <button class="round close" type="button" aria-label="Close" data-label-de="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
     <img src="assets/kontur.png?v=060-cover" alt="" width="76" height="76">
     <h2 id="install-title" data-de="Cumulus installieren">Install Cumulus</h2>
-    <p data-de="0.6.0 · 7,5 MB · Apple Silicon · ab macOS 14">0.6.0 · 7.5 MB · Apple silicon · macOS 14+</p>
+    <p data-de="0.6.1 · 7,6 MB · Apple Silicon · ab macOS 14">0.6.1 · 7.6 MB · Apple silicon · macOS 14+</p>
     <ol id="install-steps"></ol>
     <div class="download-actions">
       <a class="button primary" id="retry" href="https://github.com/bennetkoch/cumulus/releases/latest/download/Cumulus-Mac.zip" data-de="Erneut laden">Download again</a>

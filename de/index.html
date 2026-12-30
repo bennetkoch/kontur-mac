@@ -31,7 +31,7 @@
   <link rel="preload" href="../assets/horizon.webp" as="image">
   <link rel="stylesheet" href="../style.css?v=060-native">
   <script src="../scenarios.js" defer></script>
-  <script src="../site.js?v=060-native" defer></script>
+  <script src="../site.js?v=061-devices" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -157,7 +157,7 @@
           <p data-feature="plan" hidden><span>Limits</span> <span>Lege dein Ziel und Tempo fest. Lass wichtige Kategorien außen vor und prüfe, wie oft dein Plan in den letzten drei Monaten aufgegangen wäre.</span></p>
           <p data-feature="scenario" hidden><span>Was wäre, wenn?</span> <span>Vier Bestellungen im Monat bleiben. Bei 6 € pro selbst gekochtem Essen hätte der Beispielhaushalt im Schnitt 106,98 € im Monat gespart.</span></p>
           <p data-feature="agent" hidden><span>Agenten</span> <span>Wähle eine Frage und prüfe den vollständigen Text. Du entscheidest, ob du ihn in einen KI-Chat kopierst.</span></p>
-          <p data-feature="sync" hidden><span>Sync</span> <span>Verbinde deinen eigenen Server und teste ihn vor der Anmeldung. Die App verschlüsselt deinen Plan und deine Buchungen auf dem Gerät.</span></p>
+          <p data-feature="sync" hidden><span>Sync</span> <span>Öffne die Einrichtungsdatei vom Mac. Prüfe die Adresse deines Servers und melde dich an. Der Schlüssel für deine Buchungen bleibt getrennt.</span></p>
         </div>
         <div class="journal-links">
           <a href="https://github.com/bennetkoch/cumulus/blob/main/docs/development.md#iphone"><span>iPhone-App in Xcode bauen</span> <svg class="i" aria-hidden="true"><use href="#up"/></svg></a>
@@ -224,10 +224,10 @@
       <div class="story">
         <div class="eyeline"><img src="../assets/dock-spending.svg" alt="" width="24" height="24"><span>Eigene Daten</span></div>
         <h2 id="data-title">Deine Daten bleiben nutzbar. Auch ohne Cumulus.</h2>
-        <p>Sichere deinen persönlichen Bereich als verschlüsselte Datei. Exportiere Buchungen als JSON oder CSV. Der Offline-Leser öffnet das Journal-JSON aus der Mac-App.</p>
+        <p>Sichere alles verschlüsselt. Oder prüfe ein einzelnes Konto im Offline-Leser. Das Journal aus der Mac- oder iPhone-App enthält weder Konto- noch Händlernamen.</p>
         <div class="journal-links">
-          <a id="offline" href="../journal/Cumulus-Reader.html?v=060-cover" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span>Offline-Leser laden</span></a>
-          <a id="journal-demo" href="../journal/Cumulus-Reader.html?lang=de&amp;v=060-cover">Beispiel ansehen</a>
+          <a id="offline" href="../journal/Cumulus-Reader.html?v=061-journal" download="Cumulus-Reader.html"><svg class="i" aria-hidden="true"><use href="#download"/></svg><span>Offline-Leser laden</span></a>
+          <a id="journal-demo" href="../journal/Cumulus-Reader.html?lang=de&amp;v=061-journal">Beispiel ansehen</a>
           <a href="../journal/schema.json">JSON-Schema</a>
           <a href="privacy/">Datenschutz</a>
         </div>
@@ -255,14 +255,14 @@
         <details><summary>Wie kommen meine Daten in Cumulus?</summary>
           <p>Öffne „Daten“ in der Mac-App. Unterstützt werden CSV, TSV, camt.053 und bestimmte JSON-Exporte. Ein Beispielexport zeigt das erwartete Format. Hebe deine Originaldateien separat auf.</p></details>
         <details id="file-review"><summary>Kann ich Daten aus Finanze und Open Banking Rails nutzen?</summary>
-          <p>Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Exportiere anschließend eine CSV für Cumulus auf dem Mac. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.</p>
+          <p>Der heruntergeladene Leser prüft unterstützte JSON-Antworten lokal. Du entscheidest, welche Zeilen zählen. Speichere die CSV für den Import auf Mac oder iPhone. Die Beispiele nutzen fiktive Daten und stellen keine Live-Verbindung her.</p>
           <div class="journal-links">
-            <a id="show-finanze" href="../journal/Cumulus-Reader.html?lang=de&amp;v=060-cover#finanze">Finanze testen</a>
-            <a id="show-rails" href="../journal/Cumulus-Reader.html?lang=de&amp;v=060-cover#rails">Open Banking Rails testen</a>
+            <a id="show-finanze" href="../journal/Cumulus-Reader.html?lang=de&amp;v=061-journal#finanze">Finanze testen</a>
+            <a id="show-rails" href="../journal/Cumulus-Reader.html?lang=de&amp;v=061-journal#rails">Open Banking Rails testen</a>
           </div>
         </details>
         <details id="portable"><summary>Wie behalte ich eine unabhängige Kopie?</summary>
-          <p>Öffne in der Mac-App „Daten“ und exportiere deine Buchungen als JSON. Lokale Konten erhalten neutrale Namen, Händler sind optional. Öffne die heruntergeladene HTML-Datei, dann das JSON. Die Dateien sind unverschlüsselt. Bewahre die Originalauszüge auf. Die Summen enthalten keine Kontodaten, können aber einzelne Beträge verraten.</p>
+          <p>Wähle im persönlichen Bereich „Export und Sicherung“ auf dem iPhone oder „Geräte und Sync → Daten“ auf dem Mac. Wähle „Journal“ und ein Konto. Öffne die heruntergeladene HTML-Datei am Computer und lade das Journal. Die JSON-Datei ist unverschlüsselt. Beträge und Daten können einzelne Zahlungen erkennbar machen.</p>
           <p><a href="https://github.com/bennetkoch/cumulus/tree/main/journal">Quelltext und Dateiformat ansehen</a></p></details>
         <details><summary>Was ist im Download enthalten?</summary>
           <p>Die Mac-App enthält den Beispielhaushalt, lokalen Dateiimport und den MCP-Begleiter. Eine Bankanbindung oder ein gemeinsamer Arbeitsbereich erfordert eine separate Einrichtung. Im gemeinsamen Arbeitsbereich gelten die Freigaben des jeweiligen Zugriffsprofils.</p></details>
@@ -275,15 +275,15 @@
             <li>Öffne Cumulus. Starte mit dem Beispielhaushalt oder importiere deine eigenen Daten.</li>
           </ol>
           <p>Update von Kontur? Öffne nach der Installation Cumulus. Wenn du einen MCP-Pfad von Hand eingerichtet hast, ändere darin Kontur.app zu Cumulus.app. Der Programmname am Ende des Pfads bleibt Kontur.</p>
-          <p>Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.6.0 (SHA-256)</p>
-          <div class="command"><code id="checksum">5c35fb24e9bb03247579e24979276199e485863aede97237c3d634a1590e7508</code><button type="button" data-copy="checksum" aria-label="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <p>Die App ist mit einer Developer ID signiert und von Apple notarisiert. Prüfsumme der ZIP für Version 0.6.1 (SHA-256)</p>
+          <div class="command"><code id="checksum">d404114b5775eecf11d814b4144a3e190d3d6f13d43d8e6fca6ed729e888750a</code><button type="button" data-copy="checksum" aria-label="Prüfsumme kopieren"><svg class="i" aria-hidden="true"><use href="#copy"/></svg></button></div>
         </details>
       </div>
     </section>
     <section class="end" aria-labelledby="end-title">
       <img src="../assets/kontur.png?v=060-cover" width="98" height="98" alt="" loading="lazy">
       <h2 id="end-title">Cumulus für Mac</h2>
-      <p>Version 0.6.0 · Apple Silicon · macOS 14 oder neuer</p>
+      <p>Version 0.6.1 · Apple Silicon · macOS 14 oder neuer</p>
       <a class="button primary" href="https://github.com/bennetkoch/cumulus/releases/latest/download/Cumulus-Mac.zip" data-download><svg class="i" aria-hidden="true"><use href="#mac"/></svg><span>Für Mac laden</span></a>
     </section>
   </main>
@@ -301,7 +301,7 @@
     <button class="round close" type="button" aria-label="Schließen" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
     <img src="../assets/kontur.png?v=060-cover" alt="" width="76" height="76">
     <h2 id="install-title">Cumulus installieren</h2>
-    <p>0.6.0 · 7,5 MB · Apple Silicon · ab macOS 14</p>
+    <p>0.6.1 · 7,6 MB · Apple Silicon · ab macOS 14</p>
     <ol id="install-steps"></ol>
     <div class="download-actions">
       <a class="button primary" id="retry" href="https://github.com/bennetkoch/cumulus/releases/latest/download/Cumulus-Mac.zip">Erneut laden</a>
