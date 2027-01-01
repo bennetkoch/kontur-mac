@@ -86,13 +86,21 @@ h1 span{display:block}
 h2{font-size:clamp(35px,3.4vw,50px);letter-spacing:-.052em;line-height:1.09}
 h3{font-size:20px;letter-spacing:-.037em;line-height:1.3;font-weight:580}
 .story p,.policies p,.questions p,.questions ol,dialog p,dialog ol,.end p{font-size:16px;letter-spacing:-.018em;color:var(--quiet);line-height:1.58;margin-top:16px}
-.controls{margin-top:33px}
-.controls label{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:510;gap:15px}
-.controls output{font-size:18px;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{display:block;width:100%;margin:4px 0 14px;accent-color:var(--blue);cursor:ew-resize;min-height:31px}
+.prompts{display:grid;gap:6px;margin-top:27px}
+.prompts button{display:grid;align-items:center;grid-template-columns:30px 1fr 18px;gap:13px;border-radius:20px;text-align:left;width:100%;padding:14px 15px;line-height:1.39;font-size:15px;letter-spacing:-.02em;font-weight:510;color:#34445e}
+.prompts button[aria-pressed=true]{background:#edf5ff;color:#113e93}
+.prompts button:hover{background:#f3f6fa;color:#142844}
+.prompts .stop-point{display:grid;place-items:center;align-self:start;font-size:11px;letter-spacing:0;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;width:29px;height:29px;border:1px solid #becfe6;border-radius:50%}
+.prompts button[aria-pressed=true] .stop-point{background:#2056da;border-color:#2056da;color:#fff}
+.prompts button[aria-pressed=false] .i{visibility:hidden}
+.board-tip{margin-top:19px;border-top:1px solid #13276321;padding:18px 0 0;font-size:15px;line-height:1.43}
+.board-tip span{font-size:13px;font-weight:600;color:#2d4161}
+.board-tip p{margin-top:7px}
+#example-download{margin-top:20px;font-size:14px;font-weight:560;text-decoration:underline;text-underline-offset:3px;color:#153b98;display:inline-block}
+#request pre{max-height:min(350px,50svh);overflow:auto;background:#ffffffa8;padding:14px;border-radius:12px}
 .result-card{position:relative;background:linear-gradient(0deg,#fff7 0%,#fff5 85% ),url("assets/horizon.webp") center/cover;border-radius:34px;box-shadow:inset 0 0 0 1px #10285c0c;padding:34px 40px;min-height:439px}
 .segmented{display:flex;width:fit-content;gap:3px;padding:3px;background:#0b254f16;border-radius:24px;font-size:13px;font-weight:520}
-.segmented button{padding:6px 14px;border-radius:22px}
+.segmented button{padding:7px 13px;border-radius:22px;min-height:36px}
 .segmented button[aria-pressed=true]{background:#fff;box-shadow:0 2px 5px #1225480e}
 .answer-label{margin-top:25px;font-size:15px;font-weight:500;color:#34445e}
 #saving{display:block;font-size:clamp(48px,4.9vw,68px);letter-spacing:-.065em;font-weight:520;line-height:1.18}
@@ -105,7 +113,20 @@ meter::-webkit-meter-optimum-value{background:var(--blue);border-radius:10px}
 meter::-moz-meter-bar{background:var(--blue);border-radius:10px}
 .footnote{color:#394863;margin-top:25px;font-size:13px;line-height:1.5;letter-spacing:-.01em}
 code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.018em}
-#request pre{margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+#request pre,#agent-details pre{margin-top:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
+#agent-view h3{margin-top:24px}
+#agent-view dl{margin:11px 0 0}
+#agent-view dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #142e4c20;font-size:14px}
+#agent-view dd{margin:0;text-align:right;font-weight:580;font-variant-numeric:tabular-nums}
+#agent-view .footnote{margin-top:16px}
+#agent-details summary{padding:16px 0 4px;color:#194799;font-size:14px;font-weight:560;width:fit-content}
+#agent-details pre{max-height:min(340px,45svh);overflow:auto;background:#ffffffa8;padding:14px;margin-top:6px;border-radius:12px}
+.response-tools{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:10px;font-size:12px}
+.response-tools button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;background:white;border-radius:17px;color:#194799;font-weight:580}
+.response-tools .i{width:15px;height:15px}
+.source-picker{margin-top:24px;background:#edf2fa}
+.source-picker+p,.source-picker~p[id]{font-size:15px}
+.story .agent-notice{margin-top:12px;font-size:13px}
 .story,.tool-list,.questions>div,.result-card{min-width:0}
 .tool-list ul{padding:0;margin-top:22px;list-style:none}
 .tool-list li{display:flex;gap:15px;align-items:center;justify-content:space-between;font-size:14px;padding:13px 0;color:var(--quiet);border-top:1px solid var(--edge)}
@@ -238,12 +259,13 @@ dialog .close .i{width:21px;height:21px}
  .result-card{border-radius:23px;padding:23px 22px;min-height:408px}
  h2{font-size:36px;max-width:415px}
  h3{font-size:19px}
- .controls{margin-top:25px}
- .controls label{font-size:14px}
+ .prompts{margin-top:17px}
+ .prompts button{font-size:14px;padding:12px 10px;gap:10px}
  .bars>div{gap:10px}
  .tool-list li{font-size:13px;gap:13px}
  .tool-list code{font-size:12px}
- #request pre{font-size:12px}
+ #request pre,#agent-details pre{font-size:12px}
+ .segmented button{min-height:40px;padding-inline:11px}
  .questions summary{font-size:17px}
  .end{padding-block:65px}
  .end h2{margin-inline:auto}
@@ -256,6 +278,10 @@ dialog .close .i{width:21px;height:21px}
  .download-actions .button{font-size:13px;padding:0 13px}
 }
 @media(max-width:405px){
+ .segmented{max-width:100%;font-size:12px;gap:1px}
+ .segmented button{padding-inline:7px}
+ #agent-view dl div{font-size:13px;gap:6px}
+ .response-tools{font-size:11px}
  .small-pill{font-size:0;width:35px;height:35px;gap:0}
  .small-pill .i{width:19px;height:19px}
  .ctas .button{font-size:13px;padding-inline:14px;gap:6px}
@@ -288,7 +314,7 @@ dialog .close .i{width:21px;height:21px}
 .journal-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px 19px;margin-top:20px;font-size:14px;letter-spacing:-.018em;font-weight:560;color:#184ac1}
 .journal-links a{display:inline-flex;align-items:center;gap:7px;min-height:38px}
 .journal-links a:hover,#portable a:hover{text-decoration:underline;text-underline-offset:3px}
-.journal-links #offline{padding:0 15px;border-radius:22px;background:#edf4ff}
+.journal-links #offline,.journal-links #open-sample{padding:0 15px;border-radius:22px;background:#edf4ff}
 .journal-links .i{width:17px;height:17px}
 #portable a{color:#184ac1;font-weight:550}
 

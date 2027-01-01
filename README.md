@@ -6,7 +6,7 @@
 
 **[Download for Mac ↓](https://github.com/bennetkoch/kontur-mac/releases/latest/download/Cumulus-Mac.zip)**   ·   [Interactive demo](https://bennetkoch.github.io/kontur-mac/#demo)   ·   [Agent API](https://bennetkoch.github.io/kontur-mac/#api)   ·   [Deutsch](README.de.md)
 
-**Where could you save €150 a month without giving up travel?** Cumulus brings your own bank data to your AI agent through a local API. Ask an agent how your spending changed or what it would take to save more. Cumulus runs the calculations on your Mac through eight read-only tools for the Model Context Protocol (MCP).
+**You ordered less takeout. Did you actually spend less?** Let an agent compare the categories you choose, suggest a limit and save a dashboard with your permission. Cumulus measures progress against your entries. Check the results here or ask the same question in chat next month.
 
 > What would I save if I ordered in four times a month and spent €6 on each meal I cooked instead?
 
@@ -22,21 +22,23 @@ With the sample household, the last three months work out to **€106.98 less pe
 
 Upgrading from Kontur? Open Cumulus after installing. In any manually configured MCP path, change only the app folder to `Cumulus.app`. The executable remains `Kontur`. Existing journal files still use `kontur.journal.v1`.
 
-**0.6.1** · 7.6 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
+**0.7.0** · 11.0 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
 
 [Release notes and SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installation help](https://bennetkoch.github.io/kontur-mac/#installation)
 
 ## Connect an agent
 
-Open **Agents** in Cumulus and choose **Connect agent** for your client’s settings. For Codex with Cumulus installed in `/Applications`, run
+Try **Agents → Preview a sample reply**. No AI account required. You can also [open the sample app in your browser](https://cumulus.bennetk.com/sample/?lang=en).
+
+In your personal workspace, **Devices and sync → Agents** offers a local plugin and instructions for compatible MCP clients. For Codex with Cumulus installed in `/Applications`, run
 
 ```sh
-codex mcp add kontur -- /Applications/Cumulus.app/Contents/MacOS/Kontur --companion
+codex mcp add cumulus-workspace -- /Applications/Cumulus.app/Contents/MacOS/Kontur --personal
 ```
 
-For your imported data, choose which of eight read-only tools the local companion may use. The approval starts with three tools and five minutes selected. You can allow 15 minutes instead, review recent calls or stop access early. The agent can compare spending, test a plan and propose changes for review. It cannot make payments. Your AI client may forward approved results to its model provider. [Read about permissions.](https://bennetkoch.github.io/kontur-mac/#control)
+Access starts locked. Choose the summaries you want to share and a time limit. Grant dashboard reading and saving separately. An agent cannot edit financial records or send money. Existing file connections using `--companion` stay read-only.
 
-The app includes local imports and the MCP companion. Bank connections and shared workspaces require separate setup. Keep your original files and avoid sharing personal financial data on GitHub.
+Back up your workspace and update every device to 0.7.0 or later before saving the first dashboard. Older versions can’t read the new format. [See the guide and permissions](https://github.com/bennetkoch/cumulus/blob/main/docs/agent-boards.md)
 
 ## Take your data with you
 

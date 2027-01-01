@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
   <title>Privacy · Cumulus</title>
-  <meta name="description" content="What the free apps, the website and your chosen providers can see. Updated 29 December 2026.">
+  <meta name="description" content="What the free apps, the website and your chosen providers can see. Updated 1 January 2027.">
   <link rel="canonical" href="https://cumulus.bennetk.com/privacy/">
   <link rel="alternate" hreflang="en" href="https://cumulus.bennetk.com/privacy/">
   <link rel="alternate" hreflang="de" href="https://cumulus.bennetk.com/de/privacy/">
@@ -25,23 +25,25 @@
   </header>
   <main class="wrap" id="content">
     <h1>Your data in Cumulus</h1>
-    <p class="lead">What the free apps, the website and your chosen providers can see. Updated 29 December 2026.</p>
+    <p class="lead">What the free apps, the website and your chosen providers can see. Updated 1 January 2027.</p>
     <section aria-labelledby="part-1"><h2 id="part-1">Who is responsible?</h2>
     <p>For this website and support, the controller is Bennet Luis Koch, Kunstwerkerstraße 143, 45136 Essen, Germany. Contact <a href="mailto:cumulus@bennetk.com">cumulus@bennetk.com</a> about privacy or your rights. <a href="../imprint/">Legal notice</a>.</p>
     <p>The publicly distributed apps work offline. You choose whether to connect a server, an assistant or another service. Operators of self-hosted installations are responsible for their own practices. This notice does not cover independent forks or other operators’ services.</p>
     </section>
     <section aria-labelledby="part-2"><h2 id="part-2">On your device</h2>
-    <p>In your personal workspace the app stores entries, categories, account labels, plans and settings so you can track spending and run calculations. Your personal document is encrypted on the device. A device key is held in the system Keychain. The system handles Face ID or passcode authentication. Cumulus does not receive your face scan.</p>
+    <p>In your personal workspace the app stores entries, categories, account labels, goals, dashboard text, the previous dashboard version and settings to show progress. Your personal document is encrypted on the device. A device key is held in the system Keychain. The system handles Face ID or passcode authentication. Cumulus does not receive your face scan.</p>
     <p>Local calculations don’t require sending a statement to us. The standalone reader processes files locally. CSV and JSON exports, clipboard contents, originals and screenshots can contain readable financial information. Protect them separately. An unlocked or compromised device can expose data.</p>
     <p>We do not sell financial data, use it for advertising or train models on it. The apps contain no advertising or cross-app tracking SDK. There is no automated credit decision.</p>
     </section>
     <section aria-labelledby="part-3"><h2 id="part-3">Optional sync</h2>
     <p>When you test a server, it receives the connection request and network metadata. Email sign-in sends your address to the chosen server and a temporary code through its email provider. The server handles your account ID, session, IP address, times, revision history metadata and encrypted document size.</p>
-    <p>The standard clients encrypt your personal entries and plan before upload. They do not send the recovery key to the sync server. Keep the key separate. Hosting operators can restrict or remove access, and their logs and backups have their own retention periods. Review your host’s terms before using it.</p>
+    <p>The standard clients encrypt your personal entries, goals and dashboards before upload. They do not send the recovery key to the sync server. Keep the key separate. Hosting operators can restrict or remove access, and their logs and backups have their own retention periods. Review your host’s terms before using it.</p>
     <p>Cumulus Cloud is closed to registration and purchases. No managed service is offered under this notice. We will identify the hosting, billing, retention and transfer arrangements before opening it. An independent bank connection or paired report can involve a separate server that can read financial records. Verify its operator and permissions first.</p>
     </section>
     <section aria-labelledby="part-4"><h2 id="part-4">Agents and outside services</h2>
-    <p>The Mac API exposes selected calculations to a local MCP client for a limited time. An amount or a small group can still be identifying. On iPhone you can preview text and copy it. Your client, clipboard service or AI provider may transfer and retain the result under its own terms. Revocation stops future access. It cannot recall a conversation.</p>
+    <p>On Mac and iPhone you can review a message, share it with a chat provider and bring a reply back to Cumulus. Check the message first. Amounts, groups of expenses and your own notes may identify you. Clipboard syncing can copy text to other devices.</p>
+    <p>On Mac you can grant an MCP client access for five or fifteen minutes. Depending on your choices it can read summaries, income, saved text, targets and monthly results. Separately enabling writes lets it save and replace dashboards. Saved changes follow your sync settings. It cannot change transactions or initiate payments through these tools.</p>
+    <p>If you start the optional ChatGPT tunnel on your Mac, the helper connects to OpenAI using the runtime key you provide. OpenAI receives connection metadata, requests and replies. The app does not save that key in its settings. Use a private tunnel only. For personal data, approve each call locally. A local agent client can also pass results to its own provider. Providers may process and retain shared data under their own terms. Revocation stops future access and cannot recall existing conversations.</p>
     </section>
     <section aria-labelledby="part-5"><h2 id="part-5">Website, downloads and support</h2>
     <p>GitHub Pages serves these pages. GitHub also hosts releases and may log your IP address, access time, requested file and browser information for delivery and security. The DNS provider is Cloudflare. The site uses local fonts and no advertising or analytics trackers. The sample calculator runs in your browser. Switching languages temporarily stores the selected example in this tab, reads it once within 30 seconds and discards it on load or when you close the tab.</p>

@@ -1,6 +1,6 @@
 # Take your journal with you
 
-[Open the fictional example](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html) · [Deutsches Beispiel](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de) · [Get the offline reader](https://bennetkoch.github.io/kontur-mac/#control)
+[Open the fictional example](https://cumulus.bennetk.com/journal/Cumulus-Reader.html) · [Deutsches Beispiel](https://cumulus.bennetk.com/journal/Cumulus-Reader.html?lang=de) · [Get the offline reader](https://cumulus.bennetk.com/#control)
 
 The browser reader, JavaScript module and command-line tool work on a file you choose. They need no Cumulus app, bank connection, model provider or service. The hosted demos use only fictional data.
 
@@ -12,7 +12,7 @@ These files are plaintext. Use a private folder and check which folders sync to 
 
 ## Review saved responses from other tools
 
-[Try Finanze](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html#finanze) · [Try Open Banking Rails](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html#rails)
+[Try Finanze](https://cumulus.bennetk.com/journal/Cumulus-Reader.html#finanze) · [Try Open Banking Rails](https://cumulus.bennetk.com/journal/Cumulus-Reader.html#rails)
 
 The two examples use invented data. The file adapters are experimental and were tested against the referenced public formats with synthetic fixtures, without connecting a live installation. They operate on a copy. They cannot contact either service, log in, request a sync or make changes to the source. Never load a backup, a connection bundle or a file containing credentials.
 
@@ -41,7 +41,7 @@ The original files remain the record of what the providers returned. There is no
 
 ### Auf Deutsch
 
-[Finanze testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://bennetkoch.github.io/kontur-mac/journal/Cumulus-Reader.html?lang=de#rails)
+[Finanze testen](https://cumulus.bennetk.com/journal/Cumulus-Reader.html?lang=de#finanze) · [Open Banking Rails testen](https://cumulus.bennetk.com/journal/Cumulus-Reader.html?lang=de#rails)
 
 Die Beispiele sind frei erfunden. Ordne etwa eine Belastung als Kauf ein und wähle eine Kategorie. **Summen prüfen** zeigt die Auswirkung. Der heruntergeladene Leser verarbeitet auch bereits gespeicherte JSON-Antworten der oben genannten Formate. Er verbindet sich mit keinem Anbieter. Wähle alle Seiten derselben Abfrage. Prüfe Buchungsstatus, Datum und Betrag anhand der Quelle. **CSV für Cumulus sichern** erstellt pro Gruppe eine Datei mit neutralen Namen für den lokalen Import auf Mac oder iPhone. Speichere die unverschlüsselten Dateien in einem privaten Ordner.
 

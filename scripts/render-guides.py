@@ -38,6 +38,7 @@ def make(name, language):
     links = dict(URLS, **{p: "../" + p + "/" for p in TEXT})
     links["setup"] = "../setup/"
     links["install"] = "../#installation"
+    links["boards"] = REPO + "/blob/main/docs/agent-boards" + (".de" if i else "") + ".md"
 
     def body(pair):
         value = escape(pair[i])

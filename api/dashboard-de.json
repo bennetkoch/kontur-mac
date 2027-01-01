@@ -1,0 +1,39 @@
+{
+  "id": "weekly-review",
+  "if_revision": "new",
+  "currency": "EUR",
+  "title": "Mehr Spielraum im Monat",
+  "blocks": [
+    {
+      "kind": "note",
+      "text": "Betrachte Lieferdienste und Lebensmittel zusammen. Weniger Bestellungen helfen nur, wenn du insgesamt weniger ausgibst."
+    },
+    {
+      "kind": "budget",
+      "category": "takeaway",
+      "amount_minor": 15000,
+      "start_month": "2026-09"
+    },
+    {
+      "kind": "trend",
+      "measure": "spending",
+      "category": "groceries"
+    },
+    {
+      "kind": "metric",
+      "measure": "margin"
+    },
+    {
+      "kind": "action",
+      "text": "Koche diese Woche an einem weiteren Abend selbst. Sport und Reisen bleiben wie gewohnt."
+    },
+    {
+      "kind": "savings",
+      "amount_minor": 75000,
+      "start_month": "2026-09"
+    },
+    {
+      "kind": "breakdown"
+    }
+  ]
+}

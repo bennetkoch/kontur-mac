@@ -5,7 +5,7 @@
   const all = (q, root = document) => [...root.querySelectorAll(q)];
   const root = document.documentElement;
   const query = new URL(location.href);
-  const switchKey = 'cumulus.landing.language-switch.v1';
+  const switchKey = 'cumulus.landing.language-switch.v2';
   // Keep the selected example across the two indexable language routes.
   // No personal data enters this demo. The next page consumes this state once.
   let sample = null;
@@ -36,8 +36,10 @@
       try {
         sessionStorage.setItem(switchKey, JSON.stringify({
           to: link.dataset.lang, created: Date.now(), current, phone,
-          cap: orders.valueAsNumber, cost: cost.valueAsNumber,
-          request: !one('#request').hidden
+          step,
+          view: one('[data-demo][aria-pressed=true]').dataset.demo,
+          details: one('#agent-details').open,
+          source: one('[data-source][aria-pressed=true]').dataset.source
         }));
       } catch {}
     });
@@ -70,11 +72,11 @@
   const gallery = one('#screen'), preview = one('#preview'), viewer = one('#viewer');
   const magnify = one('#magnify'), large = one('#large'), scroller = one('.full-image');
   const views = {
-    plan: ['The sample plan finds €162 in potential monthly savings without cutting sports or travel.', 'Der Beispielplan zeigt 162 € Sparpotenzial im Monat. Sport und Reisen bleiben unangetastet.'],
+    plan: ['Income, spending and the latest agent analysis from the sample workspace.', 'Einnahmen, Ausgaben und die letzte Agentenanalyse des Beispielbereichs.'],
     agents: ['Review the question and the tools available to your AI agent before sharing a summary.', 'Prüfe die Frage und die Werkzeuge deines KI-Agenten, bevor du eine Zusammenfassung freigibst.'],
     spending: ['Compare six months of sample spending and see which categories changed most.', 'Vergleiche sechs Monate mit Beispieldaten und erkenne die größten Veränderungen.'],
-    scenarios: ['Four orders a month and €6 per home-cooked meal would save this household an average of €106.98 a month.', 'Vier Bestellungen pro Monat und 6 € pro selbst gekochter Mahlzeit würden dem Beispielhaushalt im Schnitt 106,98 € pro Monat sparen.'],
-    month: ['At the simulated month-end, the household spent €110.10 less than the reference amount.', 'Am simulierten Monatsende hat der Beispielhaushalt 110,10 € weniger ausgegeben als im Vergleichszeitraum.']
+    scenarios: ['An agent dashboard with delivery spending and a monthly cap of €150.', 'Ein Agenten-Dashboard mit Lieferausgaben und einem Monatslimit von 150 €.'],
+    month: ['Monthly spending and goal progress calculated from the sample records.', 'Monatsausgaben und Zielerreichung aus den Beispielbuchungen.']
   };
   let current = Number.isInteger(sample?.current) && sample.current >= 0 && sample.current < tabs.length ? sample.current : 0;
   function zoom(on) {
@@ -93,15 +95,15 @@
     gallery.setAttribute('aria-labelledby', tab.id);
     preview.alt = description;
     preview.height = view === 'month' ? 1580 : 1860;
-    preview.srcset = image + '-phone.webp?v=060-cover 810w, ' + image + '-small.webp?v=060-cover 1440w, ' + image + '.webp?v=060-cover 2340w';
-    preview.src = image + '-small.webp?v=060-cover';
+    preview.srcset = image + '-phone.webp?v=070-boards 810w, ' + image + '-small.webp?v=070-boards 1440w, ' + image + '.webp?v=070-boards 2340w';
+    preview.src = image + '-small.webp?v=070-boards';
     one('#caption-title').textContent = name + t(' · Sample data', ' · Beispieldaten');
     one('#view-name').textContent = name;
     one('#explain').textContent = description;
     if (viewer.open) {
       zoom(false);
       large.alt = description;
-      large.src = image + '.webp?v=060-cover';
+      large.src = image + '.webp?v=070-boards';
     } else if (focus) tab.focus({preventScroll: true});
   }
   tabs.forEach((tab, index) => tab.addEventListener('click', () => display(index)));
@@ -129,29 +131,85 @@
   magnify.addEventListener('click', () => zoom(magnify.getAttribute('aria-pressed') !== 'true'));
   viewer.addEventListener('close', () => zoom(false));
 
-  const orders = one('#orders'), cost = one('#cost');
-  function compute() {
-    const cap = Number(orders.value), meal = Number(cost.value);
-    const [avg, ...months] = KONTUR_SAMPLE[cap * 13 + meal];
-    const money = amount => (amount/100).toLocaleString(t('en-GB', 'de-DE'), {style:'currency', currency:'EUR'});
-    one('#limit').textContent = String(cap);
-    one('#price').textContent = t('€' + meal, meal + ' €');
-    cost.setAttribute('aria-valuetext', one('#price').textContent);
-    one('#saving').textContent = money(avg);
-    all('.bars meter').forEach((bar, index) => {
-      bar.value = months[index];
-      bar.nextElementSibling.textContent = money(months[index]);
-      bar.setAttribute('aria-valuetext', money(months[index]));
+  const prompts = all('[data-step-board]');
+  const replies = cumulusBoardDemo(lang);
+  let step = 0;
+  function showStep(index) {
+    step = index;
+    prompts.forEach((button, n) => button.setAttribute('aria-pressed', String(n === step)));
+    const { request, reply } = replies[step];
+    const draft = replies[1].request.params.arguments;
+    const goal = replies[2].reply.dashboard.blocks[0];
+    const rows = goal.observations.slice(-3);
+    const october = rows[1];
+    const money = n => (n / 100).toLocaleString(t('en-GB', 'de-DE'), { style: 'currency', currency: 'EUR' });
+    const newBoard = step === 1;
+    const checking = step === 2;
+    const amount = newBoard ? goal.amount_minor : checking ? -october.headroom_minor : reply.monthly_effect_minor;
+    const topic = newBoard ? t('Monthly delivery limit', 'Monatslimit für Lieferdienste') :
+      checking ? t('Over the limit in October', 'Im Oktober über dem Limit') :
+      t('Potential savings per month', 'Mögliche Ersparnis pro Monat');
+    one('.answer-label').textContent = topic;
+    one('#saving').textContent = money(amount);
+    one('#saving').setAttribute('aria-label', topic + ', ' + money(amount));
+    one('#sample-bars').hidden = newBoard;
+    one('.board-tip').hidden = !newBoard;
+    one('#next-action').textContent = draft.blocks[4].text;
+    one('#example-download').hidden = !newBoard;
+    one('#demo-explanation').textContent = newBoard ? draft.blocks[0].text : checking ?
+      t('The bars show actual delivery spending. September and October were over budget. November is provisional because one entry is still open.',
+        'Die Balken zeigen die Lieferausgaben. September und Oktober lagen über dem Limit. Wegen eines offenen Postens ist November noch vorläufig.') :
+      t('With €6 per home-cooked dinner, this household could save €106.98 a month on average. This is a simulation.',
+        'Bei 6 € je selbst gekochtem Essen würde der Haushalt im Schnitt 106,98 € im Monat sparen. Das ist eine Simulation.');
+    const values = newBoard ? [
+      [t('Dashboard', 'Dashboard'), draft.title],
+      [t('Blocks', 'Bausteine'), String(draft.blocks.length)],
+      [t('Saved in', 'Gespeichert in'), t('Sample session', 'Beispielsitzung')]
+    ] : checking ? [
+      [t('October spending', 'Ausgaben im Oktober'), money(october.actual_minor)],
+      [t('Monthly limit', 'Monatslimit'), money(goal.amount_minor)],
+      [t('Over limit', 'Über dem Limit'), money(-october.headroom_minor)]
+    ] : [
+      [t('Monthly savings', 'Monatliche Ersparnis'), money(reply.monthly_effect_minor)],
+      [t('Monthly goal', 'Monatsziel'), money(reply.owner_constraints.target_minor)],
+      [t('Keep unchanged', 'Unverändert'), t('Sports, travel', 'Sport, Reisen')]
+    ];
+    all('#sample-fields div').forEach((el, n) => {
+      one('dt', el).textContent = values[n][0];
+      one('dd', el).textContent = values[n][1];
     });
-    const request = {method: 'tools/call', params: {name: 'simulate_habit', arguments: {category:'takeaway', monthly_cap:cap, replacement_minor:meal * 100}}};
+    one('#agent-response').textContent = JSON.stringify(reply, null, 2);
+    if (!newBoard) all('.bars meter').forEach((bar, n) => {
+      const current = checking ? rows[n].actual_minor : reply.simulation[n].effect_minor;
+      bar.value = current;
+      bar.nextElementSibling.textContent = money(current);
+      bar.setAttribute('aria-valuetext', money(current));
+    });
     one('#rpc').textContent = JSON.stringify(request, null, 2);
+    one('#request pre').scrollTop = 0;
+    one('#agent-details pre').scrollTop = 0;
   }
-  for (const input of [orders, cost]) input.addEventListener('input', compute);
-  for (const button of all('[data-demo]')) button.addEventListener('click', () => {
-    for (const item of all('[data-demo]')) {
+  prompts.forEach((button, index) => {
+    button.addEventListener('click', () => showStep(index));
+  });
+  function choose(button, group) {
+    for (const item of group) {
       item.setAttribute('aria-pressed', String(item === button));
-      document.getElementById(item.dataset.demo).hidden = item !== button;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
     }
+  }
+  const demoViews = all('[data-demo]');
+  for (const button of demoViews) button.addEventListener('click', () => choose(button, demoViews));
+  const sources = all('[data-source]');
+  const commands = {
+    demo: 'codex mcp add cumulus-sample -- /Applications/Cumulus.app/Contents/MacOS/Kontur --agent-demo',
+    file: 'codex mcp add cumulus-import -- /Applications/Cumulus.app/Contents/MacOS/Kontur --companion',
+    personal: 'codex mcp add cumulus -- /Applications/Cumulus.app/Contents/MacOS/Kontur --personal'
+  };
+  for (const button of sources) button.addEventListener('click', () => {
+    choose(button, sources);
+    one('#command').textContent = commands[button.dataset.source];
+    one('[data-copy=command] use').setAttribute('href', '#copy');
   });
   const tour = one('#phone-tour'), shot = one('#phone-shot');
   const notes = all('[data-feature]', tour), place = one('#phone-place');
@@ -162,7 +220,7 @@
     const note = notes[phone];
     const title = note.firstElementChild.textContent;
     const key = note.dataset.feature;
-    const src = base.href + 'assets/' + lang + '/iphone-' + key + '.webp' + (key === 'sync' ? '?v=061' : '');
+    const src = base.href + 'assets/' + lang + '/iphone-' + key + '.webp?v=070-boards';
     if (shot.src !== src) shot.src = src;
     shot.alt = title + t(' on iPhone, sample data.', ' auf dem iPhone, Beispieldaten.');
     place.firstElementChild.textContent = title;
@@ -219,11 +277,20 @@
       window.prompt(t('Copy this text', 'Text kopieren'), value);
     }
   });
-  if (sample && Number.isInteger(sample.cap) && Number.isInteger(sample.cost)) {
-    orders.value = String(sample.cap);
-    cost.value = String(sample.cost);
-    if (sample.request === true) one('[data-demo=request]').click();
+  if (sample && Number.isInteger(sample.step) && sample.step >= 0 && sample.step < prompts.length) {
+    step = sample.step;
+    demoViews.find(item => item.dataset.demo === sample.view)?.click();
+    one('#agent-details').open = sample.details === true;
+    sources.find(item => item.dataset.source === sample.source)?.click();
   }
   display(current);
-  compute();
+  showStep(step);
+  function showAgentView() {
+    if (location.hash !== '#agent-view') return;
+    one('[data-demo=agent-view]').click();
+    one('#demo').scrollIntoView({ behavior: 'instant' });
+    history.replaceState(null, '', '#demo');
+  }
+  window.addEventListener('hashchange', showAgentView);
+  showAgentView();
 })();

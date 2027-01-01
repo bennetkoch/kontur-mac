@@ -1,0 +1,6 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"kontur-example","version":"1.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"cashflow_summary","arguments":{}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"publish_dashboard","arguments":{"id":"weekly-review","if_revision":"new","currency":"EUR","title":"A little more room each month","blocks":[{"kind":"note","text":"Look at delivery costs alongside groceries. A lower delivery bill only helps if total spending goes down too."},{"kind":"budget","category":"takeaway","amount_minor":15000,"start_month":"2026-09"},{"kind":"trend","measure":"spending","category":"groceries"},{"kind":"metric","measure":"margin"},{"kind":"action","text":"Cook one more dinner at home this week. Keep sports and travel unchanged."},{"kind":"savings","amount_minor":75000,"start_month":"2026-09"},{"kind":"breakdown"}]}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"dashboard_progress","arguments":{"id":"weekly-review"}}}

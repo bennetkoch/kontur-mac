@@ -72,12 +72,16 @@
         "Einen KI-Agenten fragen"
       ],
       [
-        "On iPhone, check the preview before copying text to a chat. On Mac, choose the tools and duration under Agents. For a personal workspace, start the MCP process with {--personal}. For a local file session use {--companion}. The time limit ends new requests. Remove existing conversations with the relevant provider.",
-        "Prüfe auf dem iPhone die Vorschau, bevor du Text in einen Chat kopierst. Auf dem Mac legst du unter „Agenten“ Werkzeuge und Dauer fest. Nutze für deinen persönlichen Bereich {--personal}, für eine lokale Dateisitzung {--companion}. Nach Ablauf sind keine neuen Anfragen möglich. Alte Chats löschst du beim jeweiligen Anbieter."
+        "Choose Agents, review a summary and copy it to your trusted chat. Ask the agent to respond with a single JSON dashboard. Paste it back, review it and save. Open Boards → Progress to check the goal each month. Before saving, update every device to at least 0.7.0 and make a backup.",
+        "Öffne Agenten, prüfe die Zusammenfassung und kopiere sie in deinen Chat. Bitte um ein einzelnes Dashboard im JSON-Format. Füge es ein, prüfe es und speichere es. Unter Boards → Zielverlauf kannst du die Monate vergleichen. Aktualisiere vor dem Speichern alle Geräte auf mindestens 0.7.0 und erstelle eine Sicherung."
       ],
       [
-        "[MCP setup and examples](api)",
-        "[MCP einrichten und ausprobieren](api)"
+        "For local Mac clients try {--agent-demo} first. Use {--personal} with the personal workspace and allow reading dashboards before enabling writes. Local file sessions with {--companion} remain read-only. On compatible desktops choose the Cumulus Workspace plugin. You can also use a private OpenAI tunnel or review the summary and paste the reply.",
+        "Teste mit lokalen Mac-Clients zuerst {--agent-demo}. Verwende im persönlichen Bereich {--personal}. Gib das Lesen von Dashboards frei, bevor du Schreiben erlaubst. Lokale Dateisitzungen mit {--companion} bleiben lesend. Unterstützt dein Desktop-Client lokale Plugins, wähle Cumulus Workspace. Alternativ kannst du einen privaten OpenAI-Tunnel einrichten oder eine Zusammenfassung prüfen und die Antwort wieder einfügen."
+      ],
+      [
+        "[ChatGPT guide and examples](boards) · [MCP tools](api)",
+        "[ChatGPT-Anleitung und Beispiele](boards) · [MCP-Werkzeuge](api)"
       ]
     ],
     [
@@ -161,8 +165,8 @@
       "Deine Daten in Cumulus"
     ],
     [
-      "What the free apps, the website and your chosen providers can see. Updated 29 December 2026.",
-      "Welche Daten die kostenlosen Apps, die Website und deine Anbieter verarbeiten. Stand 29. Dezember 2026."
+      "What the free apps, the website and your chosen providers can see. Updated 1 January 2027.",
+      "Welche Daten die kostenlosen Apps, die Website und deine Anbieter verarbeiten. Stand 1. Januar 2027."
     ],
     [
       [
@@ -184,8 +188,8 @@
         "Auf deinem Gerät"
       ],
       [
-        "In your personal workspace the app stores entries, categories, account labels, plans and settings so you can track spending and run calculations. Your personal document is encrypted on the device. A device key is held in the system Keychain. The system handles Face ID or passcode authentication. Cumulus does not receive your face scan.",
-        "Im persönlichen Bereich verarbeitet die App Buchungen, Kategorien, Kontobezeichnungen, Pläne und Einstellungen für Übersicht und Berechnungen. Sie verschlüsselt dein persönliches Dokument auf dem Gerät. Der Geräteschlüssel liegt im Systemschlüsselbund. Face ID und Gerätecode prüft das Betriebssystem. Cumulus erhält keinen Gesichtsscan."
+        "In your personal workspace the app stores entries, categories, account labels, goals, dashboard text, the previous dashboard version and settings to show progress. Your personal document is encrypted on the device. A device key is held in the system Keychain. The system handles Face ID or passcode authentication. Cumulus does not receive your face scan.",
+        "Im persönlichen Bereich verarbeitet die App Buchungen, Kategorien, Kontobezeichnungen, Ziele, Dashboard-Texte, die jeweilige Vorversion und Einstellungen für Übersicht und Zielverlauf. Sie verschlüsselt dein persönliches Dokument auf dem Gerät. Der Geräteschlüssel liegt im Systemschlüsselbund. Face ID und Gerätecode prüft das Betriebssystem. Cumulus erhält keinen Gesichtsscan."
       ],
       [
         "Local calculations don’t require sending a statement to us. The standalone reader processes files locally. CSV and JSON exports, clipboard contents, originals and screenshots can contain readable financial information. Protect them separately. An unlocked or compromised device can expose data.",
@@ -206,8 +210,8 @@
         "Beim Verbindungstest erhält der Server die Anfrage und Netzwerkdaten. Bei der E-Mail-Anmeldung verarbeitet der gewählte Server deine Adresse. Sein E-Mail-Dienst übermittelt einen temporären Code. Der Server verarbeitet Konto-ID, Sitzung, IP-Adresse, Zeitpunkte, Versionsangaben und Größe des verschlüsselten Dokuments."
       ],
       [
-        "The standard clients encrypt your personal entries and plan before upload. They do not send the recovery key to the sync server. Keep the key separate. Hosting operators can restrict or remove access, and their logs and backups have their own retention periods. Review your host’s terms before using it.",
-        "Die regulären Apps verschlüsseln persönliche Buchungen und Pläne vor dem Upload. Sie senden den Wiederherstellungsschlüssel nicht an den Sync-Server. Bewahre ihn getrennt auf. Betreiber können den Zugriff einschränken oder beenden. Für Protokolle und Sicherungen gelten ihre Aufbewahrungsfristen. Prüfe die Bedingungen deines Anbieters."
+        "The standard clients encrypt your personal entries, goals and dashboards before upload. They do not send the recovery key to the sync server. Keep the key separate. Hosting operators can restrict or remove access, and their logs and backups have their own retention periods. Review your host’s terms before using it.",
+        "Die regulären Apps verschlüsseln persönliche Buchungen, Ziele und Dashboards vor dem Upload. Sie senden den Wiederherstellungsschlüssel nicht an den Sync-Server. Bewahre ihn getrennt auf. Betreiber können den Zugriff einschränken oder beenden. Für Protokolle und Sicherungen gelten ihre Aufbewahrungsfristen. Prüfe die Bedingungen deines Anbieters."
       ],
       [
         "Cumulus Cloud is closed to registration and purchases. No managed service is offered under this notice. We will identify the hosting, billing, retention and transfer arrangements before opening it. An independent bank connection or paired report can involve a separate server that can read financial records. Verify its operator and permissions first.",
@@ -220,8 +224,16 @@
         "Agenten und externe Dienste"
       ],
       [
-        "The Mac API exposes selected calculations to a local MCP client for a limited time. An amount or a small group can still be identifying. On iPhone you can preview text and copy it. Your client, clipboard service or AI provider may transfer and retain the result under its own terms. Revocation stops future access. It cannot recall a conversation.",
-        "Die Mac-API gibt ausgewählte Berechnungen zeitlich begrenzt an einen lokalen MCP-Client frei. Kleine Gruppen und einzelne Beträge können Rückschlüsse zulassen. Auf dem iPhone kannst du Texte vor dem Kopieren prüfen. Dein Client, Zwischenablagedienst oder KI-Anbieter kann die Ergebnisse gemäß eigenen Bedingungen übertragen und speichern. Ein Widerruf stoppt neue Zugriffe. Bestehende Chats bleiben davon unberührt."
+        "On Mac and iPhone you can review a message, share it with a chat provider and bring a reply back to Cumulus. Check the message first. Amounts, groups of expenses and your own notes may identify you. Clipboard syncing can copy text to other devices.",
+        "Auf Mac und iPhone kannst du eine Nachricht prüfen, in einem Chat teilen und die Antwort wieder in Cumulus öffnen. Prüfe den Inhalt vorab. Beträge, Ausgabengruppen und eigene Notizen können Rückschlüsse auf dich zulassen. Die Zwischenablage kann Texte auf weitere Geräte übertragen."
+      ],
+      [
+        "On Mac you can grant an MCP client access for five or fifteen minutes. Depending on your choices it can read summaries, income, saved text, targets and monthly results. Separately enabling writes lets it save and replace dashboards. Saved changes follow your sync settings. It cannot change transactions or initiate payments through these tools.",
+        "Am Mac kannst du einem MCP-Client für fünf oder fünfzehn Minuten Zugriff geben. Je nach Auswahl kann er Summen, Einnahmen, gespeicherte Texte, Ziele und Monatsergebnisse lesen. Mit einer separaten Schreibfreigabe kann er Dashboards speichern und ersetzen. Änderungen folgen deinen Sync-Einstellungen. Über diese Werkzeuge kann er weder Buchungen ändern noch Zahlungen auslösen."
+      ],
+      [
+        "If you start the optional ChatGPT tunnel on your Mac, the helper connects to OpenAI using the runtime key you provide. OpenAI receives connection metadata, requests and replies. The app does not save that key in its settings. Use a private tunnel only. For personal data, approve each call locally. A local agent client can also pass results to its own provider. Providers may process and retain shared data under their own terms. Revocation stops future access and cannot recall existing conversations.",
+        "Wenn du den freiwilligen ChatGPT-Tunnel am Mac startest, verbindet sich das Hilfsprogramm über deinen Laufzeitschlüssel mit OpenAI. OpenAI erhält Verbindungsdaten, Anfragen und Antworten. Die App speichert diesen Schlüssel nicht in ihren Einstellungen. Verwende nur einen privaten Tunnel. Bestätige für persönliche Daten jeden Aufruf am Mac. Auch ein lokaler Agent kann Ergebnisse an seinen Anbieter weitergeben. Anbieter verarbeiten und speichern geteilte Daten nach eigenen Bedingungen. Ein Widerruf stoppt neue Zugriffe. Bereits geführte Chats bleiben bestehen."
       ]
     ],
     [
