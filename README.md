@@ -8,9 +8,9 @@
 
 **You ordered less takeout. Did you actually spend less?** Let an agent compare the categories you choose, suggest a limit and save a dashboard with your permission. Cumulus measures progress against your entries. Check the results here or ask the same question in chat next month.
 
-> What would I save if I ordered in four times a month and spent €6 on each meal I cooked instead?
+> Set a €150 monthly limit for deliveries. How did I do in October?
 
-With the sample household, the last three months work out to **€106.98 less per month** on average. [Change the assumptions and inspect the API call.](https://bennetkoch.github.io/kontur-mac/#demo)
+In the example, October deliveries came to **€213.40**, or **€63.40 over the limit**. One November transaction is still pending. [Follow the three questions and inspect each API call.](https://bennetkoch.github.io/kontur-mac/#demo)
 
 [API examples and tool schemas](api/) · [Local journal reader](journal/)
 
@@ -51,3 +51,5 @@ Choose **Data → Export transactions → JSON** on your Mac. Local files use ne
 [Reader source and CLI](journal/) · [JSON Schema](journal/schema.json) · [Fictional export](journal/example.json) · [Monthly summary](journal/month.example.json)
 
 This repository keeps existing downloads and website links working. The [main project](https://github.com/bennetkoch/cumulus) includes the native Mac and iPhone apps, API, and encrypted sync schema. You can build the iPhone app in Xcode. Public App Store distribution and managed subscriptions are not yet available.
+
+[Apache-2.0](LICENSE) · [Notices](NOTICE) · [Fonts and other materials](THIRD_PARTY.md)
