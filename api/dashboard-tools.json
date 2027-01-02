@@ -2,7 +2,7 @@
   "serverInfo": {
     "name": "kontur",
     "title": "Cumulus",
-    "version": "0.7.0"
+    "version": "0.7.1"
   },
   "protocolVersion": "2025-11-25",
   "tools": [

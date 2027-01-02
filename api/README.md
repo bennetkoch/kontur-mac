@@ -2,7 +2,7 @@
 
 [Agent guide](https://github.com/bennetkoch/cumulus/blob/main/docs/agent-boards.md) · [All 11 tools](dashboard-tools.json) · [Original 8 tools](tools.json) · [Sample board](dashboard.json) · [Deutsch](https://github.com/bennetkoch/cumulus/blob/main/docs/agent-boards.de.md)
 
-The Mac app serves the Model Context Protocol over local stdio. Version 0.7.0 can store agent dashboards with a separate write grant. Start with a fictional household and an in-memory dashboard. Run from this directory after installing the Mac app.
+The Mac app serves the Model Context Protocol over local stdio. The personal server can store agent dashboards with a separate write grant. Use Mac 0.7.1 or later for current desktop clients. Start with a fictional household and an in-memory dashboard. Run from this directory after installing the Mac app.
 
 ```sh
 /Applications/Cumulus.app/Contents/MacOS/Kontur --agent-demo < boards.ndjson
@@ -27,6 +27,14 @@ To compare a trusted build from this revision with the published files, run the 
 ```sh
 node tests/integration/mcp.mjs /Applications/Cumulus.app/Contents/MacOS/Kontur
 ```
+
+With a compatible ChatGPT desktop app installed on macOS, you can also check the client handshake and dashboard writes offline. The optional [desktop check](https://github.com/bennetkoch/cumulus/blob/main/tests/integration/desktop.mjs) uses a temporary profile, sample data and the signed local runtime. It does not start a model turn.
+
+```sh
+node tests/integration/desktop.mjs /Applications/Cumulus.app/Contents/MacOS/Kontur
+```
+
+With MCP 2026-07-28, `server/discover` and `tools/list` return `ttlMs: 0` and `cacheScope: "private"`. A client should refresh discovery when grants change. Authorizations are checked at each call.
 
 ## Choose the data source
 

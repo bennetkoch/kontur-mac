@@ -22,7 +22,9 @@ In the example, October deliveries came to **€213.40**, or **€63.40 over the
 
 Upgrading from Kontur? Open Cumulus after installing. In any manually configured MCP path, change only the app folder to `Cumulus.app`. The executable remains `Kontur`. Existing journal files still use `kontur.journal.v1`.
 
-**0.7.0** · 11.0 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
+If you have the desktop plugin, run **Agents → Desktop plugin → Install plugin** again after updating, then restart your client.
+
+**0.7.1** · 11.0 MB · Apple silicon (M1 or later) · macOS 14 or later · Developer ID signed and notarized by Apple
 
 [Release notes and SHA-256](https://github.com/bennetkoch/kontur-mac/releases/latest) · [Installation help](https://bennetkoch.github.io/kontur-mac/#installation)
 
